@@ -32,6 +32,9 @@ object TranscriptionScheduler {
     /** Pause backoff: a job that paused itself (power saver) looks again after this long; WorkManager's own constraints wake it sooner for battery, charger and storage. */
     private const val RETRY_BACKOFF_MINUTES = 5L
 
+    /** Instant requests are unique per recording, so a newer one replaces an older one that has not finished. */
+    fun instantName(recordingId: String) = "securevox-transcribe-$recordingId"
+
     suspend fun enqueue(
         context: Context,
         recordingId: String,
@@ -46,12 +49,12 @@ object TranscriptionScheduler {
         val lang = WhisperLanguage.fromCode(language)
         val mode = SpeedAdvisor.modeFor(app, model, lang)
         val workManager = WorkManager.getInstance(app)
-        JobControl.clear(recordingId)
+        val jobs = JobStore(app)
 
         val wav = recording?.let { WavReader.readWavInfo(it.audioFilePath) }
         if (recording == null || wav == null) {
             // Nothing to size a job from: hand it to the worker, which reports the problem the way it always has.
-            workManager.enqueue(TranscriptionWorker.createWorkRequest(recordingId, modelName, language, trigger))
+            workManager.enqueueUniqueWork(instantName(recordingId), ExistingWorkPolicy.REPLACE, TranscriptionWorker.createWorkRequest(recordingId, modelName, language, trigger))
             return@withContext Scheduled(mode, null)
         }
 
@@ -61,13 +64,19 @@ object TranscriptionScheduler {
         val file = File(recording.audioFilePath)
         val onlyWhileCharging = mode == TranscriptionMode.BACKGROUND && SpeedPrefs.onlyWhileCharging(app)
         val rtf = SpeedAdvisor.expectedRtf(app, model, lang)
-        JobStore(app).upsert(
+        // A request for a recording that already has one REPLACES it: the newer request gets a higher generation, the older
+        // worker is told to stop decoding, and from this moment every write of the older worker is refused (conditional on its
+        // own generation), so it can neither save into, pause nor delete the new job, and the new request is never dropped.
+        val previous = jobs.get(recordingId)
+        val generation = Generations.next(previous?.generation, System.currentTimeMillis())
+        JobControl.abortRunning(recordingId)
+        jobs.upsert(
             TranscriptionJob(
                 recordingId = recordingId, state = JobState.QUEUED.name, mode = mode.code, enqueuedAtMs = System.currentTimeMillis(),
                 modelFile = model.fileName, language = language, chunkSamples = decode.chunkSamples, retriesOff = decode.retriesOff,
                 audioSizeBytes = file.length(), audioModifiedMs = file.lastModified(), audioMs = audioMs, totalChunks = totalChunks,
                 nextChunk = 0, nextSegmentIndex = 0, pause = null, onlyWhileCharging = onlyWhileCharging,
-                expectedRtf = rtf ?: 0.0, activeMs = 0L, updatedAtMs = System.currentTimeMillis()
+                expectedRtf = rtf ?: 0.0, activeMs = 0L, generation = generation, pauseCount = 0, updatedAtMs = System.currentTimeMillis()
             )
         )
 
@@ -78,11 +87,17 @@ object TranscriptionScheduler {
                 .setRequiresCharging(onlyWhileCharging)
                 .build()
             val request = TranscriptionWorker.createWorkRequest(
-                recordingId, modelName, language, trigger, mode, constraints, RETRY_BACKOFF_MINUTES
+                recordingId, modelName, language, trigger, mode, constraints, RETRY_BACKOFF_MINUTES, generation
             )
+            // An older Instant request for this recording (unique by recording) is withdrawn; an older Background request
+            // stays in the chain and stands down by itself when it starts (its generation no longer matches the row).
+            workManager.cancelUniqueWork(instantName(recordingId))
             workManager.beginUniqueWork(QUEUE_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE, request).enqueue()
         } else {
-            workManager.enqueue(TranscriptionWorker.createWorkRequest(recordingId, modelName, language, trigger, mode))
+            workManager.enqueueUniqueWork(
+                instantName(recordingId), ExistingWorkPolicy.REPLACE,
+                TranscriptionWorker.createWorkRequest(recordingId, modelName, language, trigger, mode, generation = generation)
+            )
         }
         Scheduled(mode, if (mode == TranscriptionMode.BACKGROUND) rtf?.let { SpeedPolicy.etaMinutes(it, audioMs) } else null)
     }

@@ -70,7 +70,8 @@ abstract class SecureVoxDatabase : RoomDatabase() {
                 "`chunkSamples` INTEGER NOT NULL, `retriesOff` INTEGER NOT NULL, `audioSizeBytes` INTEGER NOT NULL, " +
                 "`audioModifiedMs` INTEGER NOT NULL, `audioMs` INTEGER NOT NULL, `totalChunks` INTEGER NOT NULL, " +
                 "`nextChunk` INTEGER NOT NULL, `nextSegmentIndex` INTEGER NOT NULL, `pause` TEXT, " +
-                "`onlyWhileCharging` INTEGER NOT NULL, `expectedRtf` REAL NOT NULL DEFAULT 0, `activeMs` INTEGER NOT NULL DEFAULT 0, `updatedAtMs` INTEGER NOT NULL, " +
+                "`onlyWhileCharging` INTEGER NOT NULL, `expectedRtf` REAL NOT NULL DEFAULT 0, `activeMs` INTEGER NOT NULL DEFAULT 0, `generation` INTEGER NOT NULL DEFAULT 0, " +
+                "`pauseCount` INTEGER NOT NULL DEFAULT 0, `updatedAtMs` INTEGER NOT NULL, " +
                 "PRIMARY KEY(`recordingId`), FOREIGN KEY(`recordingId`) REFERENCES `recordings`(`id`) " +
                 "ON UPDATE NO ACTION ON DELETE CASCADE )",
             "CREATE INDEX IF NOT EXISTS `index_transcription_jobs_state` ON `transcription_jobs` (`state`)"

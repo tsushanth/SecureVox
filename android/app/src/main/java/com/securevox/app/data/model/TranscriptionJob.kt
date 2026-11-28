@@ -53,5 +53,16 @@ data class TranscriptionJob(
     /** Processing time spent so far on finished chunks (excludes time paused): lets a resumed run keep honest estimates. */
     @ColumnInfo(defaultValue = "0")
     val activeMs: Long,
+    /**
+     * Which request this row belongs to. Every new request for a recording (a re-transcribe, a retry after cancel) replaces the
+     * row with a higher generation; a worker started by an older request sees the mismatch and stops without touching anything,
+     * and every write a worker makes is conditional on its own generation, so an old request can never save into, pause or
+     * delete the row of a newer one.
+     */
+    @ColumnInfo(defaultValue = "0")
+    val generation: Long,
+    /** How many times in a row the job paused without making progress (drives the resume delay); reset by a checkpoint. */
+    @ColumnInfo(defaultValue = "0")
+    val pauseCount: Int,
     val updatedAtMs: Long
 )

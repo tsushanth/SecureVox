@@ -29,6 +29,8 @@ import com.securevox.app.speakers.assignSpeakersByWord
 import com.securevox.app.speakers.hasMultipleSpeakers
 import com.securevox.app.presentation.settings.dataStore
 import com.securevox.app.speed.DecodeSettings
+import com.securevox.app.speed.Generations
+import com.securevox.app.speed.SupersededException
 import com.securevox.app.speed.DeviceConditions
 import com.securevox.app.speed.JobConfig
 import com.securevox.app.speed.JobControl
@@ -98,6 +100,8 @@ class TranscriptionWorker(
         const val KEY_TRIGGER = "trigger"
         /** [TranscriptionMode.code] the job was queued with. Absent on requests queued by app versions before background mode. */
         const val KEY_MODE = "mode"
+        /** [TranscriptionJob.generation] of the request: a worker whose generation no longer matches the row stands down. */
+        const val KEY_GENERATION = "generation"
         const val KEY_PROGRESS = "progress"
         /** When this run began (epoch ms), reported with every progress update so the list can estimate time left. */
         const val KEY_STARTED_AT = "started_at_ms"
@@ -126,14 +130,16 @@ class TranscriptionWorker(
             trigger: String = Trigger.AUTO.code,
             mode: TranscriptionMode? = null,
             constraints: Constraints? = null,
-            backoffMinutes: Long = 0L
+            backoffMinutes: Long = 0L,
+            generation: Long = Generations.NONE
         ): OneTimeWorkRequest {
             val inputData = workDataOf(
                 KEY_RECORDING_ID to recordingId,
                 KEY_MODEL_NAME to modelName,
                 KEY_LANGUAGE to language,
                 KEY_TRIGGER to trigger,
-                *(if (mode != null) arrayOf(KEY_MODE to mode.code) else emptyArray())
+                *(if (mode != null) arrayOf(KEY_MODE to mode.code) else emptyArray()),
+                *(if (generation != Generations.NONE) arrayOf(KEY_GENERATION to generation) else emptyArray())
             )
 
             return OneTimeWorkRequestBuilder<TranscriptionWorker>()
@@ -164,16 +170,25 @@ class TranscriptionWorker(
 
         Log.i(TAG, "Starting transcription for recording: $recordingId")
 
+        val requestedGeneration = inputData.getLong(KEY_GENERATION, Generations.NONE)
         var job: TranscriptionJob? = jobStore.get(recordingId)
-        if (requestedMode != null && job == null) {
-            // Queued as a job, but its row is gone: it was cancelled (or its recording deleted) while waiting its turn.
-            Log.i(TAG, "No job for $recordingId any more; nothing to do")
-            JobControl.clear(recordingId)
+        if (requestedMode != null && Generations.isSuperseded(job?.generation, requestedGeneration)) {
+            // Queued as a job, but its row is gone (cancelled, or the recording deleted, while it waited its turn) or belongs to a
+            // newer request for the same recording (re-transcribed with another model or language): this request stands down.
+            Log.i(TAG, "No current job for $recordingId (cancelled or replaced); nothing to do")
             return@withContext Result.success()
         }
+        // The generation this worker writes under: its request's, or (a request from an older app version) the row's.
+        var generation = job?.generation ?: Generations.NONE
         var mode = job?.let { TranscriptionMode.fromCode(it.mode) } ?: requestedMode ?: TranscriptionMode.INSTANT
         // A background job must never fail the queue chained behind it: its outcome is on the recording instead.
         fun failedResult(): Result = if (mode == TranscriptionMode.BACKGROUND) Result.success() else Result.failure()
+        // Ends this worker's own job as failed. When a newer request has replaced the job the recording belongs to that request:
+        // nothing is deleted and the recording's status is left alone.
+        suspend fun failJob() {
+            val owns = generation == Generations.NONE || jobStore.finish(recordingId, generation)
+            if (owns) repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
+        }
 
         // Tracked so a FAILED entry in the local log has real context (how far it got, how long
         // it ran) instead of just an exception message — Logcat's ring buffer can't be relied on
@@ -190,7 +205,7 @@ class TranscriptionWorker(
             val reason = JobMachine.pauseReason(DeviceConditions.read(applicationContext, job.onlyWhileCharging))
             if (reason != null) {
                 Log.i(TAG, "Paused before starting: $reason")
-                jobStore.setState(recordingId, JobState.PAUSED, reason)
+                jobStore.setState(recordingId, generation, JobState.PAUSED, reason)
                 JobNotifications.postPaused(applicationContext, recordingId, reason, job.toJob().progressPercent)
                 return@withContext Result.retry()
             }
@@ -224,7 +239,7 @@ class TranscriptionWorker(
 
             val recording = repository.getRecordingById(recordingId)
             if (recording == null) {
-                jobStore.delete(recordingId)
+                if (generation != Generations.NONE) jobStore.finish(recordingId, generation)
                 return@withContext failedResult()
             }
 
@@ -243,8 +258,7 @@ class TranscriptionWorker(
                 Log.e(TAG, "Model not downloaded: ${whisperModel.fileName}")
                 FailureReporter.failure("transcription.run", reason = "model_missing", context = mapOf("model" to whisperModel.fileName))
                 ledgerFailure(whisperModel, TranscribeFailClass.MODEL_MISSING, transcriptionStartedAtMs)
-                repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                jobStore.delete(recordingId)
+                failJob()
                 return@withContext failedResult()
             }
 
@@ -256,8 +270,7 @@ class TranscriptionWorker(
                 Log.e(TAG, "Failed to initialize Whisper model")
                 FailureReporter.failure("transcription.run", reason = "model_init_failed", context = mapOf("model" to whisperModel.fileName))
                 ledgerFailure(whisperModel, TranscribeFailClass.MODEL_INIT_FAILED, transcriptionStartedAtMs)
-                repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                jobStore.delete(recordingId)
+                failJob()
                 return@withContext failedResult()
             }
 
@@ -268,8 +281,7 @@ class TranscriptionWorker(
                 val missing = !File(recording.audioFilePath).exists()
                 FailureReporter.failure("transcription.run", reason = if (missing) "audio_missing" else "audio_unreadable")
                 ledgerFailure(whisperModel, TranscribeFailClass.AUDIO_UNREADABLE, transcriptionStartedAtMs)
-                repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                jobStore.delete(recordingId)
+                failJob()
                 whisperLib.release()
                 return@withContext failedResult()
             }
@@ -285,11 +297,12 @@ class TranscriptionWorker(
                     audioMs = totalAudioSamples * 1000L / DecodeSettings.SAMPLE_RATE,
                     totalChunks = (((totalAudioSamples + DEFAULT_CHUNK_SAMPLES - 1) / DEFAULT_CHUNK_SAMPLES).coerceAtLeast(1)).toInt(),
                     nextChunk = 0, nextSegmentIndex = 0, pause = null, onlyWhileCharging = false, expectedRtf = 0.0, activeMs = 0L,
-                    updatedAtMs = System.currentTimeMillis()
+                    generation = Generations.next(null, System.currentTimeMillis()), pauseCount = 0, updatedAtMs = System.currentTimeMillis()
                 )
                 jobStore.upsert(created)
                 created
             }
+            generation = jobRow.generation
             val chunkSamples = jobRow.chunkSamples
             var retriesOff = jobRow.retriesOff
             val totalChunks = (((totalAudioSamples + chunkSamples - 1) / chunkSamples).coerceAtLeast(1)).toInt()
@@ -301,12 +314,12 @@ class TranscriptionWorker(
             val resume = JobMachine.resumePoint(jobRow.toJob().copy(totalChunks = totalChunks), nowConfig)
             if (resume.startChunk == 0) {
                 if (resume.restarted) Log.i(TAG, "Checkpoint not reusable (${resume.why}); starting over")
-                jobStore.restartFromBeginning(recordingId)
+                jobStore.restartFromBeginning(recordingId, generation)
             } else {
                 Log.i(TAG, "Resuming at chunk ${resume.startChunk}/$totalChunks, segment ${resume.startSegmentIndex}")
-                jobStore.trimToCheckpoint(recordingId, resume.startSegmentIndex)
+                jobStore.trimToCheckpoint(recordingId, generation, resume.startSegmentIndex)
             }
-            jobStore.setState(recordingId, JobState.RUNNING)
+            jobStore.setState(recordingId, generation, JobState.RUNNING)
             Log.i(TAG, "Audio: ${totalAudioSamples} samples, processing in $totalChunks chunks of $chunkSamples")
 
             var segmentIndex = resume.startSegmentIndex
@@ -342,7 +355,7 @@ class TranscriptionWorker(
                     chunks@ for (chunkIdx in resume.startChunk until totalChunks) {
                         lastChunkIndexReached = chunkIdx
 
-                        if (JobControl.isCancelled(recordingId)) { outcome = LoopEnd.Cancelled; break@chunks }
+                        if (JobControl.isCancelled(recordingId, generation)) { outcome = LoopEnd.Cancelled; break@chunks }
                         if (!audioFile.exists()) { outcome = LoopEnd.AudioMissing; break@chunks }
                         if (mode == TranscriptionMode.BACKGROUND) {
                             val pause = JobMachine.pauseReason(DeviceConditions.read(applicationContext, jobRow.onlyWhileCharging))
@@ -359,7 +372,7 @@ class TranscriptionWorker(
                             // The chunk is skipped, so the transcript silently has a gap: worth knowing about.
                             FailureReporter.failure("transcription.chunk", reason = "chunk_load_failed", context = mapOf("chunk" to chunkIdx.toString(), "chunks" to totalChunks.toString()))
                             // Still move the checkpoint on, or a resume would retry the unreadable chunk forever.
-                            jobStore.commitChunk(recordingId, emptyList(), chunkIdx + 1, segmentIndex, activeMs)
+                            jobStore.commitChunk(recordingId, generation, emptyList(), chunkIdx + 1, segmentIndex, activeMs)
                             continue
                         }
 
@@ -376,7 +389,7 @@ class TranscriptionWorker(
                             )
                         } catch (e: WhisperLib.AbortedException) {
                             // Stopped on purpose: by Cancel (see JobControl) or because Android is stopping this worker.
-                            outcome = if (JobControl.isCancelled(recordingId)) LoopEnd.Cancelled else LoopEnd.Stopped
+                            outcome = if (JobControl.isCancelled(recordingId, generation)) LoopEnd.Cancelled else LoopEnd.Stopped
                             break@chunks
                         }
 
@@ -406,7 +419,7 @@ class TranscriptionWorker(
                         activeMs += chunkWallMs
                         // Save incrementally so partial results appear in UI during long transcriptions. The segments and the
                         // checkpoint are written together, so a kill at any moment resumes cleanly.
-                        jobStore.commitChunk(recordingId, newSegments, chunkIdx + 1, segmentIndex, activeMs)
+                        jobStore.commitChunk(recordingId, generation, newSegments, chunkIdx + 1, segmentIndex, activeMs)
 
                         val progress = ((chunkIdx + 1) * 100 / totalChunks).coerceIn(0, 99)
                         setProgressAsync(progressData(progress, startedAtForUi, whisperModel.fileName))
@@ -420,13 +433,13 @@ class TranscriptionWorker(
                                 mode = TranscriptionMode.BACKGROUND
                                 retriesOff = SpeedPrefs.decodeFor(applicationContext, TranscriptionMode.BACKGROUND).retriesOff
                                 val observed = monitor.currentRtf ?: 0.0
-                                jobStore.setModeAndSettings(recordingId, mode, retriesOff, observed)
+                                jobStore.setModeAndSettings(recordingId, generation, mode, retriesOff, observed)
                                 monitor = PaceMonitor(mode, observed.takeIf { it > 0.0 })
                                 switchedNote = applicationContext.getString(R.string.notif_bg_switched)
                                 funnel().step(Step.MODE_SWITCHED)
                                 Log.i(TAG, "Slower than real time on chunk $chunkIdx: continuing as a background job")
                             }
-                            is PaceEvent.UpdateEstimate -> jobStore.setExpectedRtf(recordingId, event.rtf)
+                            is PaceEvent.UpdateEstimate -> jobStore.setExpectedRtf(recordingId, generation, event.rtf)
                             PaceEvent.None -> Unit
                         }
                         val remainingAudioMs = (totalAudioMs - (chunkIdx + 1).toLong() * chunkSamples * 1000L / DecodeSettings.SAMPLE_RATE).coerceAtLeast(0L)
@@ -450,27 +463,27 @@ class TranscriptionWorker(
                 LoopEnd.Cancelled -> {
                     // JobControl already removed the row and marked the recording; the partial transcript stays.
                     Log.i(TAG, "Cancelled by the user at chunk $lastChunkIndexReached")
-                    JobControl.clear(recordingId)
+                    JobControl.clear(recordingId, generation)
                     return@withContext Result.success()
                 }
                 LoopEnd.AudioMissing -> {
                     Log.e(TAG, "Audio file disappeared during the job")
                     FailureReporter.failure("transcription.run", reason = "audio_missing", context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
                     ledgerFailure(whisperModel, TranscribeFailClass.AUDIO_UNREADABLE, transcriptionStartedAtMs)
-                    repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                    jobStore.delete(recordingId)
+                    failJob()
                     return@withContext failedResult()
                 }
                 is LoopEnd.Paused -> {
                     Log.i(TAG, "Pausing: ${end.reason}")
-                    jobStore.setState(recordingId, JobState.PAUSED, end.reason)
+                    jobStore.setState(recordingId, generation, JobState.PAUSED, end.reason)
                     JobNotifications.postPaused(applicationContext, recordingId, end.reason, ((lastChunkIndexReached) * 100 / totalChunks).coerceIn(0, 99))
                     return@withContext Result.retry()
                 }
                 LoopEnd.Stopped -> {
                     // Not asked for by us: WorkManager is stopping this run. Surface it as a cancellation so the catch below records why.
                     currentCoroutineContext().ensureActive()
-                    jobStore.setState(recordingId, JobState.PAUSED, PauseReason.SYSTEM_STOP)
+                    // Stopped because a newer request replaced this one: nothing to resume, and the new job must not be touched.
+                    if (!jobStore.setState(recordingId, generation, JobState.PAUSED, PauseReason.SYSTEM_STOP)) return@withContext Result.success()
                     return@withContext Result.retry()
                 }
             }
@@ -485,8 +498,10 @@ class TranscriptionWorker(
             whisperLib.release()
             labelSpeakers(recordingId, recording.audioFilePath)
 
+            // Finish only our own job: if a newer request replaced it while the last chunk was being saved, this run's result
+            // is not the one the user asked for, and the recording belongs to the newer request.
+            if (generation != Generations.NONE && !jobStore.finish(recordingId, generation)) return@withContext Result.success()
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)
-            jobStore.delete(recordingId)
             val producedText = segmentIndex > 0
             Log.i(TAG, "Transcription completed: $segmentIndex total segments")
             FunnelHooks.onTranscriptionCompleted(
@@ -504,18 +519,21 @@ class TranscriptionWorker(
             // Record why while the checkpoint is still valid, then let the cancellation propagate: WorkManager restarts it.
             withContext(NonCancellable) {
                 val pause = StopReasons.pauseFor(stopReasonOrUnknown())
-                if (pause != null && !JobControl.isCancelled(recordingId) && jobStore.get(recordingId) != null) {
-                    jobStore.setState(recordingId, JobState.PAUSED, pause)
+                if (pause != null && !JobControl.isCancelled(recordingId, generation) && jobStore.get(recordingId)?.generation == generation) {
+                    jobStore.setState(recordingId, generation, JobState.PAUSED, pause)
                     JobNotifications.postPaused(applicationContext, recordingId, pause, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
                 }
             }
             throw e
+        } catch (e: SupersededException) {
+            // A newer request for this recording replaced our job while we were working: stand down, touching nothing.
+            Log.i(TAG, "Request for $recordingId was replaced by a newer one; stopping")
+            Result.success()
         } catch (e: OutOfMemoryError) {
             Log.e(TAG, "OOM during transcription — device RAM too low", e)
             FailureReporter.failure("transcription.run", e, reason = "oom", context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
             ledgerFailure(WhisperModel.fromFileName(modelName), TranscribeFailClass.OOM, transcriptionStartedAtMs)
-            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-            jobStore.delete(recordingId)
+            failJob()
             logFailureToDisk(
                 recordingId, "OutOfMemoryError", e.message,
                 transcriptionStartedAtMs, lastChunkIndexReached, lastTotalChunks
@@ -524,7 +542,7 @@ class TranscriptionWorker(
         } catch (e: SQLiteFullException) {
             // Storage is full: the saved part is intact (each chunk is one transaction). Wait until there is room, then continue.
             Log.w(TAG, "Storage full; pausing", e)
-            jobStore.setState(recordingId, JobState.PAUSED, PauseReason.STORAGE_LOW)
+            jobStore.setState(recordingId, generation, JobState.PAUSED, PauseReason.STORAGE_LOW)
             JobNotifications.postPaused(applicationContext, recordingId, PauseReason.STORAGE_LOW, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
             Result.retry()
         } catch (e: Exception) {
@@ -538,15 +556,14 @@ class TranscriptionWorker(
             Log.e(TAG, "Transcription failed", e)
             FailureReporter.failure("transcription.run", e, context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
             ledgerFailure(WhisperModel.fromFileName(modelName), TranscribeFailClass.OTHER, transcriptionStartedAtMs)
-            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-            jobStore.delete(recordingId)
+            failJob()
             logFailureToDisk(
                 recordingId, e.javaClass.simpleName, e.message,
                 transcriptionStartedAtMs, lastChunkIndexReached, lastTotalChunks
             )
             failedResult()
         } finally {
-            JobControl.unregister(recordingId)
+            whisperLibForAbort?.let { JobControl.unregister(recordingId, it) }
             engine?.close() // ENGINES: also frees the alternative engine on failure/cancel (idempotent)
             // The speech model (hundreds of MB) must not outlive a paused, stopped or failed run: a worker that
             // is retried later loads its own. Idempotent: the success path has already released it.

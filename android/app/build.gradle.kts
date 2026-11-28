@@ -150,6 +150,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Robolectric (tests only): real SQLite for the job table, its race guards and the Room migration.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -202,6 +204,8 @@ dependencies {
 
     // Testing
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     // Real SQLite on the JVM, to reproduce the segment foreign-key failure (RecordingGoneTest).
     testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")

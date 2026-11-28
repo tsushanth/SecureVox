@@ -19,11 +19,18 @@ object JobControl {
     private val cancelled: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val running = ConcurrentHashMap<String, WhisperLib>()
 
-    fun register(recordingId: String, lib: WhisperLib) { running[recordingId] = lib }
-    fun unregister(recordingId: String) { running.remove(recordingId) }
+    // A cancel belongs to ONE request (its generation): a retry queued right after a cancel is a new generation and is never
+    // caught by the old cancel while the old worker is still winding down.
+    private fun key(recordingId: String, generation: Long) = "$recordingId#$generation"
 
-    fun isCancelled(recordingId: String): Boolean = recordingId in cancelled
-    fun clear(recordingId: String) { cancelled.remove(recordingId) }
+    fun register(recordingId: String, lib: WhisperLib) { running[recordingId] = lib }
+    fun unregister(recordingId: String, lib: WhisperLib) { running.remove(recordingId, lib) }
+
+    fun isCancelled(recordingId: String, generation: Long): Boolean = key(recordingId, generation) in cancelled
+    fun clear(recordingId: String, generation: Long) { cancelled.remove(key(recordingId, generation)) }
+
+    /** Stops whatever a running worker is decoding for this recording (a newer request replaced it). Touches no row. */
+    fun abortRunning(recordingId: String) { running[recordingId]?.requestAbort() }
 
     /**
      * Cancels the job of [recordingId]: removes its queue row, tells a running decoder to stop within a fraction of a
@@ -31,15 +38,14 @@ object JobControl {
      * transcript that was already saved.
      */
     suspend fun cancel(context: Context, recordingId: String) = withContext(Dispatchers.IO) {
-        cancelled.add(recordingId)
-        running[recordingId]?.requestAbort()
         val db = SecureVoxDatabase.getInstance(context.applicationContext)
-        val hadJob = db.transcriptionJobDao().get(recordingId) != null
+        val job = db.transcriptionJobDao().get(recordingId)
+        if (job != null) cancelled.add(key(recordingId, job.generation))
+        running[recordingId]?.requestAbort()
         db.transcriptionJobDao().delete(recordingId)
         val rec = db.recordingDao().getRecordingById(recordingId)
-        if (rec != null && rec.transcriptionStatus != TranscriptionStatus.COMPLETED && hadJob) {
+        if (rec != null && rec.transcriptionStatus != TranscriptionStatus.COMPLETED && job != null) {
             db.recordingDao().updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, rec.transcriptionProgress)
         }
-        if (!hadJob) cancelled.remove(recordingId) // nothing was queued: do not leave a stale flag behind
     }
 }
