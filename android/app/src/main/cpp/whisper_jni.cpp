@@ -145,8 +145,9 @@ Java_com_securevox_app_whisper_WhisperLib_transcribeAudio(
         params.temperature_inc = 0.0f;
     }
 
+    // The flag is NOT reset here: a request that landed just before this call must still stop it. Kotlin (WhisperLib) clears it
+    // when it has acted on an abort, so a stale request cannot stop a later call either.
     std::atomic<bool>* abortFlag = abort_flag_for(contextPtr);
-    abortFlag->store(false, std::memory_order_relaxed);
     params.abort_callback = [](void* user_data) -> bool {
         return static_cast<std::atomic<bool>*>(user_data)->load(std::memory_order_relaxed);
     };
@@ -207,7 +208,10 @@ Java_com_securevox_app_whisper_WhisperLib_setAbort(
     jlong contextPtr,
     jboolean abort) {
     if (contextPtr == 0) return;
-    abort_flag_for(contextPtr)->store(abort == JNI_TRUE, std::memory_order_relaxed);
+    // Look up only: never create an entry (a late call after freeContext must not resurrect one).
+    std::lock_guard<std::mutex> lock(g_abort_mutex);
+    auto it = g_abort_flags.find(contextPtr);
+    if (it != g_abort_flags.end()) it->second.store(abort == JNI_TRUE, std::memory_order_relaxed);
 }
 
 // [encode ms per run (one 30 s window), tokens in the result] of the last transcribeAudio call on this context. The speed

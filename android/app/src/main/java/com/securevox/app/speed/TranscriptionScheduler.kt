@@ -34,8 +34,8 @@ data class Scheduled(
 object TranscriptionScheduler {
     const val QUEUE_NAME = "securevox-background-queue"
 
-    /** Pause backoff: a job that paused itself (power saver) looks again after this long; WorkManager's own constraints wake it sooner for battery, charger and storage. */
-    private const val RETRY_BACKOFF_MINUTES = 5L
+    /** Base of WorkManager's own exponential retry, used only when the system stops a run; pauses use [PauseBackoff]. */
+    private const val RETRY_BACKOFF_MINUTES = 1L
 
     /** Instant requests are unique per recording, so a newer one replaces an older one that has not finished. */
     fun instantName(recordingId: String) = "securevox-transcribe-$recordingId"
@@ -113,6 +113,23 @@ object TranscriptionScheduler {
             if (mode == TranscriptionMode.BACKGROUND && start == StartExpectation.IMMEDIATE) rtf?.let { SpeedPolicy.etaMinutes(it, audioMs) } else null,
             start
         )
+    }
+
+    /**
+     * Puts a paused background job back in the queue to be tried again after [PauseBackoff] (grows to a cap, resets with progress),
+     * with the same generation, settings and constraints. WorkManager's constraints wake it sooner for charger, battery and storage.
+     */
+    fun reschedulePaused(context: Context, row: TranscriptionJob, trigger: String) {
+        val constraints = Constraints.Builder()
+            .setRequiresBatteryNotLow(true)
+            .setRequiresStorageNotLow(true)
+            .setRequiresCharging(row.onlyWhileCharging)
+            .build()
+        val request = TranscriptionWorker.createWorkRequest(
+            row.recordingId, row.modelFile, row.language, trigger, TranscriptionMode.BACKGROUND, constraints, RETRY_BACKOFF_MINUTES,
+            row.generation, initialDelayMs = PauseBackoff.delayMs(row.pauseCount)
+        )
+        WorkManager.getInstance(context.applicationContext).beginUniqueWork(QUEUE_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE, request).enqueue()
     }
 
     /**

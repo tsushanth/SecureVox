@@ -2,6 +2,7 @@ package com.securevox.app.service
 
 import android.content.Context
 import android.content.pm.ServiceInfo
+import android.database.sqlite.SQLiteDiskIOException
 import android.database.sqlite.SQLiteFullException
 import android.os.Build
 import android.os.SystemClock
@@ -42,6 +43,7 @@ import com.securevox.app.speed.ModelGate
 import com.securevox.app.speed.PaceEvent
 import com.securevox.app.speed.PaceMonitor
 import com.securevox.app.speed.PauseReason
+import com.securevox.app.speed.TranscriptionScheduler
 import com.securevox.app.speed.SpeedPolicy
 import com.securevox.app.speed.SpeedPrefs
 import com.securevox.app.speed.StopReasons
@@ -132,7 +134,8 @@ class TranscriptionWorker(
             mode: TranscriptionMode? = null,
             constraints: Constraints? = null,
             backoffMinutes: Long = 0L,
-            generation: Long = Generations.NONE
+            generation: Long = Generations.NONE,
+            initialDelayMs: Long = 0L
         ): OneTimeWorkRequest {
             val inputData = workDataOf(
                 KEY_RECORDING_ID to recordingId,
@@ -149,7 +152,8 @@ class TranscriptionWorker(
                 .addTag("$TAG_RECORDING_PREFIX$recordingId")
                 .apply {
                     if (constraints != null) setConstraints(constraints)
-                    if (backoffMinutes > 0) setBackoffCriteria(BackoffPolicy.LINEAR, backoffMinutes, TimeUnit.MINUTES)
+                    if (initialDelayMs > 0) setInitialDelay(initialDelayMs, TimeUnit.MILLISECONDS)
+                    if (backoffMinutes > 0) setBackoffCriteria(BackoffPolicy.EXPONENTIAL, backoffMinutes, TimeUnit.MINUTES)
                 }
                 .build()
         }
@@ -186,6 +190,19 @@ class TranscriptionWorker(
         fun failedResult(): Result = if (mode == TranscriptionMode.BACKGROUND) Result.success() else Result.failure()
         // Ends this worker's own job as failed. When a newer request has replaced the job the recording belongs to that request:
         // nothing is deleted and the recording's status is left alone.
+        // Pauses this worker's job and hands it back to the queue to be tried again after a delay that grows to a cap and resets with
+        // progress (see PauseBackoff). A background worker then ends normally so the chain behind it keeps moving; the re-queued request
+        // sits in the chain with the same generation, constraints and settings. Only the Instant path (no chain) asks WorkManager to retry.
+        suspend fun deferPaused(reason: PauseReason, percent: Int): Result {
+            if (!jobStore.pause(recordingId, generation, reason)) return Result.success() // replaced by a newer request: nothing to resume
+            JobNotifications.postPaused(applicationContext, recordingId, reason, percent)
+            if (mode != TranscriptionMode.BACKGROUND) return Result.retry()
+            val row = jobStore.get(recordingId)
+            if (row != null && row.generation == generation) {
+                TranscriptionScheduler.reschedulePaused(applicationContext, row, inputData.getString(KEY_TRIGGER) ?: Trigger.AUTO.code)
+            }
+            return Result.success()
+        }
         suspend fun failJob() {
             val owns = generation == Generations.NONE || jobStore.finish(recordingId, generation)
             if (owns) repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
@@ -207,9 +224,7 @@ class TranscriptionWorker(
             val reason = JobMachine.pauseReason(DeviceConditions.read(applicationContext, job.onlyWhileCharging))
             if (reason != null) {
                 Log.i(TAG, "Paused before starting: $reason")
-                jobStore.setState(recordingId, generation, JobState.PAUSED, reason)
-                JobNotifications.postPaused(applicationContext, recordingId, reason, job.toJob().progressPercent)
-                return@withContext Result.retry()
+                return@withContext deferPaused(reason, job.toJob().progressPercent)
             }
         }
         JobNotifications.clearPaused(applicationContext)
@@ -481,9 +496,7 @@ class TranscriptionWorker(
                 }
                 is LoopEnd.Paused -> {
                     Log.i(TAG, "Pausing: ${end.reason}")
-                    jobStore.setState(recordingId, generation, JobState.PAUSED, end.reason)
-                    JobNotifications.postPaused(applicationContext, recordingId, end.reason, ((lastChunkIndexReached) * 100 / totalChunks).coerceIn(0, 99))
-                    return@withContext Result.retry()
+                    return@withContext deferPaused(end.reason, ((lastChunkIndexReached) * 100 / totalChunks).coerceIn(0, 99))
                 }
                 LoopEnd.Stopped -> {
                     // Not asked for by us: WorkManager is stopping this run. Surface it as a cancellation so the catch below records why.
@@ -545,13 +558,13 @@ class TranscriptionWorker(
                 transcriptionStartedAtMs, lastChunkIndexReached, lastTotalChunks
             )
             failedResult()
-        } catch (e: SQLiteFullException) {
-            // Storage is full: the saved part is intact (each chunk is one transaction). Wait until there is room, then continue.
-            Log.w(TAG, "Storage full; pausing", e)
-            jobStore.setState(recordingId, generation, JobState.PAUSED, PauseReason.STORAGE_LOW)
-            JobNotifications.postPaused(applicationContext, recordingId, PauseReason.STORAGE_LOW, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
-            Result.retry()
         } catch (e: Exception) {
+            // Storage is full (SQLite reports it as "full" or as a disk I/O error): the saved part is intact, each chunk is one
+            // transaction. Wait until there is room, then continue from the checkpoint instead of failing the note.
+            if (e is SQLiteFullException || e is SQLiteDiskIOException) {
+                Log.w(TAG, "Storage full; pausing", e)
+                return@withContext deferPaused(PauseReason.STORAGE_LOW, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
+            }
             // The user deleted the recording while it was being transcribed: the segment insert hit the
             // foreign key. Nothing to repair and nothing to report; the transcript has nowhere to go.
             val stillThere = try { repository.getRecordingById(recordingId) != null } catch (_: Exception) { true }

@@ -35,10 +35,22 @@ class WhisperLib(private val context: Context) {
      * the end of the 30 s chunk). Safe from any thread. One request stops one [transcribe] (or prevents the next from
      * starting); it does not affect other WhisperLib instances.
      */
-    fun requestAbort() { abortRequested = true; if (contextPtr != 0L) setAbort(contextPtr, true) }
+    fun requestAbort() = synchronized(abortLock) {
+        abortRequested = true
+        if (contextPtr != 0L) setAbort(contextPtr, true)
+    }
+
+    // The Kotlin request flag and the native flag are always changed together, under this lock: a request and a clear can never
+    // interleave into "native flag set, request flag clear", which would stop the next chunk at once and silently drop it.
+    private val abortLock = Any()
 
     @Volatile
     private var abortRequested = false
+
+    private fun clearAbort() = synchronized(abortLock) {
+        abortRequested = false
+        if (contextPtr != 0L) setAbort(contextPtr, false)
+    }
 
     /**
      * Initialize the Whisper context with a model file.
@@ -100,11 +112,12 @@ class WhisperLib(private val context: Context) {
             throw IllegalStateException("Whisper context not initialized")
         }
 
-        // An abort asked for between chunks must not start another one.
-        if (abortRequested) { abortRequested = false; throw AbortedException() }
+        // An abort asked for between chunks must not start another one. The native flag is cleared here, never inside the native
+        // call, so a request that lands between this check and the call still stops it.
+        if (abortRequested) { clearAbort(); throw AbortedException() }
         val callback = onProgress?.let { ProgressCallback(it) }
         val jsonResult = NativeLoader.guardedNative { transcribeAudio(contextPtr, audioData, language, callback, fast, prompt, retriesOff, threads) }
-        if (abortRequested) { abortRequested = false; throw AbortedException() }
+        if (abortRequested) { clearAbort(); throw AbortedException() }
         // The loaded native build ran a whole chunk: it is proven on this phone (clears the crash-loop guard).
         NativeLoader.markRunSucceeded()
 

@@ -18,7 +18,7 @@ class NativeVariantTest {
         return buf.array()
     }
 
-    private val both = CpuFeatures.HWCAP_ASIMDDP or CpuFeatures.HWCAP_ASIMDHP
+    private val both = CpuFeatures.HWCAP_DOTPROD_BUILD
 
     @Test
     fun hwcapIsReadFromAuxv() {
@@ -46,7 +46,7 @@ class NativeVariantTest {
 
     @Test
     fun dotprodNeedsBothFlagsOnEveryCore() {
-        val full = setOf("fp", "asimd", "asimdhp", "asimddp")
+        val full = setOf("fp", "asimd", "asimdhp", "asimddp", "atomics", "asimdrdm", "crc32")
         assertTrue(CpuFeatures.hasDotprod(both, listOf(full, full)))
         // Only the dot-product bit: the build also uses fp16 vector arithmetic, so no.
         assertFalse(CpuFeatures.hasDotprod(CpuFeatures.HWCAP_ASIMDDP, null))
@@ -58,6 +58,45 @@ class NativeVariantTest {
         // hwcap present, cpuinfo unreadable: accepted on hwcap alone (it is the kernel's all-cores value).
         assertTrue(CpuFeatures.hasDotprod(both, null))
         assertTrue(CpuFeatures.hasDotprod(both, emptyList()))
+    }
+
+    // Real kernel values, written out from the arm64 hwcap table (arch/arm64/include/uapi/asm/hwcap.h) rather than built from the
+    // constants under test: a shifted bit position in CpuFeatures would pass tests built from the same constants.
+    // Cortex-A55 phone, /proc/cpuinfo "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp"
+    // = bits 0-12 (0x1fff) + lrcpc (15) + dcpop (16) + asimddp (20).
+    private val a55Hwcap = 0x1fffL or (1L shl 15) or (1L shl 16) or (1L shl 20)
+
+    // Cortex-A53 phone, "fp asimd evtstrm aes pmull sha1 sha2 crc32" = bits 0-7.
+    private val a53Hwcap = 0xffL
+
+    @Test
+    fun theBitPositionsMatchTheKernelTable() {
+        assertEquals(0x119fffL, a55Hwcap)
+        assertEquals(1L shl 7, CpuFeatures.HWCAP_CRC32)
+        assertEquals(1L shl 8, CpuFeatures.HWCAP_ATOMICS)
+        assertEquals(1L shl 9, CpuFeatures.HWCAP_FPHP)
+        assertEquals(1L shl 10, CpuFeatures.HWCAP_ASIMDHP)
+        assertEquals(1L shl 12, CpuFeatures.HWCAP_ASIMDRDM)
+        assertEquals(1L shl 20, CpuFeatures.HWCAP_ASIMDDP)
+    }
+
+    @Test
+    fun realHwcapValuesDecideCorrectly() {
+        assertTrue(CpuFeatures.hasDotprod(a55Hwcap, null))
+        assertFalse(CpuFeatures.hasDotprod(a53Hwcap, null))
+    }
+
+    @Test
+    fun everyFeatureTheBuildMayUseIsRequired() {
+        // Dropping any one of these from the requirement must fail a test.
+        for ((name, bit) in listOf(
+            "asimddp" to CpuFeatures.HWCAP_ASIMDDP, "asimdhp" to CpuFeatures.HWCAP_ASIMDHP, "atomics" to CpuFeatures.HWCAP_ATOMICS,
+            "asimdrdm" to CpuFeatures.HWCAP_ASIMDRDM, "crc32" to CpuFeatures.HWCAP_CRC32
+        )) {
+            assertFalse("hwcap without $name", CpuFeatures.hasDotprod(a55Hwcap and bit.inv(), null))
+            val cores = listOf(setOf("asimddp", "asimdhp", "atomics", "asimdrdm", "crc32") - name)
+            assertFalse("cpuinfo without $name", CpuFeatures.hasDotprod(null, cores))
+        }
     }
 
     @Test
@@ -77,7 +116,7 @@ class NativeVariantTest {
 
     @Test
     fun cortexA55PhoneGetsDotprod() {
-        val a55 = List(8) { setOf("fp", "asimd", "fphp", "asimdhp", "asimddp", "lrcpc") }
+        val a55 = List(8) { setOf("fp", "asimd", "crc32", "atomics", "fphp", "asimdhp", "asimdrdm", "lrcpc", "asimddp") }
         val dot = CpuFeatures.hasDotprod(both, a55)
         assertEquals(NativeVariant.DOTPROD, NativeVariantSelector.select("arm64-v8a", dot, true))
     }

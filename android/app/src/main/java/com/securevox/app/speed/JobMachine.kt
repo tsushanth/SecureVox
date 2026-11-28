@@ -36,6 +36,21 @@ enum class JobFailure {
     }
 }
 
+/**
+ * How long a paused job waits before looking again. WorkManager's own constraints (charger, battery, storage) wake a job the moment
+ * they clear; battery saver has no constraint, so a job paused for it re-checks on this schedule: 1, 2, 4, 8 minutes, then every
+ * 15 minutes (a cap WorkManager's built-in backoff, which doubles up to 5 hours, cannot give). Progress resets the count.
+ */
+object PauseBackoff {
+    const val BASE_MS = 60_000L
+    const val CAP_MS = 15L * 60_000L
+
+    fun delayMs(pauseCount: Int): Long {
+        val shift = (pauseCount.coerceAtLeast(1) - 1).coerceAtMost(20)
+        return minOf(BASE_MS shl shift, CAP_MS)
+    }
+}
+
 /** What a job was started with. A checkpoint is only valid for the exact same settings and the same audio file. */
 data class JobConfig(
     val modelFile: String,

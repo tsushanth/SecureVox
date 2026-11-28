@@ -61,8 +61,10 @@ object NativeLoader {
         guard = g
 
         val wanted = NativeVariantSelector.select(
-            primaryAbi = Build.SUPPORTED_ABIS.firstOrNull(),
-            dotprodSupported = dotprodSupported(),
+            // A 32-bit process on a 64-bit phone (some Go builds) reports an arm64 ABI first but cannot load an arm64 library, and
+            // /proc/self/auxv has 8-byte entries there: only a 64-bit process may even look.
+            primaryAbi = if (android.os.Process.is64Bit()) Build.SUPPORTED_ABIS.firstOrNull() else null,
+            dotprodSupported = android.os.Process.is64Bit() && dotprodSupported(),
             guardAllows = g.allowed
         )
         if (wanted == NativeVariant.DOTPROD) {

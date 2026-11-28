@@ -16,9 +16,19 @@ enum class NativeVariant(val libName: String, val id: String) {
 /** Reads CPU features from the two places Linux exposes them. Pure parsing so it can be unit tested with fixtures. */
 object CpuFeatures {
     /** arm64 AT_HWCAP bits (arch/arm64/include/uapi/asm/hwcap.h): fphp is bit 9, asimdhp bit 10, asimddp bit 20. */
+    const val HWCAP_CRC32 = 1L shl 7
+    const val HWCAP_ATOMICS = 1L shl 8
     const val HWCAP_FPHP = 1L shl 9
     const val HWCAP_ASIMDHP = 1L shl 10
+    const val HWCAP_ASIMDRDM = 1L shl 12
     const val HWCAP_ASIMDDP = 1L shl 20
+
+    /**
+     * Everything the dot-product build may use. `-march=armv8.2-a+fp16+dotprod` implies the whole of ARMv8.2 (and so ARMv8.1: LSE
+     * atomics, rounding-doubling multiply, plus CRC32), and the compiler is free to use any of it anywhere in the library. Every core
+     * that has dot product and half precision has these too, but checking is free and a SIGILL is not recoverable.
+     */
+    const val HWCAP_DOTPROD_BUILD = HWCAP_ASIMDDP or HWCAP_ASIMDHP or HWCAP_ATOMICS or HWCAP_ASIMDRDM or HWCAP_CRC32
 
     private const val AT_HWCAP = 16L
 
@@ -55,7 +65,7 @@ object CpuFeatures {
             .toList()
 
     /** Both flags the DOTPROD build needs, named as /proc/cpuinfo spells them. */
-    private val NEEDED = listOf("asimddp", "asimdhp")
+    private val NEEDED = listOf("asimddp", "asimdhp", "atomics", "asimdrdm", "crc32")
 
     /**
      * True only when the evidence says every core has the dot-product and half-precision vector instructions.
@@ -63,7 +73,7 @@ object CpuFeatures {
      * present must agree, and a core without the flags vetoes it.
      */
     fun hasDotprod(hwcap: Long?, cpuinfo: List<Set<String>>?): Boolean {
-        val needHw = HWCAP_ASIMDDP or HWCAP_ASIMDHP
+        val needHw = HWCAP_DOTPROD_BUILD
         val hwOk = hwcap?.let { it and needHw == needHw }
         val cpuOk = cpuinfo?.takeIf { it.isNotEmpty() }?.all { set -> NEEDED.all { it in set } }
         if (hwOk == null && cpuOk == null) return false
@@ -149,7 +159,7 @@ class VariantGuard(
 
 object NativeVariantSelector {
     /**
-     * @param primaryAbi Build.SUPPORTED_ABIS[0]. Only arm64-v8a has a DOTPROD build.
+     * @param primaryAbi Build.SUPPORTED_ABIS[0]. Only arm64-v8a has a DOTPROD build (and the process must really be 64-bit: see NativeLoader).
      * @param dotprodSupported result of [CpuFeatures.hasDotprod]
      * @param guardAllows result of [VariantGuard.allowed]
      */
