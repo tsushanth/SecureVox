@@ -424,7 +424,7 @@
     <string name="speed_retries">Repetir trechos pouco claros</string>
     <string name="speed_retries_sub">Mais lento, e pode corrigir erros. Desativado por padrão para notas em segundo plano.</string>
     <string name="speed_short_chunks">Trechos mais curtos (15 s)</string>
-    <string name="speed_short_chunks_sub">Cerca de 20%% mais rápido em alguns celulares. Precisão ainda não medida.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Cerca de 20% mais rápido em alguns celulares. Precisão ainda não medida.</string>
     <string name="speed_build_fast">Usando a versão mais rápida para o processador deste celular.</string>
     <string name="speed_build_standard">Usando a versão padrão.</string>
     <string name="speed_queued_eta">Executa em segundo plano, cerca de %1$d min</string>

@@ -402,7 +402,7 @@
     <string name="speed_retries">Повторювати нечіткі частини</string>
     <string name="speed_retries_sub">Повільніше, але може виправити помилки. Вимкнено за замовчуванням для фонових нотаток.</string>
     <string name="speed_short_chunks">Коротші фрагменти (15 с)</string>
-    <string name="speed_short_chunks_sub">Приблизно на 20%% швидше на деяких телефонах. Точність ще не вимірювалась.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Приблизно на 20% швидше на деяких телефонах. Точність ще не вимірювалась.</string>
     <string name="speed_build_fast">Використовується швидша збірка для процесора цього телефону.</string>
     <string name="speed_build_standard">Використовується стандартна збірка.</string>
     <string name="speed_queued_eta">Виконується у фоновому режимі, близько %1$d хв</string>

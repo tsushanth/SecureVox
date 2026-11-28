@@ -400,7 +400,7 @@
     <string name="speed_retries">Försök igen med otydliga delar</string>
     <string name="speed_retries_sub">Långsammare, men kan rätta till fel. Avstängt som standard för bakgrundsanteckningar.</string>
     <string name="speed_short_chunks">Kortare bitar (15 s)</string>
-    <string name="speed_short_chunks_sub">Cirka 20 %% snabbare på vissa telefoner. Noggrannheten är inte mätt än.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Cirka 20 % snabbare på vissa telefoner. Noggrannheten är inte mätt än.</string>
     <string name="speed_build_fast">Använder den snabbare byggversionen för den här telefonens processor.</string>
     <string name="speed_build_standard">Använder standardversionen.</string>
     <string name="speed_queued_eta">Körs i bakgrunden, cirka %1$d min</string>

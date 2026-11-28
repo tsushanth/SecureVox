@@ -423,7 +423,7 @@
     <string name="speed_retries">Thử lại các phần không rõ</string>
     <string name="speed_retries_sub">Chậm hơn, nhưng có thể sửa được lỗi. Mặc định tắt đối với ghi chú nền.</string>
     <string name="speed_short_chunks">Đoạn ngắn hơn (15 giây)</string>
-    <string name="speed_short_chunks_sub">Nhanh hơn khoảng 20%% trên một số điện thoại. Độ chính xác chưa được đo.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Nhanh hơn khoảng 20% trên một số điện thoại. Độ chính xác chưa được đo.</string>
     <string name="speed_build_fast">Đang dùng bản dựng nhanh hơn cho bộ xử lý của điện thoại này.</string>
     <string name="speed_build_standard">Đang dùng bản dựng tiêu chuẩn.</string>
     <string name="speed_queued_eta">Chạy trong nền, khoảng %1$d phút</string>

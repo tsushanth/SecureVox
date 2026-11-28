@@ -432,7 +432,7 @@
     <string name="speed_retries">Retry unclear parts</string>
     <string name="speed_retries_sub">Slower, and may fix mistakes. Off by default for background notes.</string>
     <string name="speed_short_chunks">Shorter pieces (15 s)</string>
-    <string name="speed_short_chunks_sub">About 20%% faster on some phones. Accuracy not yet measured.</string>
+    <string name="speed_short_chunks_sub" formatted="false">About 20% faster on some phones. Accuracy not yet measured.</string>
     <string name="speed_build_fast">Using the faster build for this phone\'s processor.</string>
     <string name="speed_build_standard">Using the standard build.</string>
     <string name="speed_queued_eta">Runs in the background, about %1$d min</string>

@@ -424,7 +424,7 @@
     <string name="speed_retries">Onduidelijke delen opnieuw proberen</string>
     <string name="speed_retries_sub">Langzamer, en kan fouten verbeteren. Standaard uit voor notities op de achtergrond.</string>
     <string name="speed_short_chunks">Kortere stukken (15 s)</string>
-    <string name="speed_short_chunks_sub">Op sommige telefoons ongeveer 20%% sneller. Nauwkeurigheid nog niet gemeten.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Op sommige telefoons ongeveer 20% sneller. Nauwkeurigheid nog niet gemeten.</string>
     <string name="speed_build_fast">De snellere build voor de processor van deze telefoon wordt gebruikt.</string>
     <string name="speed_build_standard">De standaardbuild wordt gebruikt.</string>
     <string name="speed_queued_eta">Draait op de achtergrond, ongeveer %1$d min</string>

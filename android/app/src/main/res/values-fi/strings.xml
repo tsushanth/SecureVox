@@ -400,7 +400,7 @@
     <string name="speed_retries">Yritä epäselvät kohdat uudelleen</string>
     <string name="speed_retries_sub">Hitaampi, mutta voi korjata virheitä. Pois päältä oletuksena taustamuistiinpanoissa.</string>
     <string name="speed_short_chunks">Lyhyemmät osat (15 s)</string>
-    <string name="speed_short_chunks_sub">Noin 20 %% nopeampi joillakin puhelimilla. Tarkkuutta ei ole vielä mitattu.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Noin 20 % nopeampi joillakin puhelimilla. Tarkkuutta ei ole vielä mitattu.</string>
     <string name="speed_build_fast">Käytössä nopeampi versio tämän puhelimen suorittimelle.</string>
     <string name="speed_build_standard">Käytössä vakioversio.</string>
     <string name="speed_queued_eta">Toimii taustalla, noin %1$d min</string>

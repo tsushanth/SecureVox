@@ -423,7 +423,7 @@
     <string name="speed_retries">Ulang bahagian yang tidak jelas</string>
     <string name="speed_retries_sub">Lebih perlahan, dan mungkin membetulkan kesilapan. Dimatikan secara lalai untuk nota latar belakang.</string>
     <string name="speed_short_chunks">Bahagian lebih pendek (15 saat)</string>
-    <string name="speed_short_chunks_sub">Sekitar 20%% lebih pantas pada sesetengah telefon. Ketepatan belum diukur lagi.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Sekitar 20% lebih pantas pada sesetengah telefon. Ketepatan belum diukur lagi.</string>
     <string name="speed_build_fast">Menggunakan binaan yang lebih pantas untuk pemproses telefon ini.</string>
     <string name="speed_build_standard">Menggunakan binaan standard.</string>
     <string name="speed_queued_eta">Berjalan di latar belakang, sekitar %1$d minit</string>

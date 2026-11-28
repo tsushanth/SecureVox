@@ -423,7 +423,7 @@
     <string name="speed_retries">Coba ulang bagian yang tidak jelas</string>
     <string name="speed_retries_sub">Lebih lambat, dan dapat memperbaiki kesalahan. Nonaktif secara default untuk catatan latar belakang.</string>
     <string name="speed_short_chunks">Bagian lebih pendek (15 dtk)</string>
-    <string name="speed_short_chunks_sub">Sekitar 20%% lebih cepat di beberapa ponsel. Akurasi belum diukur.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Sekitar 20% lebih cepat di beberapa ponsel. Akurasi belum diukur.</string>
     <string name="speed_build_fast">Menggunakan build yang lebih cepat untuk prosesor ponsel ini.</string>
     <string name="speed_build_standard">Menggunakan build standar.</string>
     <string name="speed_queued_eta">Berjalan di latar belakang, sekitar %1$d menit</string>

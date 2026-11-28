@@ -424,7 +424,7 @@
     <string name="speed_retries">Ulitin ang hindi malinaw na bahagi</string>
     <string name="speed_retries_sub">Mas mabagal, at posibleng maitama ang mga pagkakamali. Default na patay para sa mga tala sa background.</string>
     <string name="speed_short_chunks">Mas maikling bahagi (15 s)</string>
-    <string name="speed_short_chunks_sub">Humigit-kumulang 20%% mas mabilis sa ilang telepono. Hindi pa nasusukat ang katumpakan.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Humigit-kumulang 20% mas mabilis sa ilang telepono. Hindi pa nasusukat ang katumpakan.</string>
     <string name="speed_build_fast">Gumagamit ng mas mabilis na build para sa processor ng teleponong ito.</string>
     <string name="speed_build_standard">Gumagamit ng standard build.</string>
     <string name="speed_queued_eta">Tumatakbo sa background, humigit-kumulang %1$d min</string>
