@@ -60,7 +60,7 @@ object MemoryPolicy {
     fun modelAdvice(model: WhisperModel, totalBytes: Long): ModelDecision {
         val gb = String.format(java.util.Locale.US, "%.1f", totalBytes / 1e9)
         return when (model) {
-            WhisperModel.TINY -> ModelDecision(ModelAdvice.RECOMMENDED, null)
+            WhisperModel.TINY, WhisperModel.TINY_HI -> ModelDecision(ModelAdvice.RECOMMENDED, null)
             WhisperModel.BASE ->
                 if (totalBytes < BASE_MIN_TOTAL_BYTES)
                     ModelDecision(ModelAdvice.NOT_RECOMMENDED, "Base needs about 0.6 GB while running; this phone has $gb GB")

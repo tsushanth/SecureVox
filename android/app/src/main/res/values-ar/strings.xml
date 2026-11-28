@@ -407,4 +407,41 @@
         <item quantity="many">%1$d كلمة</item>
         <item quantity="other">%1$d كلمة</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">سرعة تحويل الصوت إلى نص</string>
+    <string name="speed_mode_auto">تلقائي (موصى به)</string>
+    <string name="speed_mode_instant">سريع على هذا الهاتف</string>
+    <string name="speed_mode_background">يعمل في الخلفية</string>
+    <string name="speed_mode_background_eta">يعمل في الخلفية (حوالي %1$d دقيقة لكل 10 دقائق من الصوت)</string>
+    <string name="speed_card_title">كيف يجب أن يحوّل هذا الهاتف الصوت إلى نص؟</string>
+    <string name="speed_card_checking">جارٍ التحقق من سرعة هذا الهاتف…</string>
+    <string name="speed_card_fast">هذا الهاتف سريع بما يكفي للتحويل أثناء انتظارك.</string>
+    <string name="speed_card_background">هذا الهاتف أبطأ من الزمن الحقيقي هنا. تُضاف الملاحظات إلى قائمة الانتظار وتنتهي في الخلفية مع إشعار. يمكنك الاستمرار في استخدام الهاتف.</string>
+    <string name="speed_result">اختبار السرعة: %1$s x الزمن الحقيقي (نموذج %2$s)</string>
+    <string name="speed_result_none">لم يتم اختبار السرعة بعد</string>
+    <string name="speed_test_now">اختبار السرعة الآن</string>
+    <string name="speed_test_hot">الهاتف ساخن جدًا للاختبار. حاول مرة أخرى بعد بضع دقائق.</string>
+    <string name="speed_test_memory">لا توجد ذاكرة متاحة كافية للاختبار الآن.</string>
+    <string name="speed_test_busy">هناك تحويل صوتي قيد التشغيل. أعد الاختبار عند انتهائه.</string>
+    <string name="speed_only_charging">فقط أثناء الشحن</string>
+    <string name="speed_only_charging_sub">تنتظر الملاحظات في الخلفية حتى يتم توصيل الهاتف بالشاحن.</string>
+    <string name="speed_retries">إعادة محاولة الأجزاء غير الواضحة</string>
+    <string name="speed_retries_sub">أبطأ، وقد يصحح الأخطاء. مُعطّل افتراضيًا للملاحظات في الخلفية.</string>
+    <string name="speed_short_chunks">أجزاء أقصر (15 ثانية)</string>
+    <string name="speed_short_chunks_sub">أسرع بنحو 20%% على بعض الهواتف. لم تُقاس الدقة بعد.</string>
+    <string name="speed_build_fast">يتم استخدام الإصدار الأسرع المناسب لمعالج هذا الهاتف.</string>
+    <string name="speed_build_standard">يتم استخدام الإصدار العادي.</string>
+    <string name="speed_queued_eta">يعمل في الخلفية، حوالي %1$d دقيقة</string>
+    <string name="notif_bg_title">التحويل إلى نص يعمل في الخلفية</string>
+    <string name="notif_bg_text">اكتمل %1$d%%، يتبقى حوالي %2$d دقيقة</string>
+    <string name="notif_bg_text_nominutes">اكتمل %1$d%%</string>
+    <string name="notif_bg_cancel">إلغاء</string>
+    <string name="notif_bg_paused_charging">متوقف مؤقتًا: في انتظار الشاحن</string>
+    <string name="notif_bg_paused_battery">متوقف مؤقتًا: البطارية منخفضة</string>
+    <string name="notif_bg_paused_saver">متوقف مؤقتًا: توفير البطارية مفعّل</string>
+    <string name="notif_bg_paused_storage">متوقف مؤقتًا: مساحة التخزين ممتلئة تقريبًا</string>
+    <string name="notif_bg_switched">أبطأ من الزمن الحقيقي على هذا الهاتف، لذا تستمر هذه الملاحظة في الخلفية.</string>
+    <string name="model_desc_tiny_hi">نموذج صغير مخصص للهندية فقط للهواتف ذات الذاكرة المحدودة</string>
+    <string name="model_accuracy_hindi_only">الهندية فقط</string>
+    <string name="model_speed_tiny_hi">حوالي 1x الزمن الحقيقي على هاتف اقتصادي</string>
 </resources>

@@ -380,4 +380,41 @@
         <item quantity="few">%1$d cuvinte</item>
         <item quantity="other">%1$d de cuvinte</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Viteza de transcriere</string>
+    <string name="speed_mode_auto">Automat (recomandat)</string>
+    <string name="speed_mode_instant">Rapid pe acest telefon</string>
+    <string name="speed_mode_background">Funcționează în fundal</string>
+    <string name="speed_mode_background_eta">Funcționează în fundal (circa %1$d min pentru 10 min de audio)</string>
+    <string name="speed_card_title">Cum ar trebui să transcrie acest telefon?</string>
+    <string name="speed_card_checking">Se verifică cât de rapid este acest telefon…</string>
+    <string name="speed_card_fast">Acest telefon este suficient de rapid pentru a transcrie cât timp aștepți.</string>
+    <string name="speed_card_background">Acest telefon este mai lent decât timpul real aici. Notele sunt puse în așteptare și se finalizează în fundal, cu o notificare. Poți continua să folosești telefonul.</string>
+    <string name="speed_result">Test de viteză: %1$s x timp real (model %2$s)</string>
+    <string name="speed_result_none">Viteza nu a fost testată încă</string>
+    <string name="speed_test_now">Testează viteza acum</string>
+    <string name="speed_test_hot">Telefonul este prea cald pentru testare. Încearcă din nou în câteva minute.</string>
+    <string name="speed_test_memory">Nu este suficientă memorie liberă pentru a testa acum.</string>
+    <string name="speed_test_busy">O transcriere este în curs. Testează din nou când se termină.</string>
+    <string name="speed_only_charging">Doar în timpul încărcării</string>
+    <string name="speed_only_charging_sub">Notele din fundal așteaptă până când telefonul este conectat la încărcare.</string>
+    <string name="speed_retries">Reîncearcă părțile neclare</string>
+    <string name="speed_retries_sub">Mai lent, dar poate corecta erori. Dezactivat implicit pentru notele din fundal.</string>
+    <string name="speed_short_chunks">Fragmente mai scurte (15 s)</string>
+    <string name="speed_short_chunks_sub">Cu circa 20%% mai rapid pe unele telefoane. Acuratețea nu a fost încă măsurată.</string>
+    <string name="speed_build_fast">Se folosește versiunea mai rapidă pentru procesorul acestui telefon.</string>
+    <string name="speed_build_standard">Se folosește versiunea standard.</string>
+    <string name="speed_queued_eta">Funcționează în fundal, circa %1$d min</string>
+    <string name="notif_bg_title">Se transcrie în fundal</string>
+    <string name="notif_bg_text">%1$d%% finalizat, circa %2$d min rămase</string>
+    <string name="notif_bg_text_nominutes">%1$d%% finalizat</string>
+    <string name="notif_bg_cancel">Anulează</string>
+    <string name="notif_bg_paused_charging">În pauză: se așteaptă încărcătorul</string>
+    <string name="notif_bg_paused_battery">În pauză: bateria este scăzută</string>
+    <string name="notif_bg_paused_saver">În pauză: economisirea bateriei este activă</string>
+    <string name="notif_bg_paused_storage">În pauză: spațiul de stocare este aproape plin</string>
+    <string name="notif_bg_switched">Mai lent decât timpul real pe acest telefon, așa că această notă continuă în fundal.</string>
+    <string name="model_desc_tiny_hi">Model mic doar pentru hindi, pentru telefoane cu memorie redusă</string>
+    <string name="model_accuracy_hindi_only">Doar hindi</string>
+    <string name="model_speed_tiny_hi">Circa 1x timp real pe un telefon accesibil</string>
 </resources>

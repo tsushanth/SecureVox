@@ -402,4 +402,41 @@
     <plurals name="words_count">
         <item quantity="other">%1$d 个词</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">转录速度</string>
+    <string name="speed_mode_auto">自动（推荐）</string>
+    <string name="speed_mode_instant">本机极速模式</string>
+    <string name="speed_mode_background">在后台运行</string>
+    <string name="speed_mode_background_eta">在后台运行（10 分钟音频约需 %1$d 分钟）</string>
+    <string name="speed_card_title">这台手机应该如何转录？</string>
+    <string name="speed_card_checking">正在检测这台手机的速度…</string>
+    <string name="speed_card_fast">这台手机足够快，可以在您等待时完成转录。</string>
+    <string name="speed_card_background">这台手机的处理速度低于实时速度。语音笔记将排队，在后台完成后会通知您。您可以继续使用手机。</string>
+    <string name="speed_result">速度测试：%1$s x 实时速度（%2$s 模型）</string>
+    <string name="speed_result_none">尚未测试速度</string>
+    <string name="speed_test_now">立即测试速度</string>
+    <string name="speed_test_hot">手机温度过高，无法测试。请几分钟后再试。</string>
+    <string name="speed_test_memory">当前可用内存不足，无法测试。</string>
+    <string name="speed_test_busy">正在进行转录。完成后再试一次。</string>
+    <string name="speed_only_charging">仅在充电时</string>
+    <string name="speed_only_charging_sub">后台笔记会等待手机插上充电器后才处理。</string>
+    <string name="speed_retries">重试不清晰的部分</string>
+    <string name="speed_retries_sub">速度较慢，但可能修正错误。后台笔记默认关闭此选项。</string>
+    <string name="speed_short_chunks">更短片段（15 秒）</string>
+    <string name="speed_short_chunks_sub">在某些手机上速度提升约 20%%。准确度尚未测量。</string>
+    <string name="speed_build_fast">正在使用适合这台手机处理器的快速版本。</string>
+    <string name="speed_build_standard">正在使用标准版本。</string>
+    <string name="speed_queued_eta">将在后台运行，约需 %1$d 分钟</string>
+    <string name="notif_bg_title">正在后台转录</string>
+    <string name="notif_bg_text">已完成 %1$d%%，大约剩余 %2$d 分钟</string>
+    <string name="notif_bg_text_nominutes">已完成 %1$d%%</string>
+    <string name="notif_bg_cancel">取消</string>
+    <string name="notif_bg_paused_charging">已暂停：等待连接充电器</string>
+    <string name="notif_bg_paused_battery">已暂停：电量过低</string>
+    <string name="notif_bg_paused_saver">已暂停：省电模式已开启</string>
+    <string name="notif_bg_paused_storage">已暂停：存储空间即将用尽</string>
+    <string name="notif_bg_switched">这台手机的速度低于实时速度，因此该笔记将在后台继续转录。</string>
+    <string name="model_desc_tiny_hi">适用于内存较小手机的印地语专用小型模型</string>
+    <string name="model_accuracy_hindi_only">仅支持印地语</string>
+    <string name="model_speed_tiny_hi">在入门级手机上约为 1x 实时速度</string>
 </resources>

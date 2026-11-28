@@ -1,16 +1,16 @@
 package com.securevox.app.service
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
+import android.database.sqlite.SQLiteFullException
 import android.os.Build
+import android.os.SystemClock
 import android.util.Log
-import androidx.core.app.NotificationCompat
 import androidx.work.*
 import com.securevox.app.R
 import com.securevox.app.data.local.SecureVoxDatabase
 import com.securevox.app.data.model.TranscriptSegment
+import com.securevox.app.data.model.TranscriptionJob
 import com.securevox.app.data.model.WordCodec
 import com.securevox.app.data.model.TranscriptionStatus
 import com.securevox.app.data.repository.RecordingRepository
@@ -28,7 +28,32 @@ import com.securevox.app.speakers.SpeakerModels
 import com.securevox.app.speakers.assignSpeakersByWord
 import com.securevox.app.speakers.hasMultipleSpeakers
 import com.securevox.app.presentation.settings.dataStore
+import com.securevox.app.speed.DecodeSettings
+import com.securevox.app.speed.DeviceConditions
+import com.securevox.app.speed.JobConfig
+import com.securevox.app.speed.JobControl
+import com.securevox.app.speed.JobMachine
+import com.securevox.app.speed.JobNotifications
+import com.securevox.app.speed.JobState
+import com.securevox.app.speed.JobStore
+import com.securevox.app.speed.PaceEvent
+import com.securevox.app.speed.PaceMonitor
+import com.securevox.app.speed.PauseReason
+import com.securevox.app.speed.SpeedPolicy
+import com.securevox.app.speed.SpeedPrefs
+import com.securevox.app.speed.StopReasons
+import com.securevox.app.speed.TranscriptionMode
+import com.securevox.app.speed.toJob
+import com.securevox.app.util.funnel.Step
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.first
 import com.securevox.app.whisper.WhisperModel
 import com.securevox.app.SecureVoxApp
@@ -51,7 +76,13 @@ import com.securevox.app.util.FailureReporter
 import com.securevox.app.notify.TranscriptNotifier
 
 /**
- * WorkManager Worker for background transcription.
+ * WorkManager Worker that transcribes one recording, in 30 s (or 15 s) chunks.
+ *
+ * Every run keeps a checkpoint in the jobs table (see [JobStore]): the chunk and segment the saved transcript ends at,
+ * written in the same transaction as the chunk's segments. A run that is stopped (cancelled, low battery, Android's
+ * foreground-service limit, a kill, an app update) therefore continues from the next chunk instead of starting over.
+ * A [TranscriptionMode.BACKGROUND] job also pauses between chunks for low battery, battery saver and "only while charging",
+ * runs one at a time in order (see [TranscriptionScheduler]), and never fails the queue behind it.
  */
 class TranscriptionWorker(
     context: Context,
@@ -65,6 +96,8 @@ class TranscriptionWorker(
         const val KEY_LANGUAGE = "language"
         /** What queued this run (see Trigger), for the on-phone usage ledger. Optional. */
         const val KEY_TRIGGER = "trigger"
+        /** [TranscriptionMode.code] the job was queued with. Absent on requests queued by app versions before background mode. */
+        const val KEY_MODE = "mode"
         const val KEY_PROGRESS = "progress"
         /** When this run began (epoch ms), reported with every progress update so the list can estimate time left. */
         const val KEY_STARTED_AT = "started_at_ms"
@@ -72,9 +105,6 @@ class TranscriptionWorker(
         const val KEY_MODEL = "model_file"
         const val TAG_TRANSCRIPTION = "transcription"
         const val TAG_RECORDING_PREFIX = "recording:"
-
-        private const val NOTIFICATION_CHANNEL_ID = "transcription"
-        private const val NOTIFICATION_ID = 9101
 
         /** Progress as WorkManager reports it to the UI. */
         fun progressData(progress: Int, startedAtMs: Long, modelFile: String) = workDataOf(
@@ -84,8 +114,8 @@ class TranscriptionWorker(
         )
 
         // Whisper processes 30-second windows; chunk to this size to avoid OOM on large files.
-        // 30s × 16000 samples/s = 480,000 samples ≈ 1.8 MB as FloatArray.
-        private const val CHUNK_SAMPLES = 30 * 16000
+        // 30s x 16000 samples/s = 480,000 samples = 1.8 MB as FloatArray. (15 s chunks: see DecodeSettings.)
+        private const val DEFAULT_CHUNK_SAMPLES = 30 * 16000
         // 1-second overlap between chunks so words at boundaries aren't cut off.
         private const val OVERLAP_SAMPLES = 16000
 
@@ -93,19 +123,27 @@ class TranscriptionWorker(
             recordingId: String,
             modelName: String = "ggml-tiny.bin",
             language: String = "en",
-            trigger: String = Trigger.AUTO.code
+            trigger: String = Trigger.AUTO.code,
+            mode: TranscriptionMode? = null,
+            constraints: Constraints? = null,
+            backoffMinutes: Long = 0L
         ): OneTimeWorkRequest {
             val inputData = workDataOf(
                 KEY_RECORDING_ID to recordingId,
                 KEY_MODEL_NAME to modelName,
                 KEY_LANGUAGE to language,
-                KEY_TRIGGER to trigger
+                KEY_TRIGGER to trigger,
+                *(if (mode != null) arrayOf(KEY_MODE to mode.code) else emptyArray())
             )
 
             return OneTimeWorkRequestBuilder<TranscriptionWorker>()
                 .setInputData(inputData)
                 .addTag(TAG_TRANSCRIPTION)
                 .addTag("$TAG_RECORDING_PREFIX$recordingId")
+                .apply {
+                    if (constraints != null) setConstraints(constraints)
+                    if (backoffMinutes > 0) setBackoffCriteria(BackoffPolicy.LINEAR, backoffMinutes, TimeUnit.MINUTES)
+                }
                 .build()
         }
     }
@@ -115,14 +153,27 @@ class TranscriptionWorker(
         database.recordingDao(),
         database.transcriptSegmentDao()
     )
+    private val jobStore = JobStore(applicationContext)
 
     override suspend fun doWork(): Result = withContext(Dispatchers.Default) {
         val recordingId = inputData.getString(KEY_RECORDING_ID)
             ?: return@withContext Result.failure()
         val modelName = inputData.getString(KEY_MODEL_NAME) ?: "ggml-base.bin"
         val language = inputData.getString(KEY_LANGUAGE) ?: "en"
+        val requestedMode = TranscriptionMode.fromCode(inputData.getString(KEY_MODE))
 
         Log.i(TAG, "Starting transcription for recording: $recordingId")
+
+        var job: TranscriptionJob? = jobStore.get(recordingId)
+        if (requestedMode != null && job == null) {
+            // Queued as a job, but its row is gone: it was cancelled (or its recording deleted) while waiting its turn.
+            Log.i(TAG, "No job for $recordingId any more; nothing to do")
+            JobControl.clear(recordingId)
+            return@withContext Result.success()
+        }
+        var mode = job?.let { TranscriptionMode.fromCode(it.mode) } ?: requestedMode ?: TranscriptionMode.INSTANT
+        // A background job must never fail the queue chained behind it: its outcome is on the recording instead.
+        fun failedResult(): Result = if (mode == TranscriptionMode.BACKGROUND) Result.success() else Result.failure()
 
         // Tracked so a FAILED entry in the local log has real context (how far it got, how long
         // it ran) instead of just an exception message — Logcat's ring buffer can't be relied on
@@ -132,6 +183,19 @@ class TranscriptionWorker(
         var lastTotalChunks = -1
         // Speech engine for this recording (engines package); closed in the finally below.
         var engine: TranscriptionEngine? = null
+        var whisperLibForAbort: WhisperLib? = null
+
+        // Waiting for the charger, low battery, battery saver or low storage: do not even load the model.
+        if (mode == TranscriptionMode.BACKGROUND && job != null) {
+            val reason = JobMachine.pauseReason(DeviceConditions.read(applicationContext, job.onlyWhileCharging))
+            if (reason != null) {
+                Log.i(TAG, "Paused before starting: $reason")
+                jobStore.setState(recordingId, JobState.PAUSED, reason)
+                JobNotifications.postPaused(applicationContext, recordingId, reason, job.toJob().progressPercent)
+                return@withContext Result.retry()
+            }
+        }
+        JobNotifications.clearPaused(applicationContext)
 
         // Confirmed root cause of "won't complete a transcript for meetings": this worker ran as
         // a plain background CoroutineWorker, which Android's WorkManager kills after roughly 10
@@ -140,22 +204,33 @@ class TranscriptionWorker(
         // device. Promoting to a foreground service removes that background time limit — long
         // recordings now run for as long as they actually take, with a visible progress
         // notification instead of silently dying partway through.
-        // Published right away (not only after the first chunk) so the list knows when this run began.
-        setProgressAsync(progressData(0, transcriptionStartedAtMs, modelName))
+        // Published right away (not only after the first chunk) so the list knows when this run began. For a resumed job
+        // the start is moved back by the processing time already spent, so "time left" stays honest.
+        val startedAtForUi = transcriptionStartedAtMs - (job?.activeMs ?: 0L)
+        val startPercent = job?.toJob()?.progressPercent ?: 0
+        setProgressAsync(progressData(startPercent, startedAtForUi, modelName))
 
         try {
-            setForeground(createForegroundInfo(0))
+            setForeground(createForegroundInfo(recordingId, mode, startPercent, null))
         } catch (e: Exception) {
+            // Android 12+ can refuse a foreground service start from the background (and Android 15 after 6 h of dataSync in
+            // 24 h). The job still runs as ordinary work, which Android may stop after about 10 minutes; the checkpoint makes
+            // the next run continue where this one stopped.
             Log.w(TAG, "Could not promote to foreground service, continuing in background", e)
         }
 
         try {
-            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.IN_PROGRESS, 0)
+            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.IN_PROGRESS, startPercent)
 
             val recording = repository.getRecordingById(recordingId)
-                ?: return@withContext Result.failure()
+            if (recording == null) {
+                jobStore.delete(recordingId)
+                return@withContext failedResult()
+            }
 
             val whisperLib = WhisperLib(applicationContext)
+            whisperLibForAbort = whisperLib
+            JobControl.register(recordingId, whisperLib)
             val modelManager = SecureVoxApp.instance.modelManager
 
             val whisperModel = WhisperModel.fromFileName(modelName) ?: WhisperModel.TINY
@@ -169,7 +244,8 @@ class TranscriptionWorker(
                 FailureReporter.failure("transcription.run", reason = "model_missing", context = mapOf("model" to whisperModel.fileName))
                 ledgerFailure(whisperModel, TranscribeFailClass.MODEL_MISSING, transcriptionStartedAtMs)
                 repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                return@withContext Result.failure()
+                jobStore.delete(recordingId)
+                return@withContext failedResult()
             }
 
             val modelPath = modelManager.getModelPath(whisperModel)
@@ -181,27 +257,62 @@ class TranscriptionWorker(
                 FailureReporter.failure("transcription.run", reason = "model_init_failed", context = mapOf("model" to whisperModel.fileName))
                 ledgerFailure(whisperModel, TranscribeFailClass.MODEL_INIT_FAILED, transcriptionStartedAtMs)
                 repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
-                return@withContext Result.failure()
+                jobStore.delete(recordingId)
+                return@withContext failedResult()
             }
 
             // Open audio file and get WAV metadata without loading the whole file
             val wavInfo = WavReader.readWavInfo(recording.audioFilePath)
             if (wavInfo == null) {
                 Log.e(TAG, "Failed to parse WAV info")
-                FailureReporter.failure("transcription.run", reason = "audio_unreadable")
+                val missing = !File(recording.audioFilePath).exists()
+                FailureReporter.failure("transcription.run", reason = if (missing) "audio_missing" else "audio_unreadable")
                 ledgerFailure(whisperModel, TranscribeFailClass.AUDIO_UNREADABLE, transcriptionStartedAtMs)
                 repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
+                jobStore.delete(recordingId)
                 whisperLib.release()
-                return@withContext Result.failure()
+                return@withContext failedResult()
             }
 
+            // A request queued by an older app version has no job row yet: make one now (same settings as before: Instant).
+            val audioFile = File(recording.audioFilePath)
             val totalAudioSamples = wavInfo.totalMonoSamples
-            val totalChunks = (((totalAudioSamples + CHUNK_SAMPLES - 1) / CHUNK_SAMPLES).coerceAtLeast(1)).toInt()
+            val jobRow: TranscriptionJob = job ?: run {
+                val created = TranscriptionJob(
+                    recordingId = recordingId, state = JobState.RUNNING.name, mode = mode.code, enqueuedAtMs = System.currentTimeMillis(),
+                    modelFile = whisperModel.fileName, language = language, chunkSamples = DEFAULT_CHUNK_SAMPLES, retriesOff = false,
+                    audioSizeBytes = audioFile.length(), audioModifiedMs = audioFile.lastModified(),
+                    audioMs = totalAudioSamples * 1000L / DecodeSettings.SAMPLE_RATE,
+                    totalChunks = (((totalAudioSamples + DEFAULT_CHUNK_SAMPLES - 1) / DEFAULT_CHUNK_SAMPLES).coerceAtLeast(1)).toInt(),
+                    nextChunk = 0, nextSegmentIndex = 0, pause = null, onlyWhileCharging = false, expectedRtf = 0.0, activeMs = 0L,
+                    updatedAtMs = System.currentTimeMillis()
+                )
+                jobStore.upsert(created)
+                created
+            }
+            val chunkSamples = jobRow.chunkSamples
+            var retriesOff = jobRow.retriesOff
+            val totalChunks = (((totalAudioSamples + chunkSamples - 1) / chunkSamples).coerceAtLeast(1)).toInt()
             lastTotalChunks = totalChunks
-            Log.i(TAG, "Audio: ${totalAudioSamples} samples, processing in $totalChunks chunks")
+            val totalAudioMs = totalAudioSamples * 1000L / DecodeSettings.SAMPLE_RATE
 
-            val allSegments = mutableListOf<TranscriptSegment>()
-            var segmentIndex = 0
+            // Continue from the checkpoint when everything it depends on is unchanged, else start over.
+            val nowConfig = JobConfig(whisperModel.fileName, language, chunkSamples, retriesOff, audioFile.length(), audioFile.lastModified())
+            val resume = JobMachine.resumePoint(jobRow.toJob().copy(totalChunks = totalChunks), nowConfig)
+            if (resume.startChunk == 0) {
+                if (resume.restarted) Log.i(TAG, "Checkpoint not reusable (${resume.why}); starting over")
+                jobStore.restartFromBeginning(recordingId)
+            } else {
+                Log.i(TAG, "Resuming at chunk ${resume.startChunk}/$totalChunks, segment ${resume.startSegmentIndex}")
+                jobStore.trimToCheckpoint(recordingId, resume.startSegmentIndex)
+            }
+            jobStore.setState(recordingId, JobState.RUNNING)
+            Log.i(TAG, "Audio: ${totalAudioSamples} samples, processing in $totalChunks chunks of $chunkSamples")
+
+            var segmentIndex = resume.startSegmentIndex
+            var activeMs = if (resume.startChunk > 0) jobRow.activeMs else 0L
+            var monitor = PaceMonitor(mode, jobRow.expectedRtf.takeIf { it > 0.0 })
+            var switchedNote: String? = null
 
             // Custom Dictionary: terms become the model's initial prompt, and the finished text is then
             // corrected to the user's spelling (see data/DictionaryCorrector.kt). Failure to read it never fails a recording.
@@ -219,76 +330,155 @@ class TranscriptionWorker(
             val activeEngine = EngineManager.createEngine(applicationContext, WhisperEngine(whisperLib), language, recordingId)
             engine = activeEngine
 
-            repository.deleteSegmentsForRecording(recordingId)
-
-            for (chunkIdx in 0 until totalChunks) {
-                lastChunkIndexReached = chunkIdx
-                val chunkStartSample = ChunkTiming.chunkStartSample(chunkIdx, CHUNK_SAMPLES, OVERLAP_SAMPLES)
-                val chunkEndSample = minOf(chunkStartSample + CHUNK_SAMPLES + OVERLAP_SAMPLES, totalAudioSamples.toInt())
-
-                val chunkData = WavReader.loadAudioChunk(wavInfo, chunkStartSample, chunkEndSample)
-                if (chunkData == null) {
-                    Log.e(TAG, "Failed to load chunk $chunkIdx")
-                    // The chunk is skipped, so the transcript silently has a gap: worth knowing about.
-                    FailureReporter.failure("transcription.chunk", reason = "chunk_load_failed", context = mapOf("chunk" to chunkIdx.toString(), "chunks" to totalChunks.toString()))
-                    continue
+            // Android stops a worker (constraint lost, time limit, cancel) by cancelling this coroutine, but the native
+            // decoder only notices at its next check: tell it to stop now instead of at the end of the chunk.
+            val parentJob = currentCoroutineContext().job
+            val loopEnd = coroutineScope {
+                val watcher = launch {
+                    try { awaitCancellation() } finally { if (parentJob.isCancelled) whisperLib.requestAbort() }
                 }
-
-                val chunkOffsetMs = ChunkTiming.chunkOffsetMs(chunkStartSample)
-
-                // ENGINES dispatch hook: was whisperLib.transcribe(chunkData, language, onProgress).
-                val chunkSegments = activeEngine.transcribe(
-                    ChunkRequest(chunkData, language, if (chunkIdx > 0) OVERLAP_SAMPLES * 1000L / 16000L else 0L, dictionaryPrompt),
-                    onProgress = { chunkProgress ->
-                        val overall = ((chunkIdx * 100 + chunkProgress) / totalChunks).coerceIn(0, 99)
-                        setProgressAsync(progressData(overall, transcriptionStartedAtMs, whisperModel.fileName))
-                    }
-                )
-
-                // Adjust timestamps by chunk offset and filter out overlap duplicates
-                val overlapMs = ChunkTiming.overlapMs(chunkIdx, OVERLAP_SAMPLES)
-                // chunkOffsetMs already points at the chunk's first sample (overlap included), so
-                // a chunk-relative time maps to chunkOffsetMs + time. The old "- overlapMs" put
-                // every segment after the first chunk about one second too early.
-                val newSegments = chunkSegments
-                    .filter { ChunkTiming.isNewSegment(it.startTimeMs, overlapMs) } // skip overlap from previous chunk
-                    .map { seg ->
-                        // Hinglish: Devanagari from the Hindi decoder is written in Roman letters, text and words alike.
-                        val shown = OutputScript.apply(language, seg)
-                        val (fixedText, fixedWords) = dictionaryCorrector.correctSegment(shown.text, shown.words)
-                        TranscriptSegment(
-                            recordingId = recordingId,
-                            text = fixedText,
-                            startTimeMs = ChunkTiming.toRecordingMs(seg.startTimeMs, chunkOffsetMs),
-                            endTimeMs = ChunkTiming.toRecordingMs(seg.endTimeMs, chunkOffsetMs),
-                            segmentIndex = segmentIndex++,
-                            // Word timing: same offset as the segment; "" when none were produced.
-                            words = WordCodec.encode(fixedWords.map { it.shifted(chunkOffsetMs) })
-                        )
-                    }
-
-                allSegments.addAll(newSegments)
-
-                // Save incrementally so partial results appear in UI during long transcriptions
-                if (newSegments.isNotEmpty()) {
-                    repository.saveSegments(newSegments)
-                }
-
-                val progress = ((chunkIdx + 1) * 100 / totalChunks).coerceIn(0, 99)
-                setProgressAsync(progressData(progress, transcriptionStartedAtMs, whisperModel.fileName))
                 try {
-                    setForeground(createForegroundInfo(progress))
-                } catch (e: Exception) {
-                    Log.w(TAG, "Could not update foreground notification", e)
+                    var outcome: LoopEnd = LoopEnd.Finished
+                    chunks@ for (chunkIdx in resume.startChunk until totalChunks) {
+                        lastChunkIndexReached = chunkIdx
+
+                        if (JobControl.isCancelled(recordingId)) { outcome = LoopEnd.Cancelled; break@chunks }
+                        if (!audioFile.exists()) { outcome = LoopEnd.AudioMissing; break@chunks }
+                        if (mode == TranscriptionMode.BACKGROUND) {
+                            val pause = JobMachine.pauseReason(DeviceConditions.read(applicationContext, jobRow.onlyWhileCharging))
+                            if (pause != null) { outcome = LoopEnd.Paused(pause); break@chunks }
+                        }
+
+                        val chunkClockStart = SystemClock.elapsedRealtime()
+                        val chunkStartSample = ChunkTiming.chunkStartSample(chunkIdx, chunkSamples, OVERLAP_SAMPLES)
+                        val chunkEndSample = minOf(chunkStartSample + chunkSamples + OVERLAP_SAMPLES, totalAudioSamples.toInt())
+
+                        val chunkData = WavReader.loadAudioChunk(wavInfo, chunkStartSample, chunkEndSample)
+                        if (chunkData == null) {
+                            Log.e(TAG, "Failed to load chunk $chunkIdx")
+                            // The chunk is skipped, so the transcript silently has a gap: worth knowing about.
+                            FailureReporter.failure("transcription.chunk", reason = "chunk_load_failed", context = mapOf("chunk" to chunkIdx.toString(), "chunks" to totalChunks.toString()))
+                            // Still move the checkpoint on, or a resume would retry the unreadable chunk forever.
+                            jobStore.commitChunk(recordingId, emptyList(), chunkIdx + 1, segmentIndex, activeMs)
+                            continue
+                        }
+
+                        val chunkOffsetMs = ChunkTiming.chunkOffsetMs(chunkStartSample)
+
+                        // ENGINES dispatch hook: was whisperLib.transcribe(chunkData, language, onProgress).
+                        val chunkSegments = try {
+                            activeEngine.transcribe(
+                                ChunkRequest(chunkData, language, if (chunkIdx > 0) OVERLAP_SAMPLES * 1000L / 16000L else 0L, dictionaryPrompt, retriesOff),
+                                onProgress = { chunkProgress ->
+                                    val overall = ((chunkIdx * 100 + chunkProgress) / totalChunks).coerceIn(0, 99)
+                                    setProgressAsync(progressData(overall, startedAtForUi, whisperModel.fileName))
+                                }
+                            )
+                        } catch (e: WhisperLib.AbortedException) {
+                            // Stopped on purpose: by Cancel (see JobControl) or because Android is stopping this worker.
+                            outcome = if (JobControl.isCancelled(recordingId)) LoopEnd.Cancelled else LoopEnd.Stopped
+                            break@chunks
+                        }
+
+                        // Adjust timestamps by chunk offset and filter out overlap duplicates
+                        val overlapMs = ChunkTiming.overlapMs(chunkIdx, OVERLAP_SAMPLES)
+                        // chunkOffsetMs already points at the chunk's first sample (overlap included), so
+                        // a chunk-relative time maps to chunkOffsetMs + time. The old "- overlapMs" put
+                        // every segment after the first chunk about one second too early.
+                        val newSegments = chunkSegments
+                            .filter { ChunkTiming.isNewSegment(it.startTimeMs, overlapMs) } // skip overlap from previous chunk
+                            .map { seg ->
+                                // Hinglish: Devanagari from the Hindi decoder is written in Roman letters, text and words alike.
+                                val shown = OutputScript.apply(language, seg)
+                                val (fixedText, fixedWords) = dictionaryCorrector.correctSegment(shown.text, shown.words)
+                                TranscriptSegment(
+                                    recordingId = recordingId,
+                                    text = fixedText,
+                                    startTimeMs = ChunkTiming.toRecordingMs(seg.startTimeMs, chunkOffsetMs),
+                                    endTimeMs = ChunkTiming.toRecordingMs(seg.endTimeMs, chunkOffsetMs),
+                                    segmentIndex = segmentIndex++,
+                                    // Word timing: same offset as the segment; "" when none were produced.
+                                    words = WordCodec.encode(fixedWords.map { it.shifted(chunkOffsetMs) })
+                                )
+                            }
+
+                        val chunkWallMs = SystemClock.elapsedRealtime() - chunkClockStart
+                        activeMs += chunkWallMs
+                        // Save incrementally so partial results appear in UI during long transcriptions. The segments and the
+                        // checkpoint are written together, so a kill at any moment resumes cleanly.
+                        jobStore.commitChunk(recordingId, newSegments, chunkIdx + 1, segmentIndex, activeMs)
+
+                        val progress = ((chunkIdx + 1) * 100 / totalChunks).coerceIn(0, 99)
+                        setProgressAsync(progressData(progress, startedAtForUi, whisperModel.fileName))
+                        repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.IN_PROGRESS, progress)
+
+                        // Pace: tell the user when reality differs from what they were told, and move a note that cannot keep
+                        // up with real time over to the background queue's settings.
+                        val audioMsOfChunk = (chunkEndSample - chunkStartSample) * 1000L / DecodeSettings.SAMPLE_RATE
+                        when (val event = monitor.onChunk(audioMsOfChunk, chunkWallMs)) {
+                            PaceEvent.SwitchToBackground -> {
+                                mode = TranscriptionMode.BACKGROUND
+                                retriesOff = SpeedPrefs.decodeFor(applicationContext, TranscriptionMode.BACKGROUND).retriesOff
+                                val observed = monitor.currentRtf ?: 0.0
+                                jobStore.setModeAndSettings(recordingId, mode, retriesOff, observed)
+                                monitor = PaceMonitor(mode, observed.takeIf { it > 0.0 })
+                                switchedNote = applicationContext.getString(R.string.notif_bg_switched)
+                                funnel().step(Step.MODE_SWITCHED)
+                                Log.i(TAG, "Slower than real time on chunk $chunkIdx: continuing as a background job")
+                            }
+                            is PaceEvent.UpdateEstimate -> jobStore.setExpectedRtf(recordingId, event.rtf)
+                            PaceEvent.None -> Unit
+                        }
+                        val remainingAudioMs = (totalAudioMs - (chunkIdx + 1).toLong() * chunkSamples * 1000L / DecodeSettings.SAMPLE_RATE).coerceAtLeast(0L)
+                        val etaMin = monitor.currentRtf?.let { SpeedPolicy.etaMinutes(it, remainingAudioMs, margin = 1.0) }
+                            ?.takeIf { remainingAudioMs > 0 }
+                        try {
+                            setForeground(createForegroundInfo(recordingId, mode, progress, etaMin, switchedNote))
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Could not update foreground notification", e)
+                        }
+                        Log.i(TAG, "Chunk $chunkIdx/$totalChunks done, ${newSegments.size} segments, progress=$progress%")
+                    }
+                    outcome
+                } finally {
+                    watcher.cancel()
                 }
-                Log.i(TAG, "Chunk $chunkIdx/$totalChunks done, ${newSegments.size} segments, progress=$progress%")
             }
 
-            // Remember how fast this phone ran this model, so the next run can show an honest estimate up front.
-            TranscriptionEta.measuredSpeed(
-                processingMs = System.currentTimeMillis() - transcriptionStartedAtMs,
-                audioMs = totalAudioSamples * 1000L / 16000L
-            )?.let { TranscriptionSpeedStore.put(applicationContext, whisperModel.fileName, it) }
+            when (val end = loopEnd) {
+                LoopEnd.Finished -> Unit
+                LoopEnd.Cancelled -> {
+                    // JobControl already removed the row and marked the recording; the partial transcript stays.
+                    Log.i(TAG, "Cancelled by the user at chunk $lastChunkIndexReached")
+                    JobControl.clear(recordingId)
+                    return@withContext Result.success()
+                }
+                LoopEnd.AudioMissing -> {
+                    Log.e(TAG, "Audio file disappeared during the job")
+                    FailureReporter.failure("transcription.run", reason = "audio_missing", context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
+                    ledgerFailure(whisperModel, TranscribeFailClass.AUDIO_UNREADABLE, transcriptionStartedAtMs)
+                    repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
+                    jobStore.delete(recordingId)
+                    return@withContext failedResult()
+                }
+                is LoopEnd.Paused -> {
+                    Log.i(TAG, "Pausing: ${end.reason}")
+                    jobStore.setState(recordingId, JobState.PAUSED, end.reason)
+                    JobNotifications.postPaused(applicationContext, recordingId, end.reason, ((lastChunkIndexReached) * 100 / totalChunks).coerceIn(0, 99))
+                    return@withContext Result.retry()
+                }
+                LoopEnd.Stopped -> {
+                    // Not asked for by us: WorkManager is stopping this run. Surface it as a cancellation so the catch below records why.
+                    currentCoroutineContext().ensureActive()
+                    jobStore.setState(recordingId, JobState.PAUSED, PauseReason.SYSTEM_STOP)
+                    return@withContext Result.retry()
+                }
+            }
+
+            // Remember how fast this phone ran this model, so the next run can show an honest estimate up front. Only the
+            // time spent working counts: waiting for the charger or the next window must not make the phone look slow.
+            TranscriptionEta.measuredSpeed(processingMs = activeMs, audioMs = totalAudioMs)
+                ?.let { TranscriptionSpeedStore.put(applicationContext, whisperModel.fileName, it) }
 
             // Free the Whisper model before the speaker pass loads its own models.
             activeEngine.close()
@@ -296,49 +486,87 @@ class TranscriptionWorker(
             labelSpeakers(recordingId, recording.audioFilePath)
 
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)
-            Log.i(TAG, "Transcription completed: ${allSegments.size} total segments")
+            jobStore.delete(recordingId)
+            val producedText = segmentIndex > 0
+            Log.i(TAG, "Transcription completed: $segmentIndex total segments")
             FunnelHooks.onTranscriptionCompleted(
-                funnel(), whisperModel, System.currentTimeMillis() - transcriptionStartedAtMs,
-                totalAudioSamples * 1000L / 16000L, noSpeech = allSegments.isEmpty()
+                funnel(), whisperModel, activeMs, totalAudioMs, noSpeech = !producedText
             )
 
             // Tell the user it is ready (skipped when notifications are off or they are already looking at it).
             val latestTitle = repository.getRecordingById(recordingId)?.title ?: recording.title
-            TranscriptNotifier.notifyReady(applicationContext, recordingId, latestTitle, hasTranscript = allSegments.isNotEmpty())
+            TranscriptNotifier.notifyReady(applicationContext, recordingId, latestTitle, hasTranscript = producedText)
 
             Result.success()
 
+        } catch (e: CancellationException) {
+            // Android stopped this run (a constraint was lost, the foreground service hit its time limit, an update, a cancel).
+            // Record why while the checkpoint is still valid, then let the cancellation propagate: WorkManager restarts it.
+            withContext(NonCancellable) {
+                val pause = StopReasons.pauseFor(stopReasonOrUnknown())
+                if (pause != null && !JobControl.isCancelled(recordingId) && jobStore.get(recordingId) != null) {
+                    jobStore.setState(recordingId, JobState.PAUSED, pause)
+                    JobNotifications.postPaused(applicationContext, recordingId, pause, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
+                }
+            }
+            throw e
         } catch (e: OutOfMemoryError) {
             Log.e(TAG, "OOM during transcription — device RAM too low", e)
             FailureReporter.failure("transcription.run", e, reason = "oom", context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
             ledgerFailure(WhisperModel.fromFileName(modelName), TranscribeFailClass.OOM, transcriptionStartedAtMs)
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
+            jobStore.delete(recordingId)
             logFailureToDisk(
                 recordingId, "OutOfMemoryError", e.message,
                 transcriptionStartedAtMs, lastChunkIndexReached, lastTotalChunks
             )
-            Result.failure()
+            failedResult()
+        } catch (e: SQLiteFullException) {
+            // Storage is full: the saved part is intact (each chunk is one transaction). Wait until there is room, then continue.
+            Log.w(TAG, "Storage full; pausing", e)
+            jobStore.setState(recordingId, JobState.PAUSED, PauseReason.STORAGE_LOW)
+            JobNotifications.postPaused(applicationContext, recordingId, PauseReason.STORAGE_LOW, (lastChunkIndexReached.coerceAtLeast(0) * 100 / lastTotalChunks.coerceAtLeast(1)).coerceIn(0, 99))
+            Result.retry()
         } catch (e: Exception) {
             // The user deleted the recording while it was being transcribed: the segment insert hit the
             // foreign key. Nothing to repair and nothing to report; the transcript has nowhere to go.
             val stillThere = try { repository.getRecordingById(recordingId) != null } catch (_: Exception) { true }
             if (RecordingGone.deletedMidRun(e, stillThere)) {
                 Log.i(TAG, "Recording $recordingId was deleted during transcription; stopping quietly")
-                return@withContext Result.failure()
+                return@withContext failedResult()
             }
             Log.e(TAG, "Transcription failed", e)
             FailureReporter.failure("transcription.run", e, context = progressContext(lastChunkIndexReached, lastTotalChunks, transcriptionStartedAtMs))
             ledgerFailure(WhisperModel.fromFileName(modelName), TranscribeFailClass.OTHER, transcriptionStartedAtMs)
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.FAILED, 0)
+            jobStore.delete(recordingId)
             logFailureToDisk(
                 recordingId, e.javaClass.simpleName, e.message,
                 transcriptionStartedAtMs, lastChunkIndexReached, lastTotalChunks
             )
-            Result.failure()
+            failedResult()
         } finally {
+            JobControl.unregister(recordingId)
             engine?.close() // ENGINES: also frees the alternative engine on failure/cancel (idempotent)
+            // The speech model (hundreds of MB) must not outlive a paused, stopped or failed run: a worker that
+            // is retried later loads its own. Idempotent: the success path has already released it.
+            whisperLibForAbort?.release()
         }
     }
+
+    /** How the loop over the chunks ended. */
+    private sealed interface LoopEnd {
+        data object Finished : LoopEnd
+        data object Cancelled : LoopEnd
+        data object AudioMissing : LoopEnd
+        data object Stopped : LoopEnd
+        data class Paused(val reason: PauseReason) : LoopEnd
+    }
+
+    // The stop reason exists from Android 12 (API 31); before that every stop is "unknown", which resumes from the checkpoint like any other.
+    private fun stopReasonOrUnknown(): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) try { stopReason } catch (e: Exception) { WorkInfo.STOP_REASON_UNKNOWN }
+        else WorkInfo.STOP_REASON_UNKNOWN
 
     /**
      * Optional second pass: labels who is speaking. It must never fail the transcription, so
@@ -393,29 +621,19 @@ class TranscriptionWorker(
         )
     }
 
-    private fun createForegroundInfo(progress: Int): ForegroundInfo {
-        val notificationManager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                NOTIFICATION_CHANNEL_ID,
-                applicationContext.getString(R.string.notif_channel_progress_name),
-                NotificationManager.IMPORTANCE_LOW
-            ).apply { description = applicationContext.getString(R.string.notif_channel_progress_description) }
-            notificationManager.createNotificationChannel(channel)
-        }
-
-        val notification = NotificationCompat.Builder(applicationContext, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle(applicationContext.getString(R.string.notif_progress_title))
-            .setContentText(applicationContext.getString(R.string.notif_progress_text, progress))
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setOngoing(true)
-            .setProgress(100, progress, false)
-            .build()
-
+    private fun createForegroundInfo(
+        recordingId: String, mode: TranscriptionMode, progress: Int, etaMinutes: Int?, note: String? = null
+    ): ForegroundInfo {
+        val notification = JobNotifications.progress(applicationContext, recordingId, mode, progress, etaMinutes, note)
+        // dataSync is the foreground service type this work runs under: see the justification in docs/background-transcription.md.
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            ForegroundInfo(JobNotifications.ONGOING_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
-            ForegroundInfo(NOTIFICATION_ID, notification)
+            ForegroundInfo(JobNotifications.ONGOING_ID, notification)
         }
     }
+
+    /** Used by WorkManager to start the foreground service before doWork runs (and by expedited work); the percent is refreshed from doWork. */
+    override suspend fun getForegroundInfo(): ForegroundInfo =
+        createForegroundInfo(inputData.getString(KEY_RECORDING_ID).orEmpty(), TranscriptionMode.fromCode(inputData.getString(KEY_MODE)) ?: TranscriptionMode.INSTANT, 0, null)
 }

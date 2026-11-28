@@ -403,4 +403,41 @@
         <item quantity="one">%1$d शब्द</item>
         <item quantity="other">%1$d शब्द</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">ट्रांसक्रिप्शन की गति</string>
+    <string name="speed_mode_auto">ऑटोमैटिक (सुझाया गया)</string>
+    <string name="speed_mode_instant">इस फ़ोन पर तेज़</string>
+    <string name="speed_mode_background">बैकग्राउंड में चलता है</string>
+    <string name="speed_mode_background_eta">बैकग्राउंड में चलता है (10 मिनट के ऑडियो के लिए लगभग %1$d मिनट)</string>
+    <string name="speed_card_title">यह फ़ोन ट्रांसक्राइब कैसे करे?</string>
+    <string name="speed_card_checking">यह फ़ोन कितना तेज़ है, जाँच की जा रही है…</string>
+    <string name="speed_card_fast">यह फ़ोन इतना तेज़ है कि आपके इंतज़ार के दौरान ही ट्रांसक्राइब कर सकता है।</string>
+    <string name="speed_card_background">यह फ़ोन यहाँ रीयल टाइम से धीमा है। नोट्स कतार में रहते हैं और बैकग्राउंड में पूरे होते हैं, साथ में एक नोटिफ़िकेशन मिलता है। आप फ़ोन का इस्तेमाल करते रह सकते हैं।</string>
+    <string name="speed_result">स्पीड टेस्ट: %1$s x रीयल टाइम (%2$s मॉडल)</string>
+    <string name="speed_result_none">अभी तक स्पीड टेस्ट नहीं हुआ</string>
+    <string name="speed_test_now">अभी स्पीड टेस्ट करें</string>
+    <string name="speed_test_hot">फ़ोन टेस्ट के लिए बहुत गरम है। कुछ मिनट में फिर से कोशिश करें।</string>
+    <string name="speed_test_memory">अभी टेस्ट के लिए पर्याप्त खाली मेमोरी नहीं है।</string>
+    <string name="speed_test_busy">एक ट्रांसक्रिप्शन चल रहा है। पूरा होने पर फिर से टेस्ट करें।</string>
+    <string name="speed_only_charging">सिर्फ़ चार्जिंग के दौरान</string>
+    <string name="speed_only_charging_sub">बैकग्राउंड नोट्स फ़ोन चार्जर से जुड़ने तक इंतज़ार करते हैं।</string>
+    <string name="speed_retries">अस्पष्ट हिस्सों को फिर से कोशिश करें</string>
+    <string name="speed_retries_sub">धीमा, लेकिन गलतियाँ ठीक कर सकता है। बैकग्राउंड नोट्स के लिए डिफ़ॉल्ट रूप से बंद।</string>
+    <string name="speed_short_chunks">छोटे हिस्से (15 सेकंड)</string>
+    <string name="speed_short_chunks_sub">कुछ फ़ोन पर लगभग 20%% तेज़। सटीकता अभी मापी नहीं गई है।</string>
+    <string name="speed_build_fast">इस फ़ोन के प्रोसेसर के लिए तेज़ बिल्ड का इस्तेमाल किया जा रहा है।</string>
+    <string name="speed_build_standard">स्टैंडर्ड बिल्ड का इस्तेमाल किया जा रहा है।</string>
+    <string name="speed_queued_eta">बैकग्राउंड में चलता है, लगभग %1$d मिनट</string>
+    <string name="notif_bg_title">बैकग्राउंड में ट्रांसक्राइब हो रहा है</string>
+    <string name="notif_bg_text">%1$d%% पूरा, लगभग %2$d मिनट बाकी</string>
+    <string name="notif_bg_text_nominutes">%1$d%% पूरा</string>
+    <string name="notif_bg_cancel">रद्द करें</string>
+    <string name="notif_bg_paused_charging">रुका हुआ: चार्जर का इंतज़ार</string>
+    <string name="notif_bg_paused_battery">रुका हुआ: बैटरी कम है</string>
+    <string name="notif_bg_paused_saver">रुका हुआ: बैटरी सेवर ऑन है</string>
+    <string name="notif_bg_paused_storage">रुका हुआ: स्टोरेज लगभग भर गई है</string>
+    <string name="notif_bg_switched">इस फ़ोन पर रीयल टाइम से धीमा है, इसलिए यह नोट बैकग्राउंड में जारी है।</string>
+    <string name="model_desc_tiny_hi">कम मेमोरी वाले फ़ोन के लिए सिर्फ़ हिंदी वाला छोटा मॉडल</string>
+    <string name="model_accuracy_hindi_only">सिर्फ़ हिंदी</string>
+    <string name="model_speed_tiny_hi">बजट फ़ोन पर लगभग 1x रीयल टाइम</string>
 </resources>

@@ -31,7 +31,7 @@ object LanguageQuality {
      */
     fun autoUpgrade(language: WhisperLanguage, selected: WhisperModel, downloaded: Set<WhisperModel>): WhisperModel? {
         if (language.tierFor(selected) != QualityTier.POOR) return null
-        return WhisperModel.entries
+        return WhisperModel.available
             .filter { it in downloaded && language.tierFor(it) < language.tierFor(selected) }
             .minWithOrNull(compareBy({ language.tierFor(it) }, { it.sizeBytes }))
     }

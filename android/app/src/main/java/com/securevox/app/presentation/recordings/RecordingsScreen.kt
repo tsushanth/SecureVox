@@ -148,6 +148,14 @@ fun RecordingsScreen(
     LaunchedEffect(Unit) {
         viewModel.transcriptionQueued.collect { offerNotifications() }
     }
+    // A note that will run in the background says so, with how long it should take.
+    LaunchedEffect(Unit) {
+        viewModel.scheduled.collect { s ->
+            if (s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND && s.etaMinutes != null) {
+                Toast.makeText(context, context.getString(R.string.speed_queued_eta, s.etaMinutes), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     LaunchedEffect(Unit) {
         viewModel.nothingRecorded.collect {
             Toast.makeText(context, R.string.nothing_recorded_toast, Toast.LENGTH_SHORT).show()
@@ -391,6 +399,9 @@ fun RecordingsScreen(
                     onDismiss = { viewModel.dismissModelUpgrade() }
                 )
             }
+
+            // Speed of this phone for transcription: measured once in the background, then which way notes will run.
+            com.securevox.app.speed.SpeedModeCard(enabled = !isRecording && hasModel && !showModelUpgrade)
 
             // One-time question about anonymous crash reports; not stacked on top of the model upgrade card.
             if (showReportsPrompt && !isRecording && !showModelUpgrade) {

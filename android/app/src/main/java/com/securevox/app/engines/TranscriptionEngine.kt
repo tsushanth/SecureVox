@@ -14,7 +14,9 @@ class ChunkRequest(
     val language: String,
     val leadingOverlapMs: Long = 0L,
     /** Custom Dictionary hint for the model's initial prompt; "" when the dictionary is empty. Engines that cannot use it ignore it. */
-    val prompt: String = ""
+    val prompt: String = "",
+    /** True: the decoder never retries at a higher temperature (batch jobs). Engines other than whisper.cpp ignore it. */
+    val retriesOff: Boolean = false
 )
 
 /**
@@ -38,7 +40,8 @@ class WhisperEngine(private val lib: WhisperLib) : TranscriptionEngine {
         WhisperLanguage.decoderCode(request.language).let { decoder ->
             lib.transcribe(
                 audioData = request.audio, language = decoder, onProgress = onProgress,
-                prompt = LanguagePrompt.build(request.language, request.prompt)
+                prompt = LanguagePrompt.build(request.language, request.prompt),
+                retriesOff = request.retriesOff
             )
         }
 }

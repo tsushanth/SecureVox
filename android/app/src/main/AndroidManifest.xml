@@ -8,7 +8,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- Lets TranscriptionWorker promote itself to a foreground service via setForeground(),
-         removing WorkManager's ~10min background-execution limit for meeting-length recordings. -->
+         removing WorkManager's ~10min background-execution limit for meeting-length recordings (and for background
+         transcription jobs, which can run for hours on a slow phone). Type dataSync: it is the type the Android docs list for
+         "local file processing", it exists on every Android version this app supports, and the app already declares it. The
+         alternative, mediaProcessing, only exists from Android 15 and is described for transcoding media. See
+         docs/background-transcription.md for the reasoning and the Android 15 six-hour limit handling. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -80,6 +84,11 @@
         <!-- WorkManager's own service that backs setForeground() calls — must declare the same
              foregroundServiceType TranscriptionWorker passes to ForegroundInfo, or lint (and the
              OS) reject the promotion. -->
+        <!-- Cancel button of the transcription notifications. Not exported: only this app's own PendingIntent can reach it. -->
+        <receiver
+            android:name=".speed.JobControlReceiver"
+            android:exported="false" />
+
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"

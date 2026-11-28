@@ -402,4 +402,41 @@
     <plurals name="words_count">
         <item quantity="other">%1$d kata</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Kecepatan transkripsi</string>
+    <string name="speed_mode_auto">Otomatis (disarankan)</string>
+    <string name="speed_mode_instant">Cepat di ponsel ini</string>
+    <string name="speed_mode_background">Berjalan di latar belakang</string>
+    <string name="speed_mode_background_eta">Berjalan di latar belakang (sekitar %1$d menit untuk 10 menit audio)</string>
+    <string name="speed_card_title">Bagaimana ponsel ini sebaiknya mentranskripsi?</string>
+    <string name="speed_card_checking">Memeriksa seberapa cepat ponsel ini…</string>
+    <string name="speed_card_fast">Ponsel ini cukup cepat untuk mentranskripsi sambil Anda menunggu.</string>
+    <string name="speed_card_background">Ponsel ini lebih lambat dari waktu nyata. Catatan akan masuk antrean dan selesai di latar belakang, dengan notifikasi. Anda tetap bisa menggunakan ponsel.</string>
+    <string name="speed_result">Uji kecepatan: %1$s x waktu nyata (model %2$s)</string>
+    <string name="speed_result_none">Kecepatan belum diuji</string>
+    <string name="speed_test_now">Uji kecepatan sekarang</string>
+    <string name="speed_test_hot">Ponsel terlalu panas untuk diuji. Coba lagi dalam beberapa menit.</string>
+    <string name="speed_test_memory">Memori kosong tidak cukup untuk menguji sekarang.</string>
+    <string name="speed_test_busy">Transkripsi sedang berjalan. Uji lagi setelah selesai.</string>
+    <string name="speed_only_charging">Hanya saat mengisi daya</string>
+    <string name="speed_only_charging_sub">Catatan latar belakang menunggu hingga ponsel terhubung ke pengisi daya.</string>
+    <string name="speed_retries">Coba ulang bagian yang tidak jelas</string>
+    <string name="speed_retries_sub">Lebih lambat, dan dapat memperbaiki kesalahan. Nonaktif secara default untuk catatan latar belakang.</string>
+    <string name="speed_short_chunks">Bagian lebih pendek (15 dtk)</string>
+    <string name="speed_short_chunks_sub">Sekitar 20%% lebih cepat di beberapa ponsel. Akurasi belum diukur.</string>
+    <string name="speed_build_fast">Menggunakan build yang lebih cepat untuk prosesor ponsel ini.</string>
+    <string name="speed_build_standard">Menggunakan build standar.</string>
+    <string name="speed_queued_eta">Berjalan di latar belakang, sekitar %1$d menit</string>
+    <string name="notif_bg_title">Mentranskripsi di latar belakang</string>
+    <string name="notif_bg_text">%1$d%% selesai, sekitar %2$d menit lagi</string>
+    <string name="notif_bg_text_nominutes">%1$d%% selesai</string>
+    <string name="notif_bg_cancel">Batalkan</string>
+    <string name="notif_bg_paused_charging">Dijeda: menunggu pengisi daya</string>
+    <string name="notif_bg_paused_battery">Dijeda: baterai lemah</string>
+    <string name="notif_bg_paused_saver">Dijeda: penghemat baterai aktif</string>
+    <string name="notif_bg_paused_storage">Dijeda: penyimpanan hampir penuh</string>
+    <string name="notif_bg_switched">Lebih lambat dari waktu nyata di ponsel ini, jadi catatan ini dilanjutkan di latar belakang.</string>
+    <string name="model_desc_tiny_hi">Model kecil khusus Hindi untuk ponsel dengan memori terbatas</string>
+    <string name="model_accuracy_hindi_only">Hanya Hindi</string>
+    <string name="model_speed_tiny_hi">Sekitar 1x waktu nyata di ponsel kelas bawah</string>
 </resources>

@@ -403,4 +403,41 @@
         <item quantity="one">%1$d woord</item>
         <item quantity="other">%1$d woorden</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Transcriptiesnelheid</string>
+    <string name="speed_mode_auto">Automatisch (aanbevolen)</string>
+    <string name="speed_mode_instant">Snel op deze telefoon</string>
+    <string name="speed_mode_background">Draait op de achtergrond</string>
+    <string name="speed_mode_background_eta">Draait op de achtergrond (ongeveer %1$d min voor 10 min audio)</string>
+    <string name="speed_card_title">Hoe moet deze telefoon transcriberen?</string>
+    <string name="speed_card_checking">Controleren hoe snel deze telefoon is…</string>
+    <string name="speed_card_fast">Deze telefoon is snel genoeg om te transcriberen terwijl je wacht.</string>
+    <string name="speed_card_background">Deze telefoon is hier trager dan realtime. Notities worden in de wachtrij geplaatst en op de achtergrond afgerond, met een melding. Je kunt de telefoon ondertussen blijven gebruiken.</string>
+    <string name="speed_result">Snelheidstest: %1$s x realtime (%2$s model)</string>
+    <string name="speed_result_none">Snelheid nog niet getest</string>
+    <string name="speed_test_now">Snelheid nu testen</string>
+    <string name="speed_test_hot">De telefoon is te warm om te testen. Probeer het over een paar minuten opnieuw.</string>
+    <string name="speed_test_memory">Niet genoeg vrij geheugen om nu te testen.</string>
+    <string name="speed_test_busy">Er loopt een transcriptie. Test opnieuw als deze klaar is.</string>
+    <string name="speed_only_charging">Alleen tijdens opladen</string>
+    <string name="speed_only_charging_sub">Notities op de achtergrond wachten tot de telefoon is aangesloten.</string>
+    <string name="speed_retries">Onduidelijke delen opnieuw proberen</string>
+    <string name="speed_retries_sub">Langzamer, en kan fouten verbeteren. Standaard uit voor notities op de achtergrond.</string>
+    <string name="speed_short_chunks">Kortere stukken (15 s)</string>
+    <string name="speed_short_chunks_sub">Op sommige telefoons ongeveer 20%% sneller. Nauwkeurigheid nog niet gemeten.</string>
+    <string name="speed_build_fast">De snellere build voor de processor van deze telefoon wordt gebruikt.</string>
+    <string name="speed_build_standard">De standaardbuild wordt gebruikt.</string>
+    <string name="speed_queued_eta">Draait op de achtergrond, ongeveer %1$d min</string>
+    <string name="notif_bg_title">Transcriberen op de achtergrond</string>
+    <string name="notif_bg_text">%1$d%% klaar, nog ongeveer %2$d min</string>
+    <string name="notif_bg_text_nominutes">%1$d%% klaar</string>
+    <string name="notif_bg_cancel">Annuleren</string>
+    <string name="notif_bg_paused_charging">Gepauzeerd: wacht op oplader</string>
+    <string name="notif_bg_paused_battery">Gepauzeerd: batterij is bijna leeg</string>
+    <string name="notif_bg_paused_saver">Gepauzeerd: batterijbesparing staat aan</string>
+    <string name="notif_bg_paused_storage">Gepauzeerd: opslag is bijna vol</string>
+    <string name="notif_bg_switched">Trager dan realtime op deze telefoon, dus deze notitie gaat verder op de achtergrond.</string>
+    <string name="model_desc_tiny_hi">Klein model alleen voor Hindi, voor telefoons met weinig geheugen</string>
+    <string name="model_accuracy_hindi_only">Alleen Hindi</string>
+    <string name="model_speed_tiny_hi">Ongeveer 1x realtime op een budgettelefoon</string>
 </resources>

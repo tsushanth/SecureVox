@@ -381,4 +381,41 @@
         <item quantity="many">%1$d slova</item>
         <item quantity="other">%1$d slov</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Rychlost přepisu</string>
+    <string name="speed_mode_auto">Automaticky (doporučeno)</string>
+    <string name="speed_mode_instant">Rychle na tomto telefonu</string>
+    <string name="speed_mode_background">Běží na pozadí</string>
+    <string name="speed_mode_background_eta">Běží na pozadí (asi %1$d min na 10 min zvuku)</string>
+    <string name="speed_card_title">Jak má tento telefon přepisovat?</string>
+    <string name="speed_card_checking">Zjišťuje se rychlost tohoto telefonu…</string>
+    <string name="speed_card_fast">Tento telefon je dost rychlý, aby přepisoval, zatímco čekáte.</string>
+    <string name="speed_card_background">Tento telefon je zde pomalejší než reálný čas. Poznámky se zařadí do fronty a dokončí se na pozadí s upozorněním. Telefon můžete dál používat.</string>
+    <string name="speed_result">Test rychlosti: %1$s x reálného času (model %2$s)</string>
+    <string name="speed_result_none">Rychlost ještě nebyla testována</string>
+    <string name="speed_test_now">Spustit test rychlosti</string>
+    <string name="speed_test_hot">Telefon je příliš zahřátý na testování. Zkuste to znovu za pár minut.</string>
+    <string name="speed_test_memory">Nyní není dost volné paměti na test.</string>
+    <string name="speed_test_busy">Probíhá přepis. Zkuste test znovu, až skončí.</string>
+    <string name="speed_only_charging">Pouze při nabíjení</string>
+    <string name="speed_only_charging_sub">Poznámky na pozadí čekají, až se telefon připojí k nabíječce.</string>
+    <string name="speed_retries">Opakovat nejasné části</string>
+    <string name="speed_retries_sub">Pomalejší a může opravit chyby. U poznámek na pozadí standardně vypnuto.</string>
+    <string name="speed_short_chunks">Kratší úseky (15 s)</string>
+    <string name="speed_short_chunks_sub">Na některých telefonech asi o 20 %% rychlejší. Přesnost ještě nebyla změřena.</string>
+    <string name="speed_build_fast">Pro procesor tohoto telefonu se používá rychlejší verze.</string>
+    <string name="speed_build_standard">Používá se standardní verze.</string>
+    <string name="speed_queued_eta">Běží na pozadí, asi %1$d min</string>
+    <string name="notif_bg_title">Přepis na pozadí</string>
+    <string name="notif_bg_text">%1$d%% hotovo, zbývá asi %2$d min</string>
+    <string name="notif_bg_text_nominutes">%1$d%% hotovo</string>
+    <string name="notif_bg_cancel">Zrušit</string>
+    <string name="notif_bg_paused_charging">Pozastaveno: čeká se na nabíječku</string>
+    <string name="notif_bg_paused_battery">Pozastaveno: nízký stav baterie</string>
+    <string name="notif_bg_paused_saver">Pozastaveno: zapnutý spořič baterie</string>
+    <string name="notif_bg_paused_storage">Pozastaveno: úložiště je téměř plné</string>
+    <string name="notif_bg_switched">Na tomto telefonu je to pomalejší než reálný čas, proto tato poznámka pokračuje na pozadí.</string>
+    <string name="model_desc_tiny_hi">Malý model pouze pro hindštinu pro telefony s malou pamětí</string>
+    <string name="model_accuracy_hindi_only">Pouze hindština</string>
+    <string name="model_speed_tiny_hi">Asi 1x reálného času na levnějším telefonu</string>
 </resources>

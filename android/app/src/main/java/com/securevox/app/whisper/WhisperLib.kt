@@ -2,6 +2,8 @@ package com.securevox.app.whisper
 
 import android.content.Context
 import com.securevox.app.data.model.WordTiming
+import com.securevox.app.speed.NativeLoader
+import com.securevox.app.speed.ThreadPolicy
 import com.securevox.app.util.MiniJson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -15,14 +17,28 @@ import java.io.FileOutputStream
 class WhisperLib(private val context: Context) {
 
     companion object {
-        init {
-            System.loadLibrary("whisper_jni")
-        }
-
         private const val TAG = "WhisperLib"
     }
 
+    init {
+        // Loads the dot-product build when this phone provably has the instructions, else the baseline (speed/NativeLoader).
+        NativeLoader.ensureLoaded(context)
+    }
+
     private var contextPtr: Long = 0
+
+    /** Thrown by [transcribe] when [requestAbort] stopped it: the partial result is discarded. */
+    class AbortedException : RuntimeException("transcription aborted")
+
+    /**
+     * Stops the running [transcribe] as soon as the native decoder next checks (within a fraction of a second, not at
+     * the end of the 30 s chunk). Safe from any thread. One request stops one [transcribe] (or prevents the next from
+     * starting); it does not affect other WhisperLib instances.
+     */
+    fun requestAbort() { abortRequested = true; if (contextPtr != 0L) setAbort(contextPtr, true) }
+
+    @Volatile
+    private var abortRequested = false
 
     /**
      * Initialize the Whisper context with a model file.
@@ -75,17 +91,34 @@ class WhisperLib(private val context: Context) {
         language: String = "en",
         onProgress: ((Int) -> Unit)? = null,
         fast: Boolean = false,
-        prompt: String = ""
+        prompt: String = "",
+        /** True: no retry at a higher temperature (batch jobs). Live captions ([fast]) never retry either. */
+        retriesOff: Boolean = false,
+        threads: Int = ThreadPolicy.threads(Runtime.getRuntime().availableProcessors())
     ): List<TranscriptionSegment> = withContext(Dispatchers.Default) {
         if (contextPtr == 0L) {
             throw IllegalStateException("Whisper context not initialized")
         }
 
+        // An abort asked for between chunks must not start another one.
+        if (abortRequested) { abortRequested = false; throw AbortedException() }
         val callback = onProgress?.let { ProgressCallback(it) }
-        val jsonResult = transcribeAudio(contextPtr, audioData, language, callback, fast, prompt)
+        val jsonResult = transcribeAudio(contextPtr, audioData, language, callback, fast, prompt, retriesOff, threads)
+        if (abortRequested) { abortRequested = false; throw AbortedException() }
+        // The loaded native build ran a whole chunk: it is proven on this phone (clears the crash-loop guard).
+        NativeLoader.markRunSucceeded()
 
         parseSegments(jsonResult)
     }
+
+    /** Timers of the last [transcribe] call, for the speed probe: encoder ms per window and the number of tokens in the result. */
+    fun lastTimings(): Timings? {
+        if (contextPtr == 0L) return null
+        val t = getTimings(contextPtr)
+        return if (t.size == 2) Timings(t[0].toDouble(), t[1].toInt()) else null
+    }
+
+    data class Timings(val encodeMsPerWindow: Double, val tokens: Int)
 
     /**
      * Check if the loaded model is multilingual.
@@ -120,8 +153,12 @@ class WhisperLib(private val context: Context) {
         language: String,
         progressCallback: ProgressCallback?,
         fast: Boolean,
-        prompt: String
+        prompt: String,
+        noFallback: Boolean,
+        threads: Int
     ): String
+    private external fun setAbort(contextPtr: Long, abort: Boolean)
+    private external fun getTimings(contextPtr: Long): FloatArray
     private external fun getSystemInfo(): String
     private external fun isMultilingual(contextPtr: Long): Boolean
 }

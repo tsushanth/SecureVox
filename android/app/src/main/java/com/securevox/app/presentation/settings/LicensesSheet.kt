@@ -51,7 +51,7 @@ fun LicensesSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val blocks = remember {
         context.resources.openRawResource(R.raw.open_source_licenses)
-            .bufferedReader().use { parseLicenseBlocks(it.readText()) }
+            .bufferedReader().use { parseLicenseBlocks(it.readText() + com.securevox.app.whisper.ModelCatalogue.attributionBlocks()) }
     }
     ModalBottomSheet(
         onDismissRequest = onDismiss,

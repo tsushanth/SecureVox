@@ -8,7 +8,7 @@ import com.securevox.app.whisper.WhisperModel
 // Every value the ledger can hold besides a step name. All closed sets (enums), see [Dim].
 
 enum class FunnelModel(override val code: String, override val plain: String) : Dim {
-    TINY("tiny", "Tiny"), BASE("base", "Base"), SMALL("small", "Small");
+    TINY("tiny", "Tiny"), BASE("base", "Base"), SMALL("small", "Small"), HINDI_COMPACT("hindi_compact", "Hindi compact");
 
     override val group get() = "model"
 
@@ -17,8 +17,34 @@ enum class FunnelModel(override val code: String, override val plain: String) : 
             WhisperModel.TINY -> TINY
             WhisperModel.BASE -> BASE
             WhisperModel.SMALL -> SMALL
+            WhisperModel.TINY_HI -> HINDI_COMPACT
         }
     }
+}
+
+/** How fast the speed test found this phone: projected real-time factor of a 30 s chunk, in buckets (no device name, no number). */
+enum class SpeedBucket(override val code: String, override val plain: String) : Dim {
+    FAST("fast", "0.7x real time or faster"), MEDIUM("medium", "0.7 to 1.5x real time"),
+    SLOW("slow", "1.5 to 3x real time"), VERY_SLOW("very_slow", "slower than 3x real time"), TIMED_OUT("timed_out", "the test timed out");
+
+    override val group get() = "speed"
+
+    companion object {
+        fun of(rtf: Double?, timedOut: Boolean): SpeedBucket = when {
+            timedOut || rtf == null -> TIMED_OUT
+            rtf <= 0.7 -> FAST
+            rtf <= 1.5 -> MEDIUM
+            rtf <= 3.0 -> SLOW
+            else -> VERY_SLOW
+        }
+    }
+}
+
+/** Which way notes will be transcribed. */
+enum class ModeDim(override val code: String, override val plain: String) : Dim {
+    INSTANT("instant", "instant"), BACKGROUND("background", "in the background");
+
+    override val group get() = "mode"
 }
 
 /** How the app was opened the first time. [UPDATED_INSTALL] = installed before this counting existed. */

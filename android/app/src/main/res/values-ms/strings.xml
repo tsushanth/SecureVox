@@ -402,4 +402,41 @@
     <plurals name="words_count">
         <item quantity="other">%1$d perkataan</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Kelajuan transkripsi</string>
+    <string name="speed_mode_auto">Automatik (disyorkan)</string>
+    <string name="speed_mode_instant">Pantas pada telefon ini</string>
+    <string name="speed_mode_background">Berjalan di latar belakang</string>
+    <string name="speed_mode_background_eta">Berjalan di latar belakang (sekitar %1$d minit untuk 10 minit audio)</string>
+    <string name="speed_card_title">Bagaimana telefon ini patut mentranskripsi?</string>
+    <string name="speed_card_checking">Memeriksa kelajuan telefon ini…</string>
+    <string name="speed_card_fast">Telefon ini cukup pantas untuk mentranskripsi semasa anda menunggu.</string>
+    <string name="speed_card_background">Telefon ini lebih perlahan daripada masa sebenar di sini. Nota akan dibaris gilirkan dan disiapkan di latar belakang, dengan pemberitahuan. Anda masih boleh menggunakan telefon.</string>
+    <string name="speed_result">Ujian kelajuan: %1$s x masa sebenar (model %2$s)</string>
+    <string name="speed_result_none">Kelajuan belum diuji</string>
+    <string name="speed_test_now">Uji kelajuan sekarang</string>
+    <string name="speed_test_hot">Telefon terlalu panas untuk diuji. Cuba lagi beberapa minit kemudian.</string>
+    <string name="speed_test_memory">Memori bebas tidak mencukupi untuk diuji sekarang.</string>
+    <string name="speed_test_busy">Transkripsi sedang berjalan. Uji semula apabila ia selesai.</string>
+    <string name="speed_only_charging">Hanya semasa mengecas</string>
+    <string name="speed_only_charging_sub">Nota latar belakang menunggu sehingga telefon disambungkan ke pengecas.</string>
+    <string name="speed_retries">Ulang bahagian yang tidak jelas</string>
+    <string name="speed_retries_sub">Lebih perlahan, dan mungkin membetulkan kesilapan. Dimatikan secara lalai untuk nota latar belakang.</string>
+    <string name="speed_short_chunks">Bahagian lebih pendek (15 saat)</string>
+    <string name="speed_short_chunks_sub">Sekitar 20%% lebih pantas pada sesetengah telefon. Ketepatan belum diukur lagi.</string>
+    <string name="speed_build_fast">Menggunakan binaan yang lebih pantas untuk pemproses telefon ini.</string>
+    <string name="speed_build_standard">Menggunakan binaan standard.</string>
+    <string name="speed_queued_eta">Berjalan di latar belakang, sekitar %1$d minit</string>
+    <string name="notif_bg_title">Mentranskripsi di latar belakang</string>
+    <string name="notif_bg_text">%1$d%% selesai, sekitar %2$d minit lagi</string>
+    <string name="notif_bg_text_nominutes">%1$d%% selesai</string>
+    <string name="notif_bg_cancel">Batal</string>
+    <string name="notif_bg_paused_charging">Dijeda: menunggu pengecas</string>
+    <string name="notif_bg_paused_battery">Dijeda: bateri rendah</string>
+    <string name="notif_bg_paused_saver">Dijeda: penjimat bateri dihidupkan</string>
+    <string name="notif_bg_paused_storage">Dijeda: storan hampir penuh</string>
+    <string name="notif_bg_switched">Lebih perlahan daripada masa sebenar pada telefon ini, jadi nota ini diteruskan di latar belakang.</string>
+    <string name="model_desc_tiny_hi">Model kecil khusus Hindi untuk telefon dengan memori terhad</string>
+    <string name="model_accuracy_hindi_only">Hindi sahaja</string>
+    <string name="model_speed_tiny_hi">Sekitar 1x masa sebenar pada telefon murah</string>
 </resources>

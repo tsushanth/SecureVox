@@ -100,7 +100,8 @@ fun SettingsScreen(
                 )
             }
 
-            items(availableModels) { modelInfo ->
+            // The Hindi-only compact model (when the catalogue has it switched on) is listed for Hindi and Auto-detect only.
+            items(availableModels.filter { com.securevox.app.whisper.ModelCatalogue.listedFor(it.model, selectedLanguage) }) { modelInfo ->
                 ModelCard(
                     modelInfo = modelInfo,
                     isSelected = modelInfo.model == selectedModel,
@@ -169,6 +170,9 @@ fun SettingsScreen(
 
             // Speech engines (engines package): self-contained block, kept apart from the language/model cards.
             item { EngineSettingsSection(selectedLanguage.code, selectedLanguage.label()) }
+
+            // How fast this phone is for transcription: instant or background, the speed test, batch-job options.
+            item { com.securevox.app.speed.SpeedSettingsSection() }
 
             // Recording Section
             item {

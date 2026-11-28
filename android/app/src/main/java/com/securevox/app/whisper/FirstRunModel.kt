@@ -20,8 +20,9 @@ object FirstRunModel {
     /** Anything at or above this is a download the user must be told the size of before it starts. */
     const val CONFIRM_OVER_BYTES = 100_000_000L
 
-    fun offerFor(language: WhisperLanguage): SetupOffer {
-        val suggested = language.recommendedModel
+    fun offerFor(language: WhisperLanguage, totalRamBytes: Long = Long.MAX_VALUE): SetupOffer {
+        // The compact Hindi model replaces Small as the suggestion on low-RAM phones, when it is switched on (ModelCatalogue).
+        val suggested = ModelCatalogue.recommended(language, totalRamBytes)
         return SetupOffer(
             suggested = suggested,
             offersAlternative = suggested != WhisperModel.TINY,

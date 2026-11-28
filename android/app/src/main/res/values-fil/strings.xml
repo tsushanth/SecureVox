@@ -403,4 +403,41 @@
         <item quantity="one">%1$d salita</item>
         <item quantity="other">%1$d salita</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Bilis ng transkripsyon</string>
+    <string name="speed_mode_auto">Awtomatiko (inirerekomenda)</string>
+    <string name="speed_mode_instant">Mabilis sa telepono mo</string>
+    <string name="speed_mode_background">Tumatakbo sa background</string>
+    <string name="speed_mode_background_eta">Tumatakbo sa background (humigit-kumulang %1$d min para sa 10 min na audio)</string>
+    <string name="speed_card_title">Paano dapat i-transcribe ng teleponong ito?</string>
+    <string name="speed_card_checking">Sinusuri kung gaano kabilis ang teleponong ito…</string>
+    <string name="speed_card_fast">Sapat ang bilis ng teleponong ito para i-transcribe habang naghihintay ka.</string>
+    <string name="speed_card_background">Mas mabagal ang teleponong ito kaysa sa real time dito. Pinapapila ang mga tala at natatapos sa background, may notification. Maaari mo pa ring gamitin ang telepono.</string>
+    <string name="speed_result">Speed test: %1$s x real time (%2$s model)</string>
+    <string name="speed_result_none">Hindi pa nasusubukan ang bilis</string>
+    <string name="speed_test_now">Subukan ang bilis ngayon</string>
+    <string name="speed_test_hot">Masyadong mainit ang telepono para subukan. Subukan ulit sa ilang minuto.</string>
+    <string name="speed_test_memory">Hindi sapat ang libreng memory para subukan ngayon.</string>
+    <string name="speed_test_busy">May nagsasagawang transkripsyon. Subukan ulit kapag tapos na.</string>
+    <string name="speed_only_charging">Habang naka-charge lang</string>
+    <string name="speed_only_charging_sub">Maghihintay ang mga tala sa background hanggang mai-plug in ang telepono.</string>
+    <string name="speed_retries">Ulitin ang hindi malinaw na bahagi</string>
+    <string name="speed_retries_sub">Mas mabagal, at posibleng maitama ang mga pagkakamali. Default na patay para sa mga tala sa background.</string>
+    <string name="speed_short_chunks">Mas maikling bahagi (15 s)</string>
+    <string name="speed_short_chunks_sub">Humigit-kumulang 20%% mas mabilis sa ilang telepono. Hindi pa nasusukat ang katumpakan.</string>
+    <string name="speed_build_fast">Gumagamit ng mas mabilis na build para sa processor ng teleponong ito.</string>
+    <string name="speed_build_standard">Gumagamit ng standard build.</string>
+    <string name="speed_queued_eta">Tumatakbo sa background, humigit-kumulang %1$d min</string>
+    <string name="notif_bg_title">Nagtatranskribe sa background</string>
+    <string name="notif_bg_text">%1$d%% tapos, humigit-kumulang %2$d min na natitira</string>
+    <string name="notif_bg_text_nominutes">%1$d%% tapos</string>
+    <string name="notif_bg_cancel">Kanselahin</string>
+    <string name="notif_bg_paused_charging">Nakapause: hinihintay ang charger</string>
+    <string name="notif_bg_paused_battery">Nakapause: mababa ang baterya</string>
+    <string name="notif_bg_paused_saver">Nakapause: nakabukas ang battery saver</string>
+    <string name="notif_bg_paused_storage">Nakapause: halos puno na ang storage</string>
+    <string name="notif_bg_switched">Mas mabagal kaysa sa real time sa teleponong ito, kaya magpapatuloy ang tala sa background.</string>
+    <string name="model_desc_tiny_hi">Maliit na modelong Hindi lang para sa teleponong may kaunting memory</string>
+    <string name="model_accuracy_hindi_only">Hindi lang</string>
+    <string name="model_speed_tiny_hi">Humigit-kumulang 1x real time sa murang telepono</string>
 </resources>

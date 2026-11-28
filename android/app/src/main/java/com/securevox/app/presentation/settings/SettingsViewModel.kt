@@ -168,7 +168,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             // Which language is never recorded, only how well the model in use handles it.
             funnel().step(Step.SETTING_CHANGED, SettingWhich.LANGUAGE, LangBucket.of(language, selectedModel.value))
             // Move off a model that is POOR for this language if a better one is already downloaded
-            val downloaded = WhisperModel.entries.filter { modelManager.isModelDownloaded(it) }.toSet()
+            val downloaded = WhisperModel.available.filter { modelManager.isModelDownloaded(it) }.toSet()
             LanguageQuality.autoUpgrade(language, selectedModel.value, downloaded)?.let { upgrade ->
                 dataStore.edit { prefs -> prefs[KEY_SELECTED_MODEL] = upgrade.fileName }
             }
@@ -193,7 +193,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         funnel().step(Step.SETTING_CHANGED, SettingWhich.MODEL_DELETE, FunnelModel.of(model))
         // If deleting the currently selected model, switch to another
         if (selectedModel.value == model) {
-            val alternative = WhisperModel.entries
+            val alternative = WhisperModel.available
                 .filter { it != model && modelManager.isModelDownloaded(it) }
                 .firstOrNull() ?: WhisperModel.TINY
 

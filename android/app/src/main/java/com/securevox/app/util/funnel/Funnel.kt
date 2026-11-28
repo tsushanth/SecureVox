@@ -41,6 +41,8 @@ enum class Step(val code: String, val plain: String) {
     RETURNED("returned", "Came back after 1, 7 or 30 days"),
     LIVE_CAPTIONS("live_captions", "Live captions state for a recording"),
     SETTING_CHANGED("setting_changed", "A setting was changed"),
+    SPEED_PROBED("speed_probed", "Speed test of this phone finished"),
+    MODE_SWITCHED("mode_switched", "A note fell behind real time and moved to the background"),
     REPORT_PROBLEM_OPENED("report_problem_opened", "Report a Problem opened"),
 
     // Rating seam: declared so the ledger and the summary know them; fed only once the app adapts RatingKit's

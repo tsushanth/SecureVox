@@ -379,4 +379,41 @@
         <item quantity="one">%1$d λέξη</item>
         <item quantity="other">%1$d λέξεις</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Ταχύτητα μεταγραφής</string>
+    <string name="speed_mode_auto">Αυτόματο (προτείνεται)</string>
+    <string name="speed_mode_instant">Γρήγορο σε αυτό το τηλέφωνο</string>
+    <string name="speed_mode_background">Εκτελείται στο παρασκήνιο</string>
+    <string name="speed_mode_background_eta">Εκτελείται στο παρασκήνιο (περίπου %1$d λεπτά για 10 λεπτά ήχου)</string>
+    <string name="speed_card_title">Πώς πρέπει να μεταγράφει αυτό το τηλέφωνο;</string>
+    <string name="speed_card_checking">Έλεγχος ταχύτητας αυτού του τηλεφώνου…</string>
+    <string name="speed_card_fast">Αυτό το τηλέφωνο είναι αρκετά γρήγορο για μεταγραφή ενόσω περιμένετε.</string>
+    <string name="speed_card_background">Αυτό το τηλέφωνο είναι πιο αργό από τον πραγματικό χρόνο εδώ. Οι σημειώσεις μπαίνουν σε ουρά και ολοκληρώνονται στο παρασκήνιο, με ειδοποίηση. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το τηλέφωνο.</string>
+    <string name="speed_result">Δοκιμή ταχύτητας: %1$s x πραγματικού χρόνου (μοντέλο %2$s)</string>
+    <string name="speed_result_none">Η ταχύτητα δεν έχει δοκιμαστεί ακόμη</string>
+    <string name="speed_test_now">Δοκιμή ταχύτητας τώρα</string>
+    <string name="speed_test_hot">Το τηλέφωνο είναι πολύ ζεστό για δοκιμή. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="speed_test_memory">Δεν υπάρχει αρκετή ελεύθερη μνήμη για δοκιμή αυτή τη στιγμή.</string>
+    <string name="speed_test_busy">Μια μεταγραφή είναι σε εξέλιξη. Δοκιμάστε ξανά όταν τελειώσει.</string>
+    <string name="speed_only_charging">Μόνο κατά τη φόρτιση</string>
+    <string name="speed_only_charging_sub">Οι σημειώσεις παρασκηνίου περιμένουν μέχρι να συνδεθεί το τηλέφωνο στον φορτιστή.</string>
+    <string name="speed_retries">Επανάληψη ασαφών σημείων</string>
+    <string name="speed_retries_sub">Πιο αργό, και μπορεί να διορθώσει λάθη. Απενεργοποιημένο από προεπιλογή για σημειώσεις παρασκηνίου.</string>
+    <string name="speed_short_chunks">Μικρότερα τμήματα (15 δευτ.)</string>
+    <string name="speed_short_chunks_sub">Περίπου 20%% ταχύτερο σε ορισμένα τηλέφωνα. Η ακρίβεια δεν έχει μετρηθεί ακόμη.</string>
+    <string name="speed_build_fast">Χρήση της ταχύτερης έκδοσης για τον επεξεργαστή αυτού του τηλεφώνου.</string>
+    <string name="speed_build_standard">Χρήση της τυπικής έκδοσης.</string>
+    <string name="speed_queued_eta">Εκτελείται στο παρασκήνιο, περίπου %1$d λεπτά</string>
+    <string name="notif_bg_title">Μεταγραφή στο παρασκήνιο</string>
+    <string name="notif_bg_text">%1$d%% ολοκληρώθηκε, απομένουν περίπου %2$d λεπτά</string>
+    <string name="notif_bg_text_nominutes">%1$d%% ολοκληρώθηκε</string>
+    <string name="notif_bg_cancel">Ακύρωση</string>
+    <string name="notif_bg_paused_charging">Σε παύση: αναμονή φορτιστή</string>
+    <string name="notif_bg_paused_battery">Σε παύση: η μπαταρία είναι χαμηλή</string>
+    <string name="notif_bg_paused_saver">Σε παύση: η εξοικονόμηση μπαταρίας είναι ενεργή</string>
+    <string name="notif_bg_paused_storage">Σε παύση: ο αποθηκευτικός χώρος είναι σχεδόν πλήρης</string>
+    <string name="notif_bg_switched">Πιο αργό από τον πραγματικό χρόνο σε αυτό το τηλέφωνο, οπότε αυτή η σημείωση συνεχίζει στο παρασκήνιο.</string>
+    <string name="model_desc_tiny_hi">Μικρό μοντέλο μόνο για Χίντι, για τηλέφωνα με λίγη μνήμη</string>
+    <string name="model_accuracy_hindi_only">Μόνο Χίντι</string>
+    <string name="model_speed_tiny_hi">Περίπου 1x πραγματικού χρόνου σε οικονομικό τηλέφωνο</string>
 </resources>

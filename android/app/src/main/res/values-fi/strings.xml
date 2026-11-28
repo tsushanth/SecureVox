@@ -379,4 +379,41 @@
         <item quantity="one">%1$d sana</item>
         <item quantity="other">%1$d sanaa</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Litteroinnin nopeus</string>
+    <string name="speed_mode_auto">Automaattinen (suositus)</string>
+    <string name="speed_mode_instant">Nopea tällä puhelimella</string>
+    <string name="speed_mode_background">Toimii taustalla</string>
+    <string name="speed_mode_background_eta">Toimii taustalla (noin %1$d min 10 minuutin äänelle)</string>
+    <string name="speed_card_title">Miten tämän puhelimen pitäisi litteroida?</string>
+    <string name="speed_card_checking">Tarkistetaan, kuinka nopea tämä puhelin on…</string>
+    <string name="speed_card_fast">Tämä puhelin on tarpeeksi nopea litteroimaan odottaessasi.</string>
+    <string name="speed_card_background">Tämä puhelin on tässä hitaampi kuin reaaliaika. Muistiinpanot jonottuvat ja valmistuvat taustalla, ja saat ilmoituksen. Voit käyttää puhelinta sillä välin.</string>
+    <string name="speed_result">Nopeustesti: %1$s x reaaliaika (%2$s-malli)</string>
+    <string name="speed_result_none">Nopeutta ei ole testattu vielä</string>
+    <string name="speed_test_now">Testaa nopeus nyt</string>
+    <string name="speed_test_hot">Puhelin on liian lämmin testattavaksi. Yritä uudelleen muutaman minuutin kuluttua.</string>
+    <string name="speed_test_memory">Vapaata muistia ei ole tarpeeksi testiin juuri nyt.</string>
+    <string name="speed_test_busy">Litterointi on käynnissä. Testaa uudelleen, kun se on valmis.</string>
+    <string name="speed_only_charging">Vain laturiin kytkettynä</string>
+    <string name="speed_only_charging_sub">Taustamuistiinpanot odottavat, kunnes puhelin on kytketty laturiin.</string>
+    <string name="speed_retries">Yritä epäselvät kohdat uudelleen</string>
+    <string name="speed_retries_sub">Hitaampi, mutta voi korjata virheitä. Pois päältä oletuksena taustamuistiinpanoissa.</string>
+    <string name="speed_short_chunks">Lyhyemmät osat (15 s)</string>
+    <string name="speed_short_chunks_sub">Noin 20 %% nopeampi joillakin puhelimilla. Tarkkuutta ei ole vielä mitattu.</string>
+    <string name="speed_build_fast">Käytössä nopeampi versio tämän puhelimen suorittimelle.</string>
+    <string name="speed_build_standard">Käytössä vakioversio.</string>
+    <string name="speed_queued_eta">Toimii taustalla, noin %1$d min</string>
+    <string name="notif_bg_title">Litteroidaan taustalla</string>
+    <string name="notif_bg_text">%1$d%% valmiina, noin %2$d min jäljellä</string>
+    <string name="notif_bg_text_nominutes">%1$d%% valmiina</string>
+    <string name="notif_bg_cancel">Peruuta</string>
+    <string name="notif_bg_paused_charging">Keskeytetty: odotetaan laturia</string>
+    <string name="notif_bg_paused_battery">Keskeytetty: akku on vähissä</string>
+    <string name="notif_bg_paused_saver">Keskeytetty: virransäästö on päällä</string>
+    <string name="notif_bg_paused_storage">Keskeytetty: tallennustila on loppumassa</string>
+    <string name="notif_bg_switched">Tällä puhelimella hitaampi kuin reaaliaika, niin että tämä muistiinpano jatkuu taustalla.</string>
+    <string name="model_desc_tiny_hi">Pieni, vain hindin kielen malli puhelimille, joissa on vähän muistia</string>
+    <string name="model_accuracy_hindi_only">Vain hindi</string>
+    <string name="model_speed_tiny_hi">Noin 1x reaaliaika edullisella puhelimella</string>
 </resources>

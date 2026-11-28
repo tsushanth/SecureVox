@@ -403,4 +403,41 @@
         <item quantity="one">%1$d parola</item>
         <item quantity="other">%1$d parole</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Velocità di trascrizione</string>
+    <string name="speed_mode_auto">Automatica (consigliata)</string>
+    <string name="speed_mode_instant">Veloce su questo telefono</string>
+    <string name="speed_mode_background">Viene eseguita in background</string>
+    <string name="speed_mode_background_eta">Viene eseguita in background (circa %1$d min per 10 min di audio)</string>
+    <string name="speed_card_title">Come deve trascrivere questo telefono?</string>
+    <string name="speed_card_checking">Verifica della velocità di questo telefono…</string>
+    <string name="speed_card_fast">Questo telefono è abbastanza veloce da trascrivere mentre attendi.</string>
+    <string name="speed_card_background">Questo telefono è più lento del tempo reale in questo caso. Le note vengono messe in coda e completate in background, con una notifica. Puoi continuare a usare il telefono.</string>
+    <string name="speed_result">Test di velocità: %1$s x tempo reale (modello %2$s)</string>
+    <string name="speed_result_none">Velocità non ancora testata</string>
+    <string name="speed_test_now">Testa la velocità ora</string>
+    <string name="speed_test_hot">Il telefono è troppo caldo per il test. Riprova tra qualche minuto.</string>
+    <string name="speed_test_memory">Memoria libera insufficiente per testare ora.</string>
+    <string name="speed_test_busy">È in corso una trascrizione. Riprova il test al termine.</string>
+    <string name="speed_only_charging">Solo in carica</string>
+    <string name="speed_only_charging_sub">Le note in background attendono che il telefono sia collegato alla corrente.</string>
+    <string name="speed_retries">Riprova le parti poco chiare</string>
+    <string name="speed_retries_sub">Più lento, ma può correggere errori. Disattivato di default per le note in background.</string>
+    <string name="speed_short_chunks">Segmenti più brevi (15 s)</string>
+    <string name="speed_short_chunks_sub">Circa il 20%% più veloce su alcuni telefoni. Precisione non ancora misurata.</string>
+    <string name="speed_build_fast">Utilizzo della versione più veloce per il processore di questo telefono.</string>
+    <string name="speed_build_standard">Utilizzo della versione standard.</string>
+    <string name="speed_queued_eta">Viene eseguita in background, circa %1$d min</string>
+    <string name="notif_bg_title">Trascrizione in background</string>
+    <string name="notif_bg_text">%1$d%% completato, circa %2$d min rimanenti</string>
+    <string name="notif_bg_text_nominutes">%1$d%% completato</string>
+    <string name="notif_bg_cancel">Annulla</string>
+    <string name="notif_bg_paused_charging">In pausa: in attesa del caricatore</string>
+    <string name="notif_bg_paused_battery">In pausa: batteria scarica</string>
+    <string name="notif_bg_paused_saver">In pausa: risparmio energetico attivo</string>
+    <string name="notif_bg_paused_storage">In pausa: spazio di archiviazione quasi esaurito</string>
+    <string name="notif_bg_switched">Più lento del tempo reale su questo telefono, quindi questa nota continua in background.</string>
+    <string name="model_desc_tiny_hi">Modello piccolo solo per l\'hindi per telefoni con poca memoria</string>
+    <string name="model_accuracy_hindi_only">Solo hindi</string>
+    <string name="model_speed_tiny_hi">Circa 1x tempo reale su un telefono economico</string>
 </resources>

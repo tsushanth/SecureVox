@@ -45,13 +45,38 @@ enum class WhisperModel(
         descriptionRes = R.string.model_desc_small,
         accuracyRes = R.string.model_accuracy_best,
         speedRes = R.string.model_speed_small
+    ),
+
+    /**
+     * Compact Hindi model (Collabora whisper-tiny-hindi converted to ggml q5_1, CC BY 4.0). A catalogue entry that is OFF
+     * unless [ModelCatalogue] is enabled by build configuration, so it never shows up, downloads or is recommended
+     * in a build that has not been configured for it. The file is hosted by us at a configured URL, not in the app.
+     * Size and digest are those of hindi-eval/models-final/collabora-tiny-hi-q5_1.bin.
+     */
+    TINY_HI(
+        fileName = "ggml-tiny-hi-q5_1.bin",
+        displayName = "Hindi compact", // i18n-ok: a model name, shown like Tiny / Base / Small
+        sizeBytes = 32_152_690L,
+        sha256 = "ddd08df3d88366cf7659154ecf91a498771e7e981693ac1525b2e71a64fcde40",
+        descriptionRes = R.string.model_desc_tiny_hi,
+        accuracyRes = R.string.model_accuracy_hindi_only,
+        speedRes = R.string.model_speed_tiny_hi
     );
+
+    /** True for the three models the app has always shipped; false for catalogue entries that must be switched on. */
+    val stock: Boolean get() = this != TINY_HI
 
     /** Size in whole MB (1 MB = 1,000,000 bytes), rounded to nearest: Tiny 77.7 MB reads 78. */
     val sizeMB: Int get() = ((sizeBytes + 500_000L) / 1_000_000L).toInt()
 
     companion object {
         val DEFAULT = TINY
+
+        /** The models offered in this build: the stock three, plus catalogue entries that are switched on (see [ModelCatalogue]). */
+        val available: List<WhisperModel> get() = entries.filter { ModelCatalogue.isEnabled(it) }
+
+        /** Only the three stock models: what the language benchmark tiers and recommendations are about. */
+        val stockModels: List<WhisperModel> get() = entries.filter { it.stock }
 
         fun fromFileName(fileName: String): WhisperModel? {
             return entries.find { it.fileName == fileName }
@@ -131,6 +156,8 @@ enum class WhisperLanguage(
         WhisperModel.TINY -> tiny
         WhisperModel.BASE -> base
         WhisperModel.SMALL -> small
+        // Placeholder until the Hindi accuracy report lands: the model is Hindi-only, so it is useless for any other language.
+        WhisperModel.TINY_HI -> if (this == HINDI) ModelCatalogue.HINDI_COMPACT_TIER else POOR
     }
 
     /**
@@ -139,9 +166,9 @@ enum class WhisperLanguage(
      */
     val recommendedModel: WhisperModel
         get() {
-            val best = WhisperModel.entries.minOf { tierFor(it) }
+            val best = WhisperModel.stockModels.minOf { tierFor(it) }
             if (best == QualityTier.POOR) return WhisperModel.SMALL
-            return WhisperModel.entries.first { tierFor(it) == best }
+            return WhisperModel.stockModels.first { tierFor(it) == best }
         }
 
     companion object {
