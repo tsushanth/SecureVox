@@ -33,9 +33,16 @@ object SpeedAdvisor {
         return null
     }
 
-    /** The mode a new note will run in: the user's choice, else the probe, else Background (no promise of real time). */
-    fun modeFor(context: Context, model: WhisperModel, language: WhisperLanguage): TranscriptionMode =
-        SpeedPolicy.decide(probedRtf(context, model, language), SpeedProbe.isLowRamDevice(context), SpeedPrefs.choice(context))
+    /**
+     * The mode a new note will run in: the user's choice, else the probe. With no result (never measured, or the result was lost)
+     * Automatic keeps the app's old behaviour and a silent probe fills the gap; only a measurement can choose Background.
+     */
+    fun modeFor(context: Context, model: WhisperModel, language: WhisperLanguage): TranscriptionMode {
+        val lowRam = SpeedProbe.isLowRamDevice(context)
+        val rtf = probedRtf(context, model, language)
+        val choice = SpeedPrefs.choice(context)
+        return if (choice == ModeChoice.AUTO) SpeedPolicy.autoMode(rtf, lowRam) else SpeedPolicy.decide(rtf, lowRam, choice)
+    }
 
     /** What to promise for a Background job of [audioMs]: a real finished run of this model if there is one, else the probe. */
     fun expectedRtf(context: Context, model: WhisperModel, language: WhisperLanguage): Double? =

@@ -4,7 +4,6 @@ import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import android.os.SystemClock
-import androidx.core.content.pm.PackageInfoCompat
 import com.securevox.app.util.MemoryPolicy
 import com.securevox.app.SecureVoxApp
 import com.securevox.app.whisper.WhisperLanguage
@@ -41,16 +40,13 @@ class SpeedProbe(context: Context) {
 
         fun keyFor(context: Context, model: WhisperModel, clipId: String, threads: Int): ProbeKey {
             val app = context.applicationContext
-            val versionCode = try {
-                PackageInfoCompat.getLongVersionCode(app.packageManager.getPackageInfo(app.packageName, 0)).toInt()
-            } catch (e: Exception) { 0 }
             val soc = if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL.isNotBlank() && Build.SOC_MODEL != "unknown") Build.SOC_MODEL else Build.HARDWARE
             val variant = NativeLoader.variant ?: NativeVariant.BASELINE
             return ProbeKey(
                 deviceModel = Build.MODEL, soc = soc, abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown",
                 dotprod = variant == NativeVariant.DOTPROD,
                 model = model.fileName, modelSha = model.sha256, clip = clipId, threads = threads,
-                engine = NativeLoader.engineId(), appVersion = versionCode, retriesOff = true
+                engine = NativeLoader.engineId(), retriesOff = true
             )
         }
 

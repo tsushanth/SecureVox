@@ -3,8 +3,13 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="funnel_local.xml" />
+        <!-- This phone's speed test, speed choices and dot-product crash guard describe the phone, not the user. -->
+        <exclude domain="sharedpref" path="securevox_speed.xml" />
+        <exclude domain="sharedpref" path="securevox_probe.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="funnel_local.xml" />
+        <exclude domain="sharedpref" path="securevox_speed.xml" />
+        <exclude domain="sharedpref" path="securevox_probe.xml" />
     </device-transfer>
 </data-extraction-rules>

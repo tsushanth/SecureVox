@@ -40,6 +40,24 @@ class SpeedPolicyTest {
     }
 
     @Test
+    fun anAppUpdateDoesNotChangeTheKey() {
+        // The key has no app version: an update must not orphan the saved speed result (it used to, and Automatic then fell back to Background).
+        assertFalse(key().id().contains("app"))
+        assertEquals(key().id(), key().copy().id())
+    }
+
+    @Test
+    fun aLostResultIsNotSlowness() {
+        // No result (new phone, cleared data, changed build): Automatic keeps the old behaviour while a silent probe fills the gap.
+        assertEquals(TranscriptionMode.INSTANT, SpeedPolicy.autoMode(null, false))
+        assertEquals(TranscriptionMode.INSTANT, SpeedPolicy.autoMode(null, true))
+        // A real measurement still decides.
+        assertEquals(TranscriptionMode.INSTANT, SpeedPolicy.autoMode(0.4, false))
+        assertEquals(TranscriptionMode.BACKGROUND, SpeedPolicy.autoMode(1.1, false))
+        assertEquals(TranscriptionMode.BACKGROUND, SpeedPolicy.autoMode(0.6, true))
+    }
+
+    @Test
     fun noMeasurementMeansBackground() {
         assertEquals(TranscriptionMode.BACKGROUND, SpeedPolicy.decide(null, false))
     }
@@ -171,8 +189,8 @@ class SpeedPolicyTest {
 
     private fun key(
         device: String = "Pixel 9 Pro", soc: String = "Tensor G4", dotprod: Boolean = true, model: String = "ggml-tiny.bin",
-        sha: String = "be07e048e1e599ad", clip: String = "hi", threads: Int = 4, engine: String = "dotprod-1.7.2", app: Int = 44, off: Boolean = true
-    ) = ProbeKey(device, soc, "arm64-v8a", dotprod, model, sha, clip, threads, engine, app, off)
+        sha: String = "be07e048e1e599ad", clip: String = "hi", threads: Int = 4, engine: String = "dotprod-1.7.2", off: Boolean = true
+    ) = ProbeKey(device, soc, "arm64-v8a", dotprod, model, sha, clip, threads, engine, off)
 
     @Test
     fun keyChangesWithEverythingThatChangesSpeed() {
@@ -186,14 +204,13 @@ class SpeedPolicyTest {
         assertFalse(base == key(clip = "en").id())
         assertFalse(base == key(threads = 2).id())
         assertFalse(base == key(engine = "neon-1.7.2").id())
-        assertFalse(base == key(app = 45).id())
         assertFalse(base == key(off = false).id())
     }
 
     @Test
     fun keyHasNoSeparatorsOrSpacesFromDeviceNames() {
         val id = key(device = "SM-A135F | Galaxy A13", soc = "Exynos 850").id()
-        assertEquals(10, id.count { it == '|' })
+        assertEquals(9, id.count { it == '|' })
         assertFalse(id.contains(' '))
     }
 

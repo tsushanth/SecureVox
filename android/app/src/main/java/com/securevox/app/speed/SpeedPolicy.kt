@@ -131,6 +131,15 @@ object SpeedPolicy {
     }
 
     /**
+     * The mode for Automatic when a result may or may not exist. No result at all (never measured, or the saved result was
+     * lost: a new phone, cleared data, a changed native build) is NOT slowness: it keeps the app's long-standing behaviour
+     * (Instant, which the pace monitor still protects) while a silent probe fills the gap. Only a real measurement, including
+     * a timed-out one, can send a note to Background.
+     */
+    fun autoMode(measuredRtf: Double?, isLowRamDevice: Boolean): TranscriptionMode =
+        if (measuredRtf == null) TranscriptionMode.INSTANT else decide(measuredRtf, isLowRamDevice, ModeChoice.AUTO)
+
+    /**
      * Instant or Background for a probe result. [rtf] null (the probe could not run or was inconclusive) means
      * Background: when in doubt, do not promise real time. A user choice other than AUTO always wins.
      */
@@ -230,7 +239,8 @@ data class ProbeRecord(
  * Key a probe result is cached under: it changes when anything that changes speed changes.
  * [deviceModel] and [soc] identify the phone, [abi] and [dotprod] the native build that runs, [model] and [modelSha]
  * the weights, [clip] the clip language, [threads] the thread count, [engine] the native variant and whisper.cpp version,
- * [appVersion] the app build (a new build may change decoding), [retriesOff] the decoder setting measured.
+ * [retriesOff] the decoder setting measured. The app version is deliberately NOT part of the key: an app update must not
+ * orphan every saved result (the probe measures the phone and the native build, and the key already holds the native build).
  */
 data class ProbeKey(
     val deviceModel: String,
@@ -242,13 +252,12 @@ data class ProbeKey(
     val clip: String,
     val threads: Int,
     val engine: String,
-    val appVersion: Int,
     val retriesOff: Boolean
 ) {
     /** Stable string form used as the storage key (no characters that need escaping in a preferences key). */
     fun id(): String = listOf(
         deviceModel, soc, abi, if (dotprod) "dp1" else "dp0", model, modelSha.take(8), clip,
-        "t$threads", engine, "app$appVersion", if (retriesOff) "nr" else "r"
+        "t$threads", engine, if (retriesOff) "nr" else "r"
     ).joinToString("|") { it.replace('|', '_').replace(Regex("\\s+"), "_") }
 }
 

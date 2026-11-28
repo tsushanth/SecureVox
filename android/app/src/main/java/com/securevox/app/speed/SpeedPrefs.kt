@@ -7,8 +7,19 @@ import android.content.Context
  * Defaults: mode Automatic, not only while charging, retries OFF for background notes, 15 s chunks OFF (their accuracy
  * is not measured yet).
  */
+/**
+ * The preference files that describe THIS phone: speed test results, the dot-product crash guard, and the user's speed choices.
+ * They are excluded from Android's cloud backup and device transfer (res/xml/backup_rules.xml and data_extraction_rules.xml),
+ * so a restore onto a new phone starts from a clean slate instead of carrying a dismissed card, "Not now" answers, a crash
+ * strike or another phone's speed over. NativeLoader and the stores below must use these names.
+ */
+object SpeedFiles {
+    const val SPEED = "securevox_speed"
+    const val PROBE = "securevox_probe"
+}
+
 object SpeedPrefs {
-    private const val PREFS = "securevox_prefs"
+    private const val PREFS = SpeedFiles.SPEED
     private const val KEY_CHOICE = "speed_mode_choice"
     private const val KEY_ONLY_CHARGING = "speed_only_while_charging"
     private const val KEY_RETRIES_ON = "speed_background_retries_on"
@@ -65,7 +76,7 @@ object ProbeRecordCodec {
 }
 
 object SpeedProbeStore {
-    private const val PREFS = "securevox_probe"
+    private const val PREFS = SpeedFiles.PROBE
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun get(c: Context, key: ProbeKey): ProbeRecord? = ProbeRecordCodec.decode(prefs(c).getString(key.id(), null))

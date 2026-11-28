@@ -60,9 +60,11 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
     var dismissed by remember { mutableStateOf(SpeedPrefs.cardDismissed(context)) }
     var choice by remember { mutableStateOf(SpeedPrefs.choice(context)) }
 
-    // First use of this model for this language: look at what is known, and measure if nothing is. Not while recording.
+    // First use of this model for this language: look at what is known, and measure if nothing valid is saved. Not while
+    // recording. This runs whether or not the card was dismissed: dismissing hides the card, it must never stop the phone
+    // from being measured again after an update, a new phone, or an expired or skipped result (cached results return at once).
     LaunchedEffect(enabled) {
-        if (enabled && !dismissed) {
+        if (enabled) {
             SpeedController.refresh(context)
             SpeedController.probe(context)
         }

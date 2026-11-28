@@ -2,4 +2,7 @@
 <!-- Android 11 and older: everything is backed up as before, except the on-phone usage ledger. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="funnel_local.xml" />
+    <!-- This phone's speed test, speed choices and dot-product crash guard describe the phone, not the user. -->
+    <exclude domain="sharedpref" path="securevox_speed.xml" />
+    <exclude domain="sharedpref" path="securevox_probe.xml" />
 </full-backup-content>
