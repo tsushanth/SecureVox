@@ -36,7 +36,10 @@ class SpeedProbe(context: Context) {
     private val app = context.applicationContext
 
     companion object {
-        fun keyFor(context: Context, model: WhisperModel, clipId: String, threads: Int): ProbeKey {
+        /** The decoder setting a background job runs with: the probe measures with the same one (it is part of the key). */
+        fun retriesOffFor(context: Context): Boolean = SpeedPrefs.decodeFor(context, TranscriptionMode.BACKGROUND).retriesOff
+
+        fun keyFor(context: Context, model: WhisperModel, clipId: String, threads: Int, retriesOff: Boolean = retriesOffFor(context)): ProbeKey {
             val app = context.applicationContext
             val soc = if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL.isNotBlank() && Build.SOC_MODEL != "unknown") Build.SOC_MODEL else Build.HARDWARE
             val variant = NativeLoader.variant ?: NativeVariant.BASELINE
@@ -44,7 +47,7 @@ class SpeedProbe(context: Context) {
                 deviceModel = Build.MODEL, soc = soc, abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown",
                 dotprod = variant == NativeVariant.DOTPROD,
                 model = model.fileName, modelSha = model.sha256, clip = clipId, threads = threads,
-                engine = NativeLoader.engineId(), retriesOff = true
+                engine = NativeLoader.engineId(), retriesOff = retriesOff
             )
         }
 
@@ -130,7 +133,7 @@ class SpeedProbe(context: Context) {
             }
         }
         try {
-            lib.transcribe(samples, decoderLanguage, retriesOff = true, threads = threads)
+            lib.transcribe(samples, decoderLanguage, retriesOff = retriesOffFor(app), threads = threads)
         } catch (e: WhisperLib.AbortedException) {
             if (leftScreen.get()) return@coroutineScope Measured.Backgrounded
             val wall = SystemClock.elapsedRealtime() - t0

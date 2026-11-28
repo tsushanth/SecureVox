@@ -52,7 +52,12 @@ object SpeedAdvisor {
 
     /** What to promise for a Background job of [audioMs]: a real finished run of this model if there is one, else the probe. */
     fun expectedRtf(context: Context, model: WhisperModel, language: WhisperLanguage): Double? =
-        TranscriptionSpeedStore.get(context, model.fileName)?.toDouble() ?: probedRtf(context, model, language)
+        TranscriptionSpeedStore.get(context, model.fileName)?.toDouble() ?: probedRtf(context, model, language)?.let {
+            SpeedPolicy.withRetryCost(
+                it, language == WhisperLanguage.HINDI || language == WhisperLanguage.HINGLISH,
+                SpeedPrefs.decodeFor(context, TranscriptionMode.BACKGROUND).retriesOff
+            )
+        }
 
     /** Whole minutes to show ("about N min") for a note of [audioMs], or null when nothing has been measured. */
     fun etaMinutes(context: Context, model: WhisperModel, language: WhisperLanguage, audioMs: Long): Int? {

@@ -65,7 +65,7 @@ object NativeLoader {
             // /proc/self/auxv has 8-byte entries there: only a 64-bit process may even look.
             primaryAbi = if (android.os.Process.is64Bit()) Build.SUPPORTED_ABIS.firstOrNull() else null,
             dotprodSupported = android.os.Process.is64Bit() && dotprodSupported(),
-            guardAllows = g.allowed
+            guardAllows = g.allowed && com.securevox.app.BuildConfig.DOTPROD_ENABLED
         )
         if (wanted == NativeVariant.DOTPROD) {
             try {

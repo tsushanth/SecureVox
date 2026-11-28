@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Nur beim Aufladen</string>
     <string name="speed_only_charging_sub">Hintergrundnotizen warten, bis das Gerät angeschlossen ist.</string>
     <string name="speed_retries">Unklare Stellen wiederholen</string>
-    <string name="speed_retries_sub">Langsamer, kann aber Fehler beheben. Für Hintergrundnotizen standardmäßig deaktiviert.</string>
+    <string name="speed_retries_sub">Langsamer, aber vermeidet ausgelassene und wiederholte Wörter, vor allem im Hindi. Zum Zeitsparen ausschalten.</string>
     <string name="speed_short_chunks">Kürzere Abschnitte (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Auf manchen Geräten etwa 20 % schneller. Genauigkeit noch nicht gemessen.</string>
     <string name="speed_build_fast">Verwendet die schnellere Version für den Prozessor dieses Geräts.</string>

@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Habang naka-charge lang</string>
     <string name="speed_only_charging_sub">Maghihintay ang mga tala sa background hanggang mai-plug in ang telepono.</string>
     <string name="speed_retries">Ulitin ang hindi malinaw na bahagi</string>
-    <string name="speed_retries_sub">Mas mabagal, at posibleng maitama ang mga pagkakamali. Default na patay para sa mga tala sa background.</string>
+    <string name="speed_retries_sub">Mas mabagal, pero iniiwasan ang nawawala at inuulit na mga salita, lalo na sa Hindi. I-off para makatipid ng oras.</string>
     <string name="speed_short_chunks">Mas maikling bahagi (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Humigit-kumulang 20% mas mabilis sa ilang telepono. Hindi pa nasusukat ang katumpakan.</string>
     <string name="speed_build_fast">Gumagamit ng mas mabilis na build para sa processor ng teleponong ito.</string>

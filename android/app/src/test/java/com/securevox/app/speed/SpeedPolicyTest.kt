@@ -160,6 +160,15 @@ class SpeedPolicyTest {
         assertNull(SpeedPolicy.projectedRtf(m(4_000, 4_300.0, 500.0, -1)))
     }
 
+    @Test
+    fun hindiNotesWithRetriesGetALongerEstimate() {
+        // The probe clip never triggers the decoder's retries; long Hindi notes do (about 2.3x the CPU time measured on a Mac).
+        assertEquals(1.0 * SpeedPolicy.HINDI_RETRY_COST_FACTOR, SpeedPolicy.withRetryCost(1.0, isHindiFamily = true, retriesOff = false), 1e-9)
+        assertEquals(1.0, SpeedPolicy.withRetryCost(1.0, isHindiFamily = true, retriesOff = true), 0.0)
+        assertEquals(1.0, SpeedPolicy.withRetryCost(1.0, isHindiFamily = false, retriesOff = false), 0.0)
+        assertTrue(SpeedPolicy.HINDI_RETRY_COST_FACTOR in 2.0..4.0)
+    }
+
     // ---- Pre-guard -------------------------------------------------------------------------------------------------
 
     @Test

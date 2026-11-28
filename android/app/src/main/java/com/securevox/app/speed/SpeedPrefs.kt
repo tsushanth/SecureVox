@@ -22,7 +22,7 @@ object SpeedPrefs {
     private const val PREFS = SpeedFiles.SPEED
     private const val KEY_CHOICE = "speed_mode_choice"
     private const val KEY_ONLY_CHARGING = "speed_only_while_charging"
-    private const val KEY_RETRIES_ON = "speed_background_retries_on"
+    private const val KEY_SKIP_RETRIES = "speed_background_skip_retries"
     private const val KEY_SHORT_CHUNKS = "speed_short_chunks"
     private const val KEY_CARD_DISMISSED = "speed_card_dismissed"
 
@@ -34,9 +34,14 @@ object SpeedPrefs {
     fun onlyWhileCharging(c: Context): Boolean = prefs(c).getBoolean(KEY_ONLY_CHARGING, false)
     fun setOnlyWhileCharging(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_ONLY_CHARGING, v).apply()
 
-    /** Whether background notes retry at a higher temperature. Default false (retries off). */
-    fun backgroundRetriesOn(c: Context): Boolean = prefs(c).getBoolean(KEY_RETRIES_ON, false)
-    fun setBackgroundRetriesOn(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_RETRIES_ON, v).apply()
+    /**
+     * Whether background notes skip the decoder's retries at a higher temperature. Default false: retries stay ON. Measured
+     * (tools/lang-bench/background-decoding-results.md): with them off the Hindi models drop or loop words on long audio
+     * (WER 71 against 53 for the compact Hindi tiny model, loops 4 against 1), English is unchanged. Skipping them is a
+     * speed choice the user makes, not a default.
+     */
+    fun backgroundSkipRetries(c: Context): Boolean = prefs(c).getBoolean(KEY_SKIP_RETRIES, false)
+    fun setBackgroundSkipRetries(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_SKIP_RETRIES, v).apply()
 
     fun shortChunks(c: Context): Boolean = prefs(c).getBoolean(KEY_SHORT_CHUNKS, false)
     fun setShortChunks(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_SHORT_CHUNKS, v).apply()
@@ -47,7 +52,7 @@ object SpeedPrefs {
     /** Decode settings for a job of [mode]: Instant keeps the app's long-standing behaviour, Background follows Settings. */
     fun decodeFor(c: Context, mode: TranscriptionMode): DecodeSettings = when (mode) {
         TranscriptionMode.INSTANT -> DecodeSettings.INSTANT
-        TranscriptionMode.BACKGROUND -> DecodeSettings(retriesOff = !backgroundRetriesOn(c), shortChunks = shortChunks(c))
+        TranscriptionMode.BACKGROUND -> DecodeSettings(retriesOff = backgroundSkipRetries(c), shortChunks = shortChunks(c))
     }
 }
 

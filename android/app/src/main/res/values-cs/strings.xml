@@ -400,7 +400,7 @@
     <string name="speed_only_charging">Pouze při nabíjení</string>
     <string name="speed_only_charging_sub">Poznámky na pozadí čekají, až se telefon připojí k nabíječce.</string>
     <string name="speed_retries">Opakovat nejasné části</string>
-    <string name="speed_retries_sub">Pomalejší a může opravit chyby. U poznámek na pozadí standardně vypnuto.</string>
+    <string name="speed_retries_sub">Pomalejsi, ale zabranuje vynechanym a opakovanym slovum, zejmena v hindstine. Vypnete pro usetreni casu.</string>
     <string name="speed_short_chunks">Kratší úseky (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Na některých telefonech asi o 20 % rychlejší. Přesnost ještě nebyla změřena.</string>
     <string name="speed_build_fast">Pro procesor tohoto telefonu se používá rychlejší verze.</string>

@@ -422,7 +422,7 @@
     <string name="speed_only_charging">सिर्फ़ चार्जिंग के दौरान</string>
     <string name="speed_only_charging_sub">बैकग्राउंड नोट्स फ़ोन चार्जर से जुड़ने तक इंतज़ार करते हैं।</string>
     <string name="speed_retries">अस्पष्ट हिस्सों को फिर से कोशिश करें</string>
-    <string name="speed_retries_sub">धीमा, लेकिन गलतियाँ ठीक कर सकता है। बैकग्राउंड नोट्स के लिए डिफ़ॉल्ट रूप से बंद।</string>
+    <string name="speed_retries_sub">धीमा, लेकिन शब्द छूटने और दोहराव से बचाता है, ज़्यादातर हिंदी में। समय बचाने के लिए इसे बंद करें।</string>
     <string name="speed_short_chunks">छोटे हिस्से (15 सेकंड)</string>
     <string name="speed_short_chunks_sub" formatted="false">कुछ फ़ोन पर लगभग 20% तेज़। सटीकता अभी मापी नहीं गई है।</string>
     <string name="speed_build_fast">इस फ़ोन के प्रोसेसर के लिए तेज़ बिल्ड का इस्तेमाल किया जा रहा है।</string>

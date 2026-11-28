@@ -128,7 +128,7 @@ fun SpeedSettingsSection(modifier: Modifier = Modifier) {
     val ui by SpeedController.state.collectAsState()
     var choice by remember { mutableStateOf(SpeedPrefs.choice(context)) }
     var onlyCharging by remember { mutableStateOf(SpeedPrefs.onlyWhileCharging(context)) }
-    var retries by remember { mutableStateOf(SpeedPrefs.backgroundRetriesOn(context)) }
+    var retries by remember { mutableStateOf(!SpeedPrefs.backgroundSkipRetries(context)) }
     var shortChunks by remember { mutableStateOf(SpeedPrefs.shortChunks(context)) }
     LaunchedEffect(Unit) { SpeedController.refresh(context) }
 
@@ -173,7 +173,7 @@ fun SpeedSettingsSection(modifier: Modifier = Modifier) {
                 onlyCharging = it; SpeedPrefs.setOnlyWhileCharging(context, it)
             }
             ToggleRow(stringResource(R.string.speed_retries), stringResource(R.string.speed_retries_sub), retries) {
-                retries = it; SpeedPrefs.setBackgroundRetriesOn(context, it)
+                retries = it; SpeedPrefs.setBackgroundSkipRetries(context, !it)
             }
             ToggleRow(stringResource(R.string.speed_short_chunks), stringResource(R.string.speed_short_chunks_sub), shortChunks) {
                 shortChunks = it; SpeedPrefs.setShortChunks(context, it)

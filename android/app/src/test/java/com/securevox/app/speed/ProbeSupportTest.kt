@@ -4,6 +4,7 @@ import androidx.work.WorkInfo
 import com.securevox.app.whisper.WhisperLanguage
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -132,8 +133,9 @@ class ProbeSupportTest {
 
     @Test
     fun retryFlagAndChunkSettings() {
-        // Background defaults: retries OFF, 30 s chunks (15 s chunks stay off until their accuracy is measured).
-        assertTrue(DecodeSettings.BACKGROUND_DEFAULT.retriesOff)
+        // Background defaults: retries ON (measured: off drops and loops Hindi words on long audio) and 30 s chunks (15 s cost 7 to 12 WER
+        // points in English). Both are switches in Settings.
+        assertFalse(DecodeSettings.BACKGROUND_DEFAULT.retriesOff)
         assertEquals(30 * 16_000, DecodeSettings.BACKGROUND_DEFAULT.chunkSamples)
         // Instant keeps what the app always did.
         assertEquals(false, DecodeSettings.INSTANT.retriesOff)

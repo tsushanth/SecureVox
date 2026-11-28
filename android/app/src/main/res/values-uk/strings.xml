@@ -400,7 +400,7 @@
     <string name="speed_only_charging">Тільки під час заряджання</string>
     <string name="speed_only_charging_sub">Фонові нотатки чекають, поки телефон підключать до зарядки.</string>
     <string name="speed_retries">Повторювати нечіткі частини</string>
-    <string name="speed_retries_sub">Повільніше, але може виправити помилки. Вимкнено за замовчуванням для фонових нотаток.</string>
+    <string name="speed_retries_sub">Повільніше, але уникає пропущених і повторених слів, переважно в хінді. Вимкніть, щоб заощадити час.</string>
     <string name="speed_short_chunks">Коротші фрагменти (15 с)</string>
     <string name="speed_short_chunks_sub" formatted="false">Приблизно на 20% швидше на деяких телефонах. Точність ще не вимірювалась.</string>
     <string name="speed_build_fast">Використовується швидша збірка для процесора цього телефону.</string>

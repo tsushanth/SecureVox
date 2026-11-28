@@ -421,7 +421,7 @@
     <string name="speed_only_charging">只在充電時</string>
     <string name="speed_only_charging_sub">背景筆記會等待手機接上充電器。</string>
     <string name="speed_retries">重試不清晰的部分</string>
-    <string name="speed_retries_sub">速度較慢，但可能修正錯誤。背景筆記預設關閉。</string>
+    <string name="speed_retries_sub">較慢，但可避免漏字同重複字詞，主要係印地文。關閉可以節省時間。</string>
     <string name="speed_short_chunks">較短片段（15 秒）</string>
     <string name="speed_short_chunks_sub" formatted="false">在某些手機上速度快約 20%。準確度尚未測量。</string>
     <string name="speed_build_fast">正在為此手機的處理器使用較快版本。</string>

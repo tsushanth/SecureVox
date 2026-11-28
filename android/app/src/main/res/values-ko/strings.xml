@@ -421,7 +421,7 @@
     <string name="speed_only_charging">충전 중일 때만</string>
     <string name="speed_only_charging_sub">백그라운드 노트는 휴대폰이 충전기에 연결될 때까지 대기합니다.</string>
     <string name="speed_retries">불명확한 부분 재시도</string>
-    <string name="speed_retries_sub">더 느리지만 오류를 수정할 수 있습니다. 백그라운드 노트에서는 기본적으로 꺼져 있습니다.</string>
+    <string name="speed_retries_sub">속도는 느려지지만, 주로 힌디어에서 발생하는 단어 누락과 반복을 방지합니다. 시간을 절약하려면 꺼두세요.</string>
     <string name="speed_short_chunks">더 짧은 구간 (15초)</string>
     <string name="speed_short_chunks_sub" formatted="false">일부 휴대폰에서 약 20% 더 빠릅니다. 정확도는 아직 측정되지 않았습니다.</string>
     <string name="speed_build_fast">이 휴대폰의 프로세서에 맞는 더 빠른 빌드를 사용 중입니다.</string>

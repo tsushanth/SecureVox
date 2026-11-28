@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Uniquement en charge</string>
     <string name="speed_only_charging_sub">Les notes en arrière-plan attendent que le téléphone soit branché.</string>
     <string name="speed_retries">Retenter les passages peu clairs</string>
-    <string name="speed_retries_sub">Plus lent, mais peut corriger des erreurs. Désactivé par défaut pour les notes en arrière-plan.</string>
+    <string name="speed_retries_sub">Plus lent, mais évite les mots perdus ou répétés, surtout en hindi. Désactivez pour gagner du temps.</string>
     <string name="speed_short_chunks">Segments plus courts (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Environ 20 % plus rapide sur certains téléphones. La précision n\'a pas encore été mesurée.</string>
     <string name="speed_build_fast">Utilisation de la version optimisée pour le processeur de ce téléphone.</string>

@@ -430,7 +430,7 @@
     <string name="speed_only_charging">Only while charging</string>
     <string name="speed_only_charging_sub">Background notes wait until the phone is plugged in.</string>
     <string name="speed_retries">Retry unclear parts</string>
-    <string name="speed_retries_sub">Slower, and may fix mistakes. Off by default for background notes.</string>
+    <string name="speed_retries_sub">Slower, but avoids dropped and repeated words, mostly in Hindi. Switch off to save time.</string>
     <string name="speed_short_chunks">Shorter pieces (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">About 20% faster on some phones. Accuracy not yet measured.</string>
     <string name="speed_build_fast">Using the faster build for this phone\'s processor.</string>

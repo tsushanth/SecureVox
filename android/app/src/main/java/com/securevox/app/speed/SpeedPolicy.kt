@@ -164,6 +164,18 @@ object SpeedPolicy {
     fun etaMs(rtf: Double, audioMs: Long, margin: Double = ETA_MARGIN): Long =
         Math.round(rtf * audioMs * margin)
 
+    /**
+     * The probe clip is short and clean, so it almost never triggers the decoder's retries (temperature fallback); long Hindi notes do,
+     * about twice per 30 s chunk on the compact Hindi model. Measured on a Mac with the same decoder (tools/lang-bench): total CPU time
+     * with retries on is 2.3 times the time with them off for 8.7 minutes of Hindi. The Pixel report saw about 3.9 times on one 30 s clip.
+     * Not measured on a phone. English showed no extra cost on clean audio (fallbacks 0 to 3 in 40 clips).
+     */
+    const val HINDI_RETRY_COST_FACTOR = 2.3
+
+    /** A probe-based real-time factor, raised for what retries cost Hindi on long notes. A real finished run needs no such correction. */
+    fun withRetryCost(probedRtf: Double, isHindiFamily: Boolean, retriesOff: Boolean): Double =
+        if (isHindiFamily && !retriesOff) probedRtf * HINDI_RETRY_COST_FACTOR else probedRtf
+
     /** Whole minutes, rounded up, at least 1. Seconds are rounded first so float noise does not read as an extra minute. */
     fun etaMinutes(rtf: Double, audioMs: Long, margin: Double = ETA_MARGIN): Int =
         Math.ceil(Math.round(etaMs(rtf, audioMs, margin) / 1000.0) / 60.0).toInt().coerceAtLeast(1)
@@ -380,8 +392,11 @@ data class DecodeSettings(
         const val DEFAULT_CHUNK_SECONDS = 30
         const val SHORT_CHUNK_SECONDS = 15
 
-        /** Background jobs: retries off, 30 s chunks. */
-        val BACKGROUND_DEFAULT = DecodeSettings(retriesOff = true, shortChunks = false)
+        /**
+         * Background jobs: retries ON (measured: switching them off costs Hindi accuracy on long audio), 30 s chunks (15 s chunks cost
+         * 7 to 12 WER points in English on stitched audio). Both are Settings switches.
+         */
+        val BACKGROUND_DEFAULT = DecodeSettings(retriesOff = false, shortChunks = false)
 
         /** Instant jobs keep what the app always did: retries on, 30 s chunks. */
         val INSTANT = DecodeSettings(retriesOff = false, shortChunks = false)

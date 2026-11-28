@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Sadece şarj olurken</string>
     <string name="speed_only_charging_sub">Arka plan notları telefon şarja takılana kadar bekler.</string>
     <string name="speed_retries">Belirsiz kısımları yeniden dene</string>
-    <string name="speed_retries_sub">Daha yavaştır ve hataları düzeltebilir. Arka plan notları için varsayılan olarak kapalıdır.</string>
+    <string name="speed_retries_sub">Daha yavaş ama atlanan ve tekrarlanan kelimeleri (çoğunlukla Hintçede) önler. Zaman kazanmak için kapatabilirsiniz.</string>
     <string name="speed_short_chunks">Daha kısa parçalar (15 sn)</string>
     <string name="speed_short_chunks_sub" formatted="false">Bazı telefonlarda yaklaşık %20 daha hızlı. Doğruluk henüz ölçülmedi.</string>
     <string name="speed_build_fast">Bu telefonun işlemcisi için daha hızlı sürüm kullanılıyor.</string>

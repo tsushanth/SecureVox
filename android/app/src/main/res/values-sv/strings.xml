@@ -398,7 +398,7 @@
     <string name="speed_only_charging">Endast vid laddning</string>
     <string name="speed_only_charging_sub">Bakgrundsanteckningar väntar tills telefonen är ansluten till laddare.</string>
     <string name="speed_retries">Försök igen med otydliga delar</string>
-    <string name="speed_retries_sub">Långsammare, men kan rätta till fel. Avstängt som standard för bakgrundsanteckningar.</string>
+    <string name="speed_retries_sub">Långsammare, men undviker tappade och upprepade ord, främst på hindi. Stäng av för att spara tid.</string>
     <string name="speed_short_chunks">Kortare bitar (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Cirka 20 % snabbare på vissa telefoner. Noggrannheten är inte mätt än.</string>
     <string name="speed_build_fast">Använder den snabbare byggversionen för den här telefonens processor.</string>

@@ -59,6 +59,9 @@ android {
         // The file is hosted by us and downloaded like the other models; nothing here puts a model in the repository or the APK.
         val compactHindiEnabled = providers.gradleProperty("compactHindiEnabled").orElse("false").get().toBoolean()
         val compactHindiUrl = providers.gradleProperty("compactHindiUrl").orElse("").get().replace("\\", "").replace("\"", "")
+        // The dot-product native copy is used where the phone provably supports it; -PdotprodEnabled=false ships the baseline only
+        // (measured: transcripts differ on 2 to 6 of 40 clips, WER up to +2.2 points for the compact Hindi base model).
+        buildConfigField("boolean", "DOTPROD_ENABLED", providers.gradleProperty("dotprodEnabled").orElse("true").get().toBoolean().toString())
         buildConfigField("boolean", "COMPACT_HINDI_ENABLED", compactHindiEnabled.toString())
         buildConfigField("String", "COMPACT_HINDI_URL", "\"$compactHindiUrl\"")
 

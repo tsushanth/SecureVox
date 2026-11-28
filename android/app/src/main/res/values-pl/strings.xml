@@ -424,7 +424,7 @@
     <string name="speed_only_charging">Tylko podczas ładowania</string>
     <string name="speed_only_charging_sub">Notatki w tle czekają, aż telefon zostanie podłączony do ładowania.</string>
     <string name="speed_retries">Powtórz niejasne fragmenty</string>
-    <string name="speed_retries_sub">Wolniej, ale może poprawić błędy. Domyślnie wyłączone dla notatek w tle.</string>
+    <string name="speed_retries_sub">Wolniej, ale zapobiega gubieniu i powtarzaniu słów, głównie w hindi. Wyłącz, aby zaoszczędzić czas.</string>
     <string name="speed_short_chunks">Krótsze fragmenty (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Około 20% szybciej na niektórych telefonach. Dokładność jeszcze nie zmierzona.</string>
     <string name="speed_build_fast">Używana jest szybsza wersja dostosowana do procesora tego telefonu.</string>

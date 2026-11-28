@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Apenas enquanto carrega</string>
     <string name="speed_only_charging_sub">As notas em segundo plano esperam até o celular ser conectado ao carregador.</string>
     <string name="speed_retries">Repetir trechos pouco claros</string>
-    <string name="speed_retries_sub">Mais lento, e pode corrigir erros. Desativado por padrão para notas em segundo plano.</string>
+    <string name="speed_retries_sub">Mais lento, mas evita palavras cortadas e repetidas, principalmente em hindi. Desative para economizar tempo.</string>
     <string name="speed_short_chunks">Trechos mais curtos (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Cerca de 20% mais rápido em alguns celulares. Precisão ainda não medida.</string>
     <string name="speed_build_fast">Usando a versão mais rápida para o processador deste celular.</string>

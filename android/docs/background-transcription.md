@@ -35,9 +35,11 @@ When: at first use of a model for a language (the card, after the model is insta
 
 1. **Guard** (does not decide the mode): `isLowRamDevice`, free memory above the kill threshold against the model's peak (Tiny 300 MB,
    Base 600 MB, Small 1.3 GB, times 1.5), and `PowerManager.currentThermalStatus` (moderate or worse: no probe, try later).
-   Skipped when a job is running (one speech model in memory at a time) or another probe is running.
+   Also refused under battery saver (many phones lower the CPU limits) and when the app is not on screen, and a pass the user walks away from is discarded:
+   a backgrounded process gets smaller, slower cores. Only one speech model is ever in memory (`ModelGate`): the probe only try-locks it and reports "busy" while a note holds it;
+   a note that arrives during the probe waits for it (at most the 40 s watchdog). A probe that cannot run is not stored and is tried again whenever the recordings screen is usable.
 2. **Measure**: transcribe the bundled clip for the language (Hindi clip for Hindi and Hinglish, English clip otherwise), same native build, same thread count
-   (`ThreadPolicy`), retries off, same decoder settings as a background job. A 40 s watchdog aborts a hopeless phone (recorded as "slower than 40 s / clip", which means Background).
+   (`ThreadPolicy`), same decoder settings as a background job (retries on unless the user switched them off; the setting is part of the cache key). A 40 s watchdog aborts a hopeless phone (recorded as "slower than 40 s / clip", which means Background).
 3. **Project**: whisper always encodes a full 30 s window, so timing a 4 s clip and dividing by 4 would overstate the cost of a real note two- to
    three-fold (it would call an English-Tiny Pixel "1.5x real time" when it is 0.4x). The probe reads the encoder time per window from
    whisper's own timer, takes the decoder time as wall time minus one encoder run, and rebuilds a 30 s chunk from them:
@@ -46,13 +48,16 @@ When: at first use of a model for a language (the card, after the model is insta
    The unit tests pin these.
 4. **Decide**: Instant only if the projected real-time factor is at most 0.7 (0.5 on `isLowRamDevice` phones); else Background. No result
    (timeout, nothing measured) means Background. The user's choice always wins.
-5. **Cache key**: device model, SoC, ABI, dot-product yes/no, model file and its SHA-256, clip language, threads, native build + whisper.cpp version, app
-   version, retries setting. A change of any of them is a new key, so a re-probe. Also re-probed after 30 days, or after 24 h if free memory is now under half of what it was,
-   or on request. A probe taken while the phone was warm is kept but is not treated as clean.
+5. **Cache key**: device model, SoC, ABI, dot-product yes/no, model file and its SHA-256, clip language, threads, native build + whisper.cpp version, retries setting.
+   The app version is NOT in the key (it was, and every update orphaned the saved result). A change of any of the others is a new key, so a re-probe. Also re-probed after 30 days, or after 24 h
+   if free memory is now under half of what it was, or on request. The probe runs silently whenever the recordings screen is usable, whether or not the card was dismissed: dismissing hides the card, it
+   never stops the phone from being measured. With NO result at all (new phone, cleared data, changed native build) Automatic keeps the app's old behaviour (Instant, still protected by the pace monitor) and
+   live captions stay on until the silent probe has a result; only a real measurement, including a timed-out one, sends notes to Background.
+   The result, the card-dismissed answer, the speed choices and the crash guard are in `securevox_speed` / `securevox_probe`, excluded from Auto Backup, Android 12 cloud backup and device transfer, so a restore onto a new phone starts clean.
 6. **ETA**: `real-time factor x audio length x 1.3` (the margin stands for burst vs sustained speed), shown as whole minutes rounded up. A real finished run of the same model replaces the probe figure.
    Another model's probe is scaled by the measured ratio Tiny : Base : Small = 1 : 2 : 7 with an extra 1.25 margin.
 7. **Monitor and switch**: each chunk is timed. Two chunks in a row more than 30% over the promised pace update the on-screen estimate. An Instant job that is behind real
-   time (over 1.0x) for two chunks in a row continues as a Background job (retries off per Settings) and the notification says so. Switching happens inside the running worker, from the
+   time (over 1.0x) for two chunks in a row continues as a Background job (decoder settings per Settings) and the notification says so. Switching happens inside the running worker, from the
    checkpoint, so nothing is redone.
 
 Clips: `assets/probe/probe_hi.wav` (Common Voice 17.0 `common_voice_hi_23827803`, 4.0 s) and `probe_en.wav` (`common_voice_en_105031`, 3.2 s), 16 kHz mono PCM, CC0 1.0
@@ -67,7 +72,7 @@ compact Hindi model on a Mac build of the same whisper.cpp: it decodes to the ex
 - **Checkpoint**: after every chunk, the chunk's segments and `nextChunk` / `nextSegmentIndex` / processing time are written in ONE Room transaction. A kill at any instant leaves "chunk saved and counted" or "not saved and not counted".
   On the next run `JobMachine.resumePoint` continues from the checkpoint when model, language, chunk length, retry setting and the audio file (size, modified time) are unchanged, else starts over. Segments beyond the checkpoint are trimmed.
 - **Pause and resume**: low battery (15%), battery saver and "only while charging" are checked between chunks and before the model is loaded (nothing is loaded just to pause); WorkManager's own constraints cover the same
-  conditions between runs and wake the job when they clear. A pause shows a notice ("Paused: waiting for the charger"). Battery saver has no WorkManager constraint, so a job that paused for it retries every 5 minutes (linear backoff).
+  conditions between runs and wake the job when they clear. A pause shows a notice ("Paused: waiting for the charger"). Battery saver has no WorkManager constraint, so a paused background worker ends normally and re-queues its own job (same generation, settings and constraints) after 1, 2, 4, 8 minutes, then every 15 (`PauseBackoff`; WorkManager's own backoff has no cap below 5 hours); progress resets the count. The estimate is promised only for a note that starts now: a note that waits for the charger, battery, storage, battery saver or the notes ahead of it is shown the reason instead ("Waits for the charger, then runs in the background"), because a deferred start begins in the background, where Android may refuse the foreground service and run it in slices of about ten minutes.
 - **Stopped by the system** (a constraint lost, the Android 15 foreground-service limit, an app update, a kill): the coroutine is cancelled, the native decoder is told to abort within a fraction of a second, the reason is recorded
   (`StopReasons`), and WorkManager runs it again from the checkpoint. After a process death the table is repaired at start-up (`RUNNING` becomes `PAUSED`).
 - **Failures**: model file missing, audio file deleted mid-job, unreadable audio: the recording is marked failed (retry button, as before), the row is removed, the queue continues. Storage full (`SQLiteFullException`): pause until space is back.
@@ -125,8 +130,10 @@ real-time factor 1.1 to 0.88 on four little cores). The other ABIs (armeabi-v7a,
 1. `NativeLoader` loads the dot-product copy only if `CpuFeatures.hasDotprod` says yes. Evidence is the kernel's `AT_HWCAP` from `/proc/self/auxv` (the kernel advertises only features that **every** core has, which matters because threads land on any core on big.LITTLE chips) and the
    per-core `Features` lines of `/proc/cpuinfo`. Both `asimddp` and `asimdhp` (half precision) are required, because the build uses both. If either source is present and says no, it is no. If neither can be read, it is no.
 2. Only `arm64-v8a` as the primary ABI (`Build.SUPPORTED_ABIS[0]`).
-3. Crash-loop guard (`VariantGuard`): SIGILL cannot be caught, so the attempt is written to disk (`commit()`) before the library is loaded and cleared after the first whole chunk has been transcribed. Two attempts that never finished switch the dot-product build off for good on that phone.
-   A false alarm (the process was killed for memory) costs only the speed-up.
+3. Crash-loop guard (`VariantGuard`): SIGILL cannot be caught, so an "in flight" marker is written to disk (`commit()`) before native code of the dot-product build runs (the library load, each model load, each decode) and cleared when it returns or throws.
+   A process that finds the marker at start counts ONE crash; two crashes before the build has ever finished a decode switch it off. Launches that never run the build count nothing (the first version counted launches, so three launches that looked at a screen switched it off for good).
+   After the first finished decode the marker is no longer written, so later kills (memory, OEM task killers) are never blamed on the build. A disabled build is tried again after 14 days or when the app version changes, with one strike left.
+   The required features are the five the compiler may use under `-march=armv8.2-a`: dot product, half-precision vectors, LSE atomics, rounding multiply and CRC32, in a 64-bit process.
 4. If the library is missing from the APK (`UnsatisfiedLinkError`), the baseline loads.
 5. Checked in the built libraries with `llvm-objdump`: the dot-product copy has 356 `sdot` instructions across the K-quant and q8_0 dot kernels and 29 half-precision vector instructions; the baseline copy has none outside two hand-written
    inline-assembly kernels in ggml (`ggml_gemm_q4_0_4x4_q8_0`, `ggml_gemv_q4_0_4x4_q8_0`, 168 `sdot`). Those two are in the app today (unchanged by this PR) and run only for the special repacked `Q4_0_4_4` weight type; the models the app ships and the one
@@ -142,10 +149,13 @@ APKs store native libraries uncompressed on this app's minSdk/targetSdk, so the 
 
 ## Decoder and chunk settings for background jobs
 
-- **Retries (temperature fallback) off** by default for background jobs; the Settings switch "Retry unclear parts" turns them back on. Instant jobs keep retries on, as the app always did. The report measured 4x on Hindi with the fallback off
-  (RTF 4.3 to 4.5 with it on, about 1.1 off, Pixel little cores). **The accuracy effect of turning the fallback off has not been measured**; the existing evaluation used it on. Whisper's fallback also guards against repetition loops, so
-  background transcripts may show more loops on difficult audio until this is measured.
-- **15 s chunks**: off by default (about 20% faster in the report, accuracy not measured). The switch exists; do not turn the default on before the accuracy numbers are in.
+- **Retries (temperature fallback) stay ON** in background jobs, as in Instant ones; "Retry unclear parts" in Settings turns them off for speed. This was the other way round in the first version of this PR
+  (retries off by default, "accuracy not measured"). Measured on a Mac (`tools/lang-bench/background-decoding-results.md`): with retries off the compact Hindi tiny model is 18.2 WER points worse on 8.7 minutes of long audio
+  [4.1, 34.3] with 4 repetition loops against 1, the base model 7.3 worse with 7 loops against 1; English is unchanged; short clean clips are identical. Retries cost Hindi 2.3x (tiny) and 1.6x (base) the CPU time;
+  the probe clip is too clean to trigger them, so the probe-based estimate for Hindi is multiplied by 2.3 when retries are on. A capped retry (at most three attempts) looked as accurate at about 1.3x to 1.6x the no-retry cost; the
+  intervals are wide, so it is the first thing to evaluate on real recordings, not a default.
+- **15 s chunks**: off by default and the description says accuracy is lower: on stitched audio they cost English 7 to 12 WER points (significant); Hindi is not distinguishable from no difference (wide intervals).
+  They are blind cuts every 15 s; the Hindi evaluation's advice is VAD-cut 5 to 15 s chunks, which is a different, unbuilt thing.
 
 ## Model catalogue entry: compact Hindi (OFF)
 
@@ -173,7 +183,8 @@ Draft Data safety line for that case (text only): "Diagnostics: if you turn on a
 - **The probe sees a burst, not sustained speed.** A cool phone for four seconds; a long note on a thin phone throttles over minutes. The 1.3 ETA margin and the switch-to-Background monitor are the only guards, and neither was tested on throttling hardware.
 - **Hindi decoder steps vary with the speech.** The probe clip is read, clean speech from one speaker; a conversational note can be denser or sparser. The projection assumes the clip's tokens per second holds for the whole note.
 - Nothing here was run on a phone: the native build, the dot-product copy, the foreground service, the notifications, the checkpoint and resume path and the card are compiled and unit-tested only.
-- Accuracy with retries off and with 15 s chunks. Accuracy of the compact Hindi model in this app.
+- Accuracy on real recordings of any of the three decoder choices: the Mac measurement uses 40 short read clips and 9 stitched minute-long files (no pauses, no real speech), n is small and the intervals are wide.
+  The fp16 dot-product copy was exercised on a Mac with Apple clang, not on a phone with the NDK's. Accuracy of the compact Hindi model in this app (and as f16: only the q5_1 files were available).
 - Android 15 timeout behaviour (`adb shell am compat enable FGS_INTRODUCE_TIME_LIMITS com.securevox.app` and the `data_sync_fgs_timeout_duration` device config are the test recipe from the Android docs).
 
 ## What to tell users about phones that kill background apps
@@ -181,3 +192,15 @@ Draft Data safety line for that case (text only): "Diagnostics: if you turn on a
 Some makers stop apps that run for a long time, even with a foreground service (Xiaomi, Oppo, Vivo, OnePlus, Realme, Huawei and some Samsung settings). The notification keeps Android's own rules satisfied, but those add-ons are stricter. If a background note stops
 part-way: keep the notification visible (do not swipe the app away from recents on Xiaomi/Oppo/Vivo), allow notifications for SecureVox, set battery use for SecureVox to "Unrestricted" or "No restrictions" (Samsung: Settings > Battery > Background usage limits, remove SecureVox from "Sleeping apps"; Xiaomi: Autostart on and
 Battery saver "No restrictions"; Oppo/Vivo/Realme: allow background activity and auto-launch). Progress is saved after every chunk, so opening the app or tapping retry continues from where it stopped. See https://dontkillmyapp.com for per-phone steps (an external reference, not used by the app).
+
+## Replacing and cancelling a request (generation)
+
+Every job row has a generation. A new request for a recording that already has a job (re-transcribing with another model or language, a retry after Cancel) replaces the row with a higher generation, asks a running decoder for that recording
+to stop, and (Instant) uses unique work per recording with REPLACE. A worker stands down at start when its row is gone or belongs to a newer generation; every write it makes (checkpoint and segments in one transaction, pause, state, restart, trim, finish)
+is conditional on its own generation, so an old request can never save into, pause, wipe or delete a newer job, and the new request is never dropped. Tests run against real SQLite (Robolectric), including the Room 5 to 6 migration on a database file.
+
+## Decoder choices measured on a Mac (retries, 15 s chunks, dot-product kernel)
+
+See `tools/lang-bench/background-decoding-results.md` (harness `tools/lang-bench/background_decoding.py`). Outcomes: retries stay on by default (off costs Hindi accuracy); 15 s chunks stay off (cost English accuracy);
+the dot-product build changes the transcript of 0 to 6 of 40 clips and costs up to 2.2 WER points for the compact Hindi base model (significant) and nothing detectable for English Tiny and Base, so it stays in the APK with a
+build switch (`-PdotprodEnabled=false`) that ships the baseline only. That speed-against-two-points choice for Hindi is the owner's.

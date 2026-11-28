@@ -422,7 +422,7 @@
     <string name="speed_only_charging">Alleen tijdens opladen</string>
     <string name="speed_only_charging_sub">Notities op de achtergrond wachten tot de telefoon is aangesloten.</string>
     <string name="speed_retries">Onduidelijke delen opnieuw proberen</string>
-    <string name="speed_retries_sub">Langzamer, en kan fouten verbeteren. Standaard uit voor notities op de achtergrond.</string>
+    <string name="speed_retries_sub">Langzamer, maar voorkomt weggevallen en herhaalde woorden, vooral in het Hindi. Zet uit om tijd te besparen.</string>
     <string name="speed_short_chunks">Kortere stukken (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Op sommige telefoons ongeveer 20% sneller. Nauwkeurigheid nog niet gemeten.</string>
     <string name="speed_build_fast">De snellere build voor de processor van deze telefoon wordt gebruikt.</string>

@@ -398,7 +398,7 @@
     <string name="speed_only_charging">Vain laturiin kytkettynä</string>
     <string name="speed_only_charging_sub">Taustamuistiinpanot odottavat, kunnes puhelin on kytketty laturiin.</string>
     <string name="speed_retries">Yritä epäselvät kohdat uudelleen</string>
-    <string name="speed_retries_sub">Hitaampi, mutta voi korjata virheitä. Pois päältä oletuksena taustamuistiinpanoissa.</string>
+    <string name="speed_retries_sub">Hitaampi, mutta välttää pudonneet ja toistuvat sanat, lähinnä hindin kielessä. Poista käytöstä säästääksesi aikaa.</string>
     <string name="speed_short_chunks">Lyhyemmät osat (15 s)</string>
     <string name="speed_short_chunks_sub" formatted="false">Noin 20 % nopeampi joillakin puhelimilla. Tarkkuutta ei ole vielä mitattu.</string>
     <string name="speed_build_fast">Käytössä nopeampi versio tämän puhelimen suorittimelle.</string>
