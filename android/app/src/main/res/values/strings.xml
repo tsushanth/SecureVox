@@ -448,4 +448,10 @@
     <string name="model_desc_tiny_hi">Small Hindi-only model for phones with little memory</string>
     <string name="model_accuracy_hindi_only">Hindi only</string>
     <string name="model_speed_tiny_hi">About 1x real time on a budget phone</string>
+    <!-- Honest start text for a queued note that does not start right away. -->
+    <string name="speed_queued_charger">Waits for the charger, then runs in the background</string>
+    <string name="speed_queued_battery">Waits for the battery to recover, then runs in the background</string>
+    <string name="speed_queued_storage">Waits for free storage space, then runs in the background</string>
+    <string name="speed_queued_saver">Waits until battery saver is off, then runs in the background</string>
+    <string name="speed_queued_behind">Queued: runs in the background after the other notes finish</string>
 </resources>

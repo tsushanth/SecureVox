@@ -16,7 +16,12 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /** What [TranscriptionScheduler.enqueue] decided, for the screen to tell the user. */
-data class Scheduled(val mode: TranscriptionMode, val etaMinutes: Int?)
+data class Scheduled(
+    val mode: TranscriptionMode,
+    /** Whole minutes to promise, only when the note starts right away ([start] is IMMEDIATE); null otherwise. */
+    val etaMinutes: Int?,
+    val start: StartExpectation = StartExpectation.IMMEDIATE
+)
 
 /**
  * The one place a transcription is queued. Instant jobs go straight to WorkManager as they always did. Background jobs are
@@ -68,6 +73,7 @@ object TranscriptionScheduler {
         // worker is told to stop decoding, and from this moment every write of the older worker is refused (conditional on its
         // own generation), so it can neither save into, pause nor delete the new job, and the new request is never dropped.
         val previous = jobs.get(recordingId)
+        val queuedBehind = jobs.all().any { it.recordingId != recordingId }
         val generation = Generations.next(previous?.generation, System.currentTimeMillis())
         JobControl.abortRunning(recordingId)
         jobs.upsert(
@@ -99,7 +105,14 @@ object TranscriptionScheduler {
                 TranscriptionWorker.createWorkRequest(recordingId, modelName, language, trigger, mode, generation = generation)
             )
         }
-        Scheduled(mode, if (mode == TranscriptionMode.BACKGROUND) rtf?.let { SpeedPolicy.etaMinutes(it, audioMs) } else null)
+        val start = StartExpectations.of(mode, DeviceConditions.read(app, onlyWhileCharging), queuedBehind)
+        // The estimate assumes one continuous run. It is promised only for a note that starts now (from this screen); a deferred
+        // start gets the reason, because it begins in the background and may run in slices.
+        Scheduled(
+            mode,
+            if (mode == TranscriptionMode.BACKGROUND && start == StartExpectation.IMMEDIATE) rtf?.let { SpeedPolicy.etaMinutes(it, audioMs) } else null,
+            start
+        )
     }
 
     /**

@@ -442,4 +442,10 @@
     <string name="model_desc_tiny_hi">Mały model tylko dla języka hindi, dla telefonów z małą pamięcią</string>
     <string name="model_accuracy_hindi_only">Tylko hindi</string>
     <string name="model_speed_tiny_hi">Około 1x czasu rzeczywistego na telefonie budżetowym</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Czeka na ładowanie, potem działa w tle</string>
+    <string name="speed_queued_battery">Czeka na naładowanie baterii, potem działa w tle</string>
+    <string name="speed_queued_storage">Czeka na wolne miejsce w pamięci, potem działa w tle</string>
+    <string name="speed_queued_saver">Czeka na wyłączenie oszczędzania baterii, potem działa w tle</string>
+    <string name="speed_queued_behind">W kolejce: działa w tle po zakończeniu pozostałych notatek</string>
 </resources>

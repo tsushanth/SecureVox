@@ -416,4 +416,10 @@
     <string name="model_desc_tiny_hi">Μικρό μοντέλο μόνο για Χίντι, για τηλέφωνα με λίγη μνήμη</string>
     <string name="model_accuracy_hindi_only">Μόνο Χίντι</string>
     <string name="model_speed_tiny_hi">Περίπου 1x πραγματικού χρόνου σε οικονομικό τηλέφωνο</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Περιμένει τον φορτιστή και εκτελείται στο παρασκήνιο</string>
+    <string name="speed_queued_battery">Περιμένει να ανακάμψει η μπαταρία και εκτελείται στο παρασκήνιο</string>
+    <string name="speed_queued_storage">Περιμένει ελεύθερο χώρο αποθήκευσης και εκτελείται στο παρασκήνιο</string>
+    <string name="speed_queued_saver">Περιμένει να απενεργοποιηθεί η εξοικονόμηση μπαταρίας και εκτελείται στο παρασκήνιο</string>
+    <string name="speed_queued_behind">Σε αναμονή: εκτελείται στο παρασκήνιο μόλις τελειώσουν οι άλλες σημειώσεις</string>
 </resources>

@@ -440,4 +440,10 @@
     <string name="model_desc_tiny_hi">Modelo pequeño solo para hindi, para teléfonos con poca memoria</string>
     <string name="model_accuracy_hindi_only">Solo hindi</string>
     <string name="model_speed_tiny_hi">Alrededor de 1x tiempo real en un teléfono básico</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Espera al cargador y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_battery">Espera a que la batería se recupere y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_storage">Espera a que haya espacio de almacenamiento libre y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_saver">Espera a que se desactive el ahorro de batería y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_behind">En cola: se ejecuta en segundo plano cuando terminen las demás notas</string>
 </resources>

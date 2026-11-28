@@ -444,4 +444,10 @@
     <string name="model_desc_tiny_hi">نموذج صغير مخصص للهندية فقط للهواتف ذات الذاكرة المحدودة</string>
     <string name="model_accuracy_hindi_only">الهندية فقط</string>
     <string name="model_speed_tiny_hi">حوالي 1x الزمن الحقيقي على هاتف اقتصادي</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">ينتظر توصيل الشاحن، ثم يعمل في الخلفية</string>
+    <string name="speed_queued_battery">ينتظر استعادة البطارية، ثم يعمل في الخلفية</string>
+    <string name="speed_queued_storage">ينتظر توفر مساحة تخزين، ثم يعمل في الخلفية</string>
+    <string name="speed_queued_saver">ينتظر إيقاف توفير البطارية، ثم يعمل في الخلفية</string>
+    <string name="speed_queued_behind">في قائمة الانتظار: يعمل في الخلفية بعد انتهاء الملاحظات الأخرى</string>
 </resources>

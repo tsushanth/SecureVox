@@ -440,4 +440,10 @@
     <string name="model_desc_tiny_hi">Klein model alleen voor Hindi, voor telefoons met weinig geheugen</string>
     <string name="model_accuracy_hindi_only">Alleen Hindi</string>
     <string name="model_speed_tiny_hi">Ongeveer 1x realtime op een budgettelefoon</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Wacht op de oplader en gaat daarna verder op de achtergrond</string>
+    <string name="speed_queued_battery">Wacht tot de batterij herstelt en gaat daarna verder op de achtergrond</string>
+    <string name="speed_queued_storage">Wacht op vrije opslagruimte en gaat daarna verder op de achtergrond</string>
+    <string name="speed_queued_saver">Wacht tot batterijbesparing uit staat en gaat daarna verder op de achtergrond</string>
+    <string name="speed_queued_behind">In wachtrij: wordt op de achtergrond uitgevoerd nadat de andere notities klaar zijn</string>
 </resources>

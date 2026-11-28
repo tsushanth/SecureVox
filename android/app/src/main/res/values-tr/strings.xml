@@ -440,4 +440,10 @@
     <string name="model_desc_tiny_hi">Az bellekli telefonlar için sadece Hintçe destekleyen küçük model</string>
     <string name="model_accuracy_hindi_only">Sadece Hintçe</string>
     <string name="model_speed_tiny_hi">Ekonomik bir telefonda yaklaşık 1x gerçek zaman</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Şarj cihazını bekliyor, ardından arka planda çalışır</string>
+    <string name="speed_queued_battery">Bataryanın yeniden şarj olmasını bekliyor, ardından arka planda çalışır</string>
+    <string name="speed_queued_storage">Boş depolama alanını bekliyor, ardından arka planda çalışır</string>
+    <string name="speed_queued_saver">Batarya tasarrufu kapanana kadar bekliyor, ardından arka planda çalışır</string>
+    <string name="speed_queued_behind">Sırada: diğer notlar tamamlandıktan sonra arka planda çalışır</string>
 </resources>

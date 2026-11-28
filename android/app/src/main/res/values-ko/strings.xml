@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">메모리가 적은 휴대폰을 위한 소형 힌디어 전용 모델</string>
     <string name="model_accuracy_hindi_only">힌디어만 지원</string>
     <string name="model_speed_tiny_hi">보급형 휴대폰에서 약 1x 실시간</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">충전기가 연결되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_battery">배터리가 회복되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_storage">저장 공간이 확보되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_saver">배터리 절약 모드가 꺼지면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_behind">대기 중: 다른 노트 처리가 끝난 후 백그라운드에서 실행됩니다</string>
 </resources>

@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">โมเดลขนาดเล็กสำหรับภาษาฮินดีเท่านั้น สำหรับโทรศัพท์ที่มีหน่วยความจำน้อย</string>
     <string name="model_accuracy_hindi_only">ภาษาฮินดีเท่านั้น</string>
     <string name="model_speed_tiny_hi">ประมาณ 1x เรียลไทม์บนโทรศัพท์ระดับเริ่มต้น</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">รอที่ชาร์จก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_battery">รอให้แบตเตอรี่ฟื้นตัวก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_storage">รอให้มีพื้นที่จัดเก็บว่างก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_saver">รอจนกว่าโหมดประหยัดแบตเตอรี่จะปิดก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_behind">อยู่ในคิว: จะทำงานในพื้นหลังหลังจากบันทึกเสียงอื่นเสร็จแล้ว</string>
 </resources>

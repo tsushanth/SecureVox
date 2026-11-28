@@ -151,9 +151,16 @@ fun RecordingsScreen(
     // A note that will run in the background says so, with how long it should take.
     LaunchedEffect(Unit) {
         viewModel.scheduled.collect { s ->
-            if (s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND && s.etaMinutes != null) {
-                Toast.makeText(context, context.getString(R.string.speed_queued_eta, s.etaMinutes), Toast.LENGTH_LONG).show()
+            val text = when (s.start) {
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_CHARGER -> context.getString(R.string.speed_queued_charger)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_BATTERY -> context.getString(R.string.speed_queued_battery)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_STORAGE -> context.getString(R.string.speed_queued_storage)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_SAVER_OFF -> context.getString(R.string.speed_queued_saver)
+                com.securevox.app.speed.StartExpectation.QUEUED_BEHIND -> context.getString(R.string.speed_queued_behind)
+                com.securevox.app.speed.StartExpectation.IMMEDIATE ->
+                    if (s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND && s.etaMinutes != null) context.getString(R.string.speed_queued_eta, s.etaMinutes) else null
             }
+            if (text != null && s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND) Toast.makeText(context, text, Toast.LENGTH_LONG).show()
         }
     }
     LaunchedEffect(Unit) {

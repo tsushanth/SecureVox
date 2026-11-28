@@ -442,4 +442,10 @@
     <string name="model_desc_tiny_hi">Небольшая модель только для хинди для телефонов с малым объёмом памяти</string>
     <string name="model_accuracy_hindi_only">Только хинди</string>
     <string name="model_speed_tiny_hi">Около 1x реального времени на бюджетном телефоне</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Ждёт подключения зарядки, затем выполнится в фоне</string>
+    <string name="speed_queued_battery">Ждёт восстановления заряда батареи, затем выполнится в фоне</string>
+    <string name="speed_queued_storage">Ждёт освобождения места в хранилище, затем выполнится в фоне</string>
+    <string name="speed_queued_saver">Ждёт отключения режима энергосбережения, затем выполнится в фоне</string>
+    <string name="speed_queued_behind">В очереди: выполнится в фоне после завершения других заметок</string>
 </resources>

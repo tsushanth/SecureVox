@@ -416,4 +416,10 @@
     <string name="model_desc_tiny_hi">Pieni, vain hindin kielen malli puhelimille, joissa on vähän muistia</string>
     <string name="model_accuracy_hindi_only">Vain hindi</string>
     <string name="model_speed_tiny_hi">Noin 1x reaaliaika edullisella puhelimella</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Odottaa laturia ja jatkaa sitten taustalla</string>
+    <string name="speed_queued_battery">Odottaa akun palautumista ja jatkaa sitten taustalla</string>
+    <string name="speed_queued_storage">Odottaa vapaata tallennustilaa ja jatkaa sitten taustalla</string>
+    <string name="speed_queued_saver">Odottaa, että virransäästö on pois päältä, ja jatkaa sitten taustalla</string>
+    <string name="speed_queued_behind">Jonossa: suoritetaan taustalla muiden muistiinpanojen valmistuttua</string>
 </resources>

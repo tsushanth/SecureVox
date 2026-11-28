@@ -418,4 +418,10 @@
     <string name="model_desc_tiny_hi">Malý model pouze pro hindštinu pro telefony s malou pamětí</string>
     <string name="model_accuracy_hindi_only">Pouze hindština</string>
     <string name="model_speed_tiny_hi">Asi 1x reálného času na levnějším telefonu</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Čeká na nabíječku, poté poběží na pozadí</string>
+    <string name="speed_queued_battery">Čeká, až se baterie zotaví, poté poběží na pozadí</string>
+    <string name="speed_queued_storage">Čeká na volné úložiště, poté poběží na pozadí</string>
+    <string name="speed_queued_saver">Čeká, až se vypne spořič baterie, poté poběží na pozadí</string>
+    <string name="speed_queued_behind">V řadě: poběží na pozadí po dokončení ostatních poznámek</string>
 </resources>

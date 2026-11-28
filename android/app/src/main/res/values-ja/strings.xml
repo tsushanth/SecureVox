@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">メモリが少ない端末向けの、ヒンディー語専用の小型モデル</string>
     <string name="model_accuracy_hindi_only">ヒンディー語のみ</string>
     <string name="model_speed_tiny_hi">エントリーモデルの端末で実時間の約1倍</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">充電器の接続を待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_battery">バッテリーの回復を待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_storage">空きストレージを待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_saver">バッテリーセーバーがオフになるまで待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_behind">待機中: 他のノートの処理が終わったらバックグラウンドで実行します</string>
 </resources>

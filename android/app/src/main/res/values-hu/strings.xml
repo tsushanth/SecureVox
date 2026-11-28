@@ -416,4 +416,10 @@
     <string name="model_desc_tiny_hi">Kicsi, csak hindi nyelvű modell kevés memóriájú telefonokhoz</string>
     <string name="model_accuracy_hindi_only">Csak hindi</string>
     <string name="model_speed_tiny_hi">Kb. 1x valós idő egy belépő szintű telefonon</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Megvárja a töltőt, majd a háttérben fut</string>
+    <string name="speed_queued_battery">Megvárja, amíg az akkumulátor feltöltődik, majd a háttérben fut</string>
+    <string name="speed_queued_storage">Megvárja a szabad tárhelyet, majd a háttérben fut</string>
+    <string name="speed_queued_saver">Megvárja, amíg az energiatakarékos mód kikapcsol, majd a háttérben fut</string>
+    <string name="speed_queued_behind">Sorban áll: a háttérben fut, miután a többi jegyzet elkészült</string>
 </resources>

@@ -417,4 +417,10 @@
     <string name="model_desc_tiny_hi">Model mic doar pentru hindi, pentru telefoane cu memorie redusă</string>
     <string name="model_accuracy_hindi_only">Doar hindi</string>
     <string name="model_speed_tiny_hi">Circa 1x timp real pe un telefon accesibil</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Așteaptă încărcătorul, apoi rulează în fundal</string>
+    <string name="speed_queued_battery">Așteaptă ca bateria să se refacă, apoi rulează în fundal</string>
+    <string name="speed_queued_storage">Așteaptă spațiu de stocare liber, apoi rulează în fundal</string>
+    <string name="speed_queued_saver">Așteaptă ca economisirea bateriei să fie dezactivată, apoi rulează în fundal</string>
+    <string name="speed_queued_behind">În așteptare: rulează în fundal după ce celelalte notițe se termină</string>
 </resources>

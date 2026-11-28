@@ -440,4 +440,10 @@
     <string name="model_desc_tiny_hi">कम मेमोरी वाले फ़ोन के लिए सिर्फ़ हिंदी वाला छोटा मॉडल</string>
     <string name="model_accuracy_hindi_only">सिर्फ़ हिंदी</string>
     <string name="model_speed_tiny_hi">बजट फ़ोन पर लगभग 1x रीयल टाइम</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">चार्जर का इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
+    <string name="speed_queued_battery">बैटरी रिकवर होने का इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
+    <string name="speed_queued_storage">खाली स्टोरेज का इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
+    <string name="speed_queued_saver">बैटरी सेवर बंद होने तक इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
+    <string name="speed_queued_behind">कतार में: अन्य नोट्स पूरे होने के बाद बैकग्राउंड में चलेगा</string>
 </resources>

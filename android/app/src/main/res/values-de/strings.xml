@@ -440,4 +440,10 @@
     <string name="model_desc_tiny_hi">Kleines Modell nur für Hindi, für Geräte mit wenig Speicher</string>
     <string name="model_accuracy_hindi_only">Nur Hindi</string>
     <string name="model_speed_tiny_hi">Etwa 1x Echtzeit auf einem Einsteigergerät</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Wartet auf das Ladegerät und läuft dann im Hintergrund</string>
+    <string name="speed_queued_battery">Wartet, bis sich der Akku erholt hat, und läuft dann im Hintergrund</string>
+    <string name="speed_queued_storage">Wartet auf freien Speicherplatz und läuft dann im Hintergrund</string>
+    <string name="speed_queued_saver">Wartet, bis der Energiesparmodus aus ist, und läuft dann im Hintergrund</string>
+    <string name="speed_queued_behind">In Warteschlange: läuft im Hintergrund, nachdem die anderen Notizen fertig sind</string>
 </resources>

@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">Mô hình nhỏ chỉ dành cho tiếng Hindi, cho điện thoại ít bộ nhớ</string>
     <string name="model_accuracy_hindi_only">Chỉ tiếng Hindi</string>
     <string name="model_speed_tiny_hi">Khoảng 1x thời gian thực trên điện thoại phổ thông</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Chờ sạc điện, sau đó chạy ngầm</string>
+    <string name="speed_queued_battery">Chờ pin hồi phục, sau đó chạy ngầm</string>
+    <string name="speed_queued_storage">Chờ đủ dung lượng trống, sau đó chạy ngầm</string>
+    <string name="speed_queued_saver">Chờ tắt chế độ tiết kiệm pin, sau đó chạy ngầm</string>
+    <string name="speed_queued_behind">Đang chờ: sẽ chạy ngầm sau khi các ghi âm khác hoàn tất</string>
 </resources>

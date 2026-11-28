@@ -416,4 +416,10 @@
     <string name="model_desc_tiny_hi">Liten hindi-modell för telefoner med lite minne</string>
     <string name="model_accuracy_hindi_only">Endast hindi</string>
     <string name="model_speed_tiny_hi">Cirka 1x realtid på en budgettelefon</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Väntar på laddare, körs sedan i bakgrunden</string>
+    <string name="speed_queued_battery">Väntar på att batteriet ska återhämta sig, körs sedan i bakgrunden</string>
+    <string name="speed_queued_storage">Väntar på ledigt lagringsutrymme, körs sedan i bakgrunden</string>
+    <string name="speed_queued_saver">Väntar tills batterisparläget är av, körs sedan i bakgrunden</string>
+    <string name="speed_queued_behind">I kö: körs i bakgrunden när de andra anteckningarna är klara</string>
 </resources>

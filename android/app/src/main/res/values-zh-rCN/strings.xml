@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">适用于内存较小手机的印地语专用小型模型</string>
     <string name="model_accuracy_hindi_only">仅支持印地语</string>
     <string name="model_speed_tiny_hi">在入门级手机上约为 1x 实时速度</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">等待充电后，将在后台运行</string>
+    <string name="speed_queued_battery">等待电量恢复后，将在后台运行</string>
+    <string name="speed_queued_storage">等待存储空间释放后，将在后台运行</string>
+    <string name="speed_queued_saver">等待省电模式关闭后，将在后台运行</string>
+    <string name="speed_queued_behind">排队中：将在其他笔记处理完成后在后台运行</string>
 </resources>

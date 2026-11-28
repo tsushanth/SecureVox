@@ -439,4 +439,10 @@
     <string name="model_desc_tiny_hi">Model kecil khusus Hindi untuk ponsel dengan memori terbatas</string>
     <string name="model_accuracy_hindi_only">Hanya Hindi</string>
     <string name="model_speed_tiny_hi">Sekitar 1x waktu nyata di ponsel kelas bawah</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Menunggu charger, lalu berjalan di latar belakang</string>
+    <string name="speed_queued_battery">Menunggu baterai kembali stabil, lalu berjalan di latar belakang</string>
+    <string name="speed_queued_storage">Menunggu ruang penyimpanan kosong, lalu berjalan di latar belakang</string>
+    <string name="speed_queued_saver">Menunggu penghemat baterai dimatikan, lalu berjalan di latar belakang</string>
+    <string name="speed_queued_behind">Dalam antrean: berjalan di latar belakang setelah catatan lain selesai</string>
 </resources>

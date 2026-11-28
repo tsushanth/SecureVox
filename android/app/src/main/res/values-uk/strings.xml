@@ -418,4 +418,10 @@
     <string name="model_desc_tiny_hi">Невелика модель лише для гінді для телефонів з малим обсягом пам\'яті</string>
     <string name="model_accuracy_hindi_only">Лише гінді</string>
     <string name="model_speed_tiny_hi">Близько 1x реального часу на бюджетному телефоні</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Чекає на підключення до зарядки, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_battery">Чекає, поки заряд батареї відновиться, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_storage">Чекає на вільне місце в пам\'яті, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_saver">Чекає, поки вимкнеться режим заощадження заряду, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_behind">У черзі: запуститься у фоновому режимі після завершення інших нотаток</string>
 </resources>
