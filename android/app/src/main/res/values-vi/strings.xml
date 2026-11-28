@@ -402,4 +402,50 @@
     <plurals name="words_count">
         <item quantity="other">%1$d từ</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Tốc độ phiên âm</string>
+    <string name="speed_mode_auto">Tự động (được đề xuất)</string>
+    <string name="speed_mode_instant">Nhanh trên điện thoại này</string>
+    <string name="speed_mode_background">Chạy trong nền</string>
+    <string name="speed_mode_background_eta">Chạy trong nền (khoảng %1$d phút cho 10 phút âm thanh)</string>
+    <string name="speed_card_title">Điện thoại này nên phiên âm thế nào?</string>
+    <string name="speed_card_checking">Đang kiểm tra tốc độ của điện thoại này…</string>
+    <string name="speed_card_fast">Điện thoại này đủ nhanh để phiên âm ngay trong khi bạn chờ.</string>
+    <string name="speed_card_background">Điện thoại này chậm hơn thời gian thực ở đây. Ghi chú sẽ được xếp hàng và hoàn tất trong nền, kèm thông báo. Bạn vẫn có thể dùng điện thoại bình thường.</string>
+    <string name="speed_result">Kiểm tra tốc độ: %1$s x thời gian thực (mô hình %2$s)</string>
+    <string name="speed_result_none">Chưa kiểm tra tốc độ</string>
+    <string name="speed_test_now">Kiểm tra tốc độ ngay</string>
+    <string name="speed_test_hot">Điện thoại đang quá nóng để kiểm tra. Hãy thử lại sau vài phút.</string>
+    <string name="speed_test_memory">Không đủ bộ nhớ trống để kiểm tra lúc này.</string>
+    <string name="speed_test_busy">Đang có một phiên âm đang chạy. Hãy kiểm tra lại khi nó hoàn tất.</string>
+    <string name="speed_only_charging">Chỉ khi đang sạc</string>
+    <string name="speed_only_charging_sub">Ghi chú nền sẽ chờ đến khi điện thoại được cắm sạc.</string>
+    <string name="speed_retries">Thử lại các phần không rõ</string>
+    <string name="speed_retries_sub">Chậm hơn, nhưng tránh mất chữ và lặp từ, chủ yếu ở tiếng Hindi. Tắt để tiết kiệm thời gian.</string>
+    <string name="speed_short_chunks">Đoạn ngắn hơn (15 giây)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Nhanh hơn khoảng 20% trên một số điện thoại. Độ chính xác chưa được đo.</string>
+    <string name="speed_build_fast">Đang dùng bản dựng nhanh hơn cho bộ xử lý của điện thoại này.</string>
+    <string name="speed_build_standard">Đang dùng bản dựng tiêu chuẩn.</string>
+    <string name="speed_queued_eta">Chạy trong nền, khoảng %1$d phút</string>
+    <string name="notif_bg_title">Đang phiên âm trong nền</string>
+    <string name="notif_bg_text">Hoàn thành %1$d%%, còn khoảng %2$d phút</string>
+    <string name="notif_bg_text_nominutes">Hoàn thành %1$d%%</string>
+    <string name="notif_bg_cancel">Hủy</string>
+    <string name="notif_bg_paused_charging">Đã tạm dừng: đang chờ sạc</string>
+    <string name="notif_bg_paused_battery">Đã tạm dừng: pin yếu</string>
+    <string name="notif_bg_paused_saver">Đã tạm dừng: đang bật chế độ tiết kiệm pin</string>
+    <string name="notif_bg_paused_storage">Đã tạm dừng: bộ nhớ gần đầy</string>
+    <string name="notif_bg_switched">Điện thoại này chậm hơn thời gian thực, nên ghi chú này sẽ tiếp tục trong nền.</string>
+    <string name="model_desc_tiny_hi">Mô hình nhỏ chỉ dành cho tiếng Hindi, cho điện thoại ít bộ nhớ</string>
+    <string name="model_accuracy_hindi_only">Chỉ tiếng Hindi</string>
+    <string name="model_speed_tiny_hi">Khoảng 1x thời gian thực trên điện thoại phổ thông</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Chờ sạc điện, sau đó chạy ngầm</string>
+    <string name="speed_queued_battery">Chờ pin hồi phục, sau đó chạy ngầm</string>
+    <string name="speed_queued_storage">Chờ đủ dung lượng trống, sau đó chạy ngầm</string>
+    <string name="speed_queued_saver">Chờ tắt chế độ tiết kiệm pin, sau đó chạy ngầm</string>
+    <string name="speed_queued_behind">Đang chờ: sẽ chạy ngầm sau khi các ghi âm khác hoàn tất</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Không thể chạy kiểm tra tốc độ ngay lúc này. Ứng dụng sẽ thử lại sau.</string>
+    <string name="speed_test_saver">Chế độ tiết kiệm pin đang bật, nên kiểm tra tốc độ phải chờ.</string>
 </resources>

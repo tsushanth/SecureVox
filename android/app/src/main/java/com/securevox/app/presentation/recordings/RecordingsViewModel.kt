@@ -40,6 +40,7 @@ import com.securevox.app.whisper.ModelSelection
 import com.securevox.app.whisper.WhisperLanguage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.*
 import com.securevox.app.SecureVoxApp
 import com.securevox.app.whisper.LiveCaption
@@ -97,7 +98,7 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
     private suspend fun getSelectedModelName(): String {
         val saved = dataStore.data.first()[keySelectedModel]?.let { WhisperModel.fromFileName(it) }
             ?: WhisperModel.DEFAULT
-        val installed = WhisperModel.entries.filter { modelManager.isModelDownloaded(it) }.toSet()
+        val installed = WhisperModel.available.filter { modelManager.isModelDownloaded(it) }.toSet()
         val language = WhisperLanguage.fromCode(getSelectedLanguageCode())
         return (ModelSelection.effective(saved, installed, language) ?: saved).fileName
     }
@@ -299,6 +300,19 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
                 .filter { it.sizeBytes <= largest.sizeBytes }
                 .firstOrNull { models.isModelDownloaded(it) } ?: return@launch
 
+            // Captions are only worth having when this phone keeps up with real time, and a second speech model must not be
+            // loaded next to a background job's: on a phone the speed test put in Background mode, captions stay off.
+            val captionLanguage = WhisperLanguage.fromCode(getSelectedLanguageCode())
+            // (Reads the speed settings from storage: done off the main thread.)
+            val captionsOk = withContext(Dispatchers.IO) {
+                com.securevox.app.speed.SpeedAdvisor.liveCaptionsAllowed(getApplication(), model, captionLanguage)
+            }
+            if (!captionsOk) {
+                Log.i("RecordingsVM", "Live captions off for this recording: this phone is slower than real time, or a background job is running")
+                funnel().step(Step.LIVE_CAPTIONS, LiveState.SKIPPED_LOW_MEMORY)
+                return@launch
+            }
+
             val dictionaryTerms = try {
                 com.securevox.app.data.CustomDictionaryService.getInstance(getApplication()).getWords()
             } catch (e: Exception) {
@@ -402,6 +416,10 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
 
     private var pendingRowSave: Job? = null
 
+    /** What the last queued transcription was told (instant or background, and the estimate), so the screen can say so. */
+    private val _scheduled = MutableSharedFlow<com.securevox.app.speed.Scheduled>(extraBufferCapacity = 1)
+    val scheduled: SharedFlow<com.securevox.app.speed.Scheduled> = _scheduled.asSharedFlow()
+
     /** Emitted when the user's recording or import was queued for transcription. */
     private val _transcriptionQueued = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val transcriptionQueued: SharedFlow<Unit> = _transcriptionQueued.asSharedFlow()
@@ -416,13 +434,13 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
         modelName: String = "ggml-tiny.bin",
         trigger: Trigger = Trigger.AUTO
     ) {
-        val workRequest = TranscriptionWorker.createWorkRequest(
-            recordingId = recordingId,
-            modelName = modelName,
-            language = language,
-            trigger = trigger.code
-        )
-        workManager.enqueue(workRequest)
+        // Instant or background, decided from the speed probe and the user's choice (speed/TranscriptionScheduler).
+        viewModelScope.launch {
+            val scheduled = com.securevox.app.speed.TranscriptionScheduler.enqueue(
+                getApplication(), recordingId, modelName, language, trigger.code
+            )
+            _scheduled.tryEmit(scheduled)
+        }
     }
 
     fun retryTranscription(recording: Recording) {
@@ -434,8 +452,8 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
 
     fun deleteRecording(recording: Recording) {
         // Stop a transcription still running for it, so it does not try to save into a row that is gone.
-        workManager.cancelAllWorkByTag("${TranscriptionWorker.TAG_RECORDING_PREFIX}${recording.id}")
         viewModelScope.launch {
+            com.securevox.app.speed.TranscriptionScheduler.cancelForRecording(getApplication(), recording.id)
             repository.deleteRecording(recording)
         }
     }

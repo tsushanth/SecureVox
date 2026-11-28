@@ -402,4 +402,50 @@
     <plurals name="words_count">
         <item quantity="other">%1$d 個詞</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">轉錄速度</string>
+    <string name="speed_mode_auto">自動（建議）</string>
+    <string name="speed_mode_instant">此手機上的快速模式</string>
+    <string name="speed_mode_background">在背景執行</string>
+    <string name="speed_mode_background_eta">在背景執行（10 分鐘音訊約需 %1$d 分鐘）</string>
+    <string name="speed_card_title">這台手機該如何轉錄？</string>
+    <string name="speed_card_checking">正在檢查這台手機的速度…</string>
+    <string name="speed_card_fast">這台手機夠快，可以在等待時完成轉錄。</string>
+    <string name="speed_card_background">這台手機的速度比即時轉錄慢。語音筆記會排入佇列，在背景完成後通知您。您可以繼續使用手機。</string>
+    <string name="speed_result">速度測試：%1$s x 即時速度（%2$s 模型）</string>
+    <string name="speed_result_none">尚未測試速度</string>
+    <string name="speed_test_now">立即測試速度</string>
+    <string name="speed_test_hot">手機過熱，無法測試。請稍後再試。</string>
+    <string name="speed_test_memory">目前可用記憶體不足，無法測試。</string>
+    <string name="speed_test_busy">正在進行轉錄。完成後請再測試一次。</string>
+    <string name="speed_only_charging">僅在充電時</string>
+    <string name="speed_only_charging_sub">背景筆記會等到手機插上電源後才開始。</string>
+    <string name="speed_retries">重試不清楚的部分</string>
+    <string name="speed_retries_sub">速度較慢，但可避免漏字與重複字的問題，主要發生於印地語。關閉可節省時間。</string>
+    <string name="speed_short_chunks">較短的片段（15 秒）</string>
+    <string name="speed_short_chunks_sub" formatted="false">在某些手機上快約 20%。準確度尚未測量。</string>
+    <string name="speed_build_fast">正在為此手機的處理器使用較快的版本。</string>
+    <string name="speed_build_standard">正在使用標準版本。</string>
+    <string name="speed_queued_eta">在背景執行，約需 %1$d 分鐘</string>
+    <string name="notif_bg_title">正在背景轉錄</string>
+    <string name="notif_bg_text">已完成 %1$d%%，剩餘約 %2$d 分鐘</string>
+    <string name="notif_bg_text_nominutes">已完成 %1$d%%</string>
+    <string name="notif_bg_cancel">取消</string>
+    <string name="notif_bg_paused_charging">已暫停：等待充電</string>
+    <string name="notif_bg_paused_battery">已暫停：電量過低</string>
+    <string name="notif_bg_paused_saver">已暫停：省電模式已開啟</string>
+    <string name="notif_bg_paused_storage">已暫停：儲存空間即將用盡</string>
+    <string name="notif_bg_switched">此手機的速度比即時轉錄慢，因此這則筆記會繼續在背景處理。</string>
+    <string name="model_desc_tiny_hi">適用於記憶體較小手機的小型印地語專用模型</string>
+    <string name="model_accuracy_hindi_only">僅支援印地語</string>
+    <string name="model_speed_tiny_hi">在入門款手機上約為 1x 即時速度</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">等待充電器連接後，將在背景執行</string>
+    <string name="speed_queued_battery">等待電量恢復後，將在背景執行</string>
+    <string name="speed_queued_storage">等待可用儲存空間後，將在背景執行</string>
+    <string name="speed_queued_saver">等待省電模式關閉後，將在背景執行</string>
+    <string name="speed_queued_behind">排隊中：將在其他語音筆記完成後於背景執行</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">目前無法執行速度測試，稍後會再試一次。</string>
+    <string name="speed_test_saver">省電模式已開啟，速度測試正在等待中。</string>
 </resources>

@@ -8,16 +8,18 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.securevox.app.data.model.Recording
 import com.securevox.app.data.model.TranscriptSegment
+import com.securevox.app.data.model.TranscriptionJob
 
 @Database(
-    entities = [Recording::class, TranscriptSegment::class],
-    version = 5,
+    entities = [Recording::class, TranscriptSegment::class, TranscriptionJob::class],
+    version = 6,
     exportSchema = false
 )
 abstract class SecureVoxDatabase : RoomDatabase() {
 
     abstract fun recordingDao(): RecordingDao
     abstract fun transcriptSegmentDao(): TranscriptSegmentDao
+    abstract fun transcriptionJobDao(): TranscriptionJobDao
 
     companion object {
         private const val DATABASE_NAME = "securevox.db"
@@ -61,6 +63,31 @@ abstract class SecureVoxDatabase : RoomDatabase() {
             }
         }
 
+        /** SQL of [MIGRATION_5_6], exposed so a unit test can pin it. Must match what Room generates for [TranscriptionJob]. */
+        val CREATE_JOBS_TABLE_SQL = listOf(
+            "CREATE TABLE IF NOT EXISTS `transcription_jobs` (`recordingId` TEXT NOT NULL, `state` TEXT NOT NULL, " +
+                "`mode` TEXT NOT NULL, `enqueuedAtMs` INTEGER NOT NULL, `modelFile` TEXT NOT NULL, `language` TEXT NOT NULL, " +
+                "`chunkSamples` INTEGER NOT NULL, `retriesOff` INTEGER NOT NULL, `audioSizeBytes` INTEGER NOT NULL, " +
+                "`audioModifiedMs` INTEGER NOT NULL, `audioMs` INTEGER NOT NULL, `totalChunks` INTEGER NOT NULL, " +
+                "`nextChunk` INTEGER NOT NULL, `nextSegmentIndex` INTEGER NOT NULL, `pause` TEXT, " +
+                "`onlyWhileCharging` INTEGER NOT NULL, `expectedRtf` REAL NOT NULL DEFAULT 0, `activeMs` INTEGER NOT NULL DEFAULT 0, `generation` INTEGER NOT NULL DEFAULT 0, " +
+                "`pauseCount` INTEGER NOT NULL DEFAULT 0, `updatedAtMs` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`recordingId`), FOREIGN KEY(`recordingId`) REFERENCES `recordings`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+            "CREATE INDEX IF NOT EXISTS `index_transcription_jobs_state` ON `transcription_jobs` (`state`)"
+        )
+
+        /**
+         * Adds the background-transcription queue (one row per unfinished job, doubling as its checkpoint). Only a new
+         * table: no existing recording or transcript is touched. Must stay registered in [buildDatabase] or
+         * fallbackToDestructiveMigration would wipe every user's recordings on update.
+         */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                CREATE_JOBS_TABLE_SQL.forEach { db.execSQL(it) }
+            }
+        }
+
         @Volatile
         private var INSTANCE: SecureVoxDatabase? = null
 
@@ -76,7 +103,7 @@ abstract class SecureVoxDatabase : RoomDatabase() {
                 SecureVoxDatabase::class.java,
                 DATABASE_NAME
             )
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .fallbackToDestructiveMigration()
                 .build()
         }

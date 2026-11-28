@@ -379,4 +379,50 @@
         <item quantity="one">%1$d ord</item>
         <item quantity="other">%1$d ord</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Transkriberingshastighet</string>
+    <string name="speed_mode_auto">Automatisk (rekommenderas)</string>
+    <string name="speed_mode_instant">Snabb på den här telefonen</string>
+    <string name="speed_mode_background">Körs i bakgrunden</string>
+    <string name="speed_mode_background_eta">Körs i bakgrunden (cirka %1$d min för 10 min ljud)</string>
+    <string name="speed_card_title">Hur ska den här telefonen transkribera?</string>
+    <string name="speed_card_checking">Kontrollerar hur snabb den här telefonen är…</string>
+    <string name="speed_card_fast">Den här telefonen är snabb nog för att transkribera medan du väntar.</string>
+    <string name="speed_card_background">Den här telefonen är långsammare än realtid här. Anteckningar läggs i kö och klarblir i bakgrunden, med en avisering. Du kan fortsätta använda telefonen.</string>
+    <string name="speed_result">Hastighetstest: %1$s x realtid (%2$s-modell)</string>
+    <string name="speed_result_none">Hastighet inte testad än</string>
+    <string name="speed_test_now">Testa hastighet nu</string>
+    <string name="speed_test_hot">Telefonen är för varm för att testas. Försök igen om några minuter.</string>
+    <string name="speed_test_memory">Inte nog ledigt minne för att testa just nu.</string>
+    <string name="speed_test_busy">En transkribering pågår. Testa igen när den är klar.</string>
+    <string name="speed_only_charging">Endast vid laddning</string>
+    <string name="speed_only_charging_sub">Bakgrundsanteckningar väntar tills telefonen är ansluten till laddare.</string>
+    <string name="speed_retries">Försök igen med otydliga delar</string>
+    <string name="speed_retries_sub">Långsammare, men undviker tappade och upprepade ord, främst på hindi. Stäng av för att spara tid.</string>
+    <string name="speed_short_chunks">Kortare bitar (15 s)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Cirka 20 % snabbare på vissa telefoner. Noggrannheten är inte mätt än.</string>
+    <string name="speed_build_fast">Använder den snabbare byggversionen för den här telefonens processor.</string>
+    <string name="speed_build_standard">Använder standardversionen.</string>
+    <string name="speed_queued_eta">Körs i bakgrunden, cirka %1$d min</string>
+    <string name="notif_bg_title">Transkriberar i bakgrunden</string>
+    <string name="notif_bg_text">%1$d%% klart, cirka %2$d min kvar</string>
+    <string name="notif_bg_text_nominutes">%1$d%% klart</string>
+    <string name="notif_bg_cancel">Avbryt</string>
+    <string name="notif_bg_paused_charging">Pausad: väntar på laddare</string>
+    <string name="notif_bg_paused_battery">Pausad: batteriet är lågt</string>
+    <string name="notif_bg_paused_saver">Pausad: batterisparläge är på</string>
+    <string name="notif_bg_paused_storage">Pausad: lagringsutrymmet är nästan fullt</string>
+    <string name="notif_bg_switched">Långsammare än realtid på den här telefonen, så anteckningen fortsätter i bakgrunden.</string>
+    <string name="model_desc_tiny_hi">Liten hindi-modell för telefoner med lite minne</string>
+    <string name="model_accuracy_hindi_only">Endast hindi</string>
+    <string name="model_speed_tiny_hi">Cirka 1x realtid på en budgettelefon</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Väntar på laddare, körs sedan i bakgrunden</string>
+    <string name="speed_queued_battery">Väntar på att batteriet ska återhämta sig, körs sedan i bakgrunden</string>
+    <string name="speed_queued_storage">Väntar på ledigt lagringsutrymme, körs sedan i bakgrunden</string>
+    <string name="speed_queued_saver">Väntar tills batterisparläget är av, körs sedan i bakgrunden</string>
+    <string name="speed_queued_behind">I kö: körs i bakgrunden när de andra anteckningarna är klara</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Hastighetstestet kunde inte köras just nu. Det försöker igen senare.</string>
+    <string name="speed_test_saver">Batterisparläget är på, så hastighetstestet väntar.</string>
 </resources>

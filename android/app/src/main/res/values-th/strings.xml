@@ -402,4 +402,50 @@
     <plurals name="words_count">
         <item quantity="other">%1$d คำ</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">ความเร็วในการถอดเสียง</string>
+    <string name="speed_mode_auto">อัตโนมัติ (แนะนำ)</string>
+    <string name="speed_mode_instant">เร็วบนโทรศัพท์เครื่องนี้</string>
+    <string name="speed_mode_background">ทำงานในพื้นหลัง</string>
+    <string name="speed_mode_background_eta">ทำงานในพื้นหลัง (ประมาณ %1$d นาทีต่อเสียง 10 นาที)</string>
+    <string name="speed_card_title">โทรศัพท์เครื่องนี้ควรถอดเสียงแบบไหน?</string>
+    <string name="speed_card_checking">กำลังตรวจสอบความเร็วของโทรศัพท์เครื่องนี้…</string>
+    <string name="speed_card_fast">โทรศัพท์เครื่องนี้เร็วพอที่จะถอดเสียงได้ทันทีระหว่างที่คุณรอ</string>
+    <string name="speed_card_background">โทรศัพท์เครื่องนี้ช้ากว่าเรียลไทม์ บันทึกจะถูกจัดคิวและเสร็จในพื้นหลัง พร้อมการแจ้งเตือน คุณสามารถใช้งานโทรศัพท์ต่อไปได้</string>
+    <string name="speed_result">ผลทดสอบความเร็ว: %1$s x เรียลไทม์ (โมเดล %2$s)</string>
+    <string name="speed_result_none">ยังไม่ได้ทดสอบความเร็ว</string>
+    <string name="speed_test_now">ทดสอบความเร็วตอนนี้</string>
+    <string name="speed_test_hot">โทรศัพท์ร้อนเกินไปที่จะทดสอบ ลองใหม่อีกครั้งในอีกไม่กี่นาที</string>
+    <string name="speed_test_memory">หน่วยความจำว่างไม่พอที่จะทดสอบในขณะนี้</string>
+    <string name="speed_test_busy">มีการถอดเสียงกำลังทำงานอยู่ ทดสอบใหม่เมื่อเสร็จแล้ว</string>
+    <string name="speed_only_charging">เฉพาะเมื่อชาร์จไฟเท่านั้น</string>
+    <string name="speed_only_charging_sub">บันทึกในพื้นหลังจะรอจนกว่าจะเสียบชาร์จ</string>
+    <string name="speed_retries">ลองใหม่ในส่วนที่ไม่ชัดเจน</string>
+    <string name="speed_retries_sub">ช้าลง แต่ช่วยลดคำที่หายไปหรือซ้ำกัน ส่วนใหญ่ในภาษาฮินดี ปิดเพื่อประหยัดเวลา</string>
+    <string name="speed_short_chunks">แบ่งเป็นช่วงสั้นลง (15 วินาที)</string>
+    <string name="speed_short_chunks_sub" formatted="false">เร็วขึ้นประมาณ 20% บนโทรศัพท์บางเครื่อง ยังไม่มีการวัดความแม่นยำ</string>
+    <string name="speed_build_fast">ใช้รุ่นที่เร็วกว่าสำหรับโปรเซสเซอร์ของโทรศัพท์เครื่องนี้</string>
+    <string name="speed_build_standard">ใช้รุ่นมาตรฐาน</string>
+    <string name="speed_queued_eta">ทำงานในพื้นหลัง ประมาณ %1$d นาที</string>
+    <string name="notif_bg_title">กำลังถอดเสียงในพื้นหลัง</string>
+    <string name="notif_bg_text">เสร็จแล้ว %1$d%% เหลืออีกประมาณ %2$d นาที</string>
+    <string name="notif_bg_text_nominutes">เสร็จแล้ว %1$d%%</string>
+    <string name="notif_bg_cancel">ยกเลิก</string>
+    <string name="notif_bg_paused_charging">หยุดชั่วคราว: กำลังรอการชาร์จไฟ</string>
+    <string name="notif_bg_paused_battery">หยุดชั่วคราว: แบตเตอรี่เหลือน้อย</string>
+    <string name="notif_bg_paused_saver">หยุดชั่วคราว: เปิดโหมดประหยัดแบตเตอรี่อยู่</string>
+    <string name="notif_bg_paused_storage">หยุดชั่วคราว: พื้นที่จัดเก็บเหลือน้อย</string>
+    <string name="notif_bg_switched">ช้ากว่าเรียลไทม์บนโทรศัพท์เครื่องนี้ จึงให้บันทึกนี้ทำงานต่อในพื้นหลัง</string>
+    <string name="model_desc_tiny_hi">โมเดลขนาดเล็กสำหรับภาษาฮินดีเท่านั้น สำหรับโทรศัพท์ที่มีหน่วยความจำน้อย</string>
+    <string name="model_accuracy_hindi_only">ภาษาฮินดีเท่านั้น</string>
+    <string name="model_speed_tiny_hi">ประมาณ 1x เรียลไทม์บนโทรศัพท์ระดับเริ่มต้น</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">รอที่ชาร์จก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_battery">รอให้แบตเตอรี่ฟื้นตัวก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_storage">รอให้มีพื้นที่จัดเก็บว่างก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_saver">รอจนกว่าโหมดประหยัดแบตเตอรี่จะปิดก่อน แล้วจะทำงานในพื้นหลัง</string>
+    <string name="speed_queued_behind">อยู่ในคิว: จะทำงานในพื้นหลังหลังจากบันทึกเสียงอื่นเสร็จแล้ว</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">ไม่สามารถทดสอบความเร็วได้ในขณะนี้ ระบบจะลองใหม่อีกครั้งในภายหลัง</string>
+    <string name="speed_test_saver">โหมดประหยัดแบตเตอรี่เปิดอยู่ จึงต้องรอการทดสอบความเร็ว</string>
 </resources>

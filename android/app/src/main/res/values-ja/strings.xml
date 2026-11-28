@@ -402,4 +402,50 @@
     <plurals name="words_count">
         <item quantity="other">%1$d語</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">文字起こしの速度</string>
+    <string name="speed_mode_auto">自動（推奨）</string>
+    <string name="speed_mode_instant">この端末では高速</string>
+    <string name="speed_mode_background">バックグラウンドで実行</string>
+    <string name="speed_mode_background_eta">バックグラウンドで実行（10分の音声で約%1$d分）</string>
+    <string name="speed_card_title">この端末ではどう文字起こしする？</string>
+    <string name="speed_card_checking">この端末の速度を確認しています…</string>
+    <string name="speed_card_fast">この端末は待っている間に文字起こしできる速さです。</string>
+    <string name="speed_card_background">この端末では実時間より遅くなります。ノートはキューに入り、バックグラウンドで完了すると通知でお知らせします。その間も端末を使えます。</string>
+    <string name="speed_result">速度テスト：実時間の%1$s倍（%2$sモデル）</string>
+    <string name="speed_result_none">まだ速度を測定していません</string>
+    <string name="speed_test_now">今すぐ速度をテスト</string>
+    <string name="speed_test_hot">端末が熱すぎてテストできません。数分後にもう一度お試しください。</string>
+    <string name="speed_test_memory">空きメモリが足りないため、今はテストできません。</string>
+    <string name="speed_test_busy">文字起こしが進行中です。完了後に再度テストしてください。</string>
+    <string name="speed_only_charging">充電中のみ</string>
+    <string name="speed_only_charging_sub">バックグラウンドのノートは、端末が充電されるまで待機します。</string>
+    <string name="speed_retries">不明瞭な部分を再試行</string>
+    <string name="speed_retries_sub">速度は落ちますが、主にヒンディー語での単語の欠落や繰り返しを防げます。時間を節約するにはオフにしてください。</string>
+    <string name="speed_short_chunks">短い区切り（15秒）</string>
+    <string name="speed_short_chunks_sub" formatted="false">一部の端末では約20%高速です。精度はまだ測定していません。</string>
+    <string name="speed_build_fast">この端末のプロセッサ向けの高速版を使用しています。</string>
+    <string name="speed_build_standard">標準版を使用しています。</string>
+    <string name="speed_queued_eta">バックグラウンドで実行中、約%1$d分</string>
+    <string name="notif_bg_title">バックグラウンドで文字起こし中</string>
+    <string name="notif_bg_text">%1$d%%完了、残り約%2$d分</string>
+    <string name="notif_bg_text_nominutes">%1$d%%完了</string>
+    <string name="notif_bg_cancel">キャンセル</string>
+    <string name="notif_bg_paused_charging">一時停止：充電を待っています</string>
+    <string name="notif_bg_paused_battery">一時停止：バッテリー残量が少ないです</string>
+    <string name="notif_bg_paused_saver">一時停止：バッテリーセーバーがオンです</string>
+    <string name="notif_bg_paused_storage">一時停止：ストレージの空き容量が少ないです</string>
+    <string name="notif_bg_switched">この端末では実時間より遅いため、このノートはバックグラウンドで続行します。</string>
+    <string name="model_desc_tiny_hi">メモリが少ない端末向けの、ヒンディー語専用の小型モデル</string>
+    <string name="model_accuracy_hindi_only">ヒンディー語のみ</string>
+    <string name="model_speed_tiny_hi">エントリーモデルの端末で実時間の約1倍</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">充電器の接続を待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_battery">バッテリーの回復を待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_storage">空きストレージを待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_saver">バッテリーセーバーがオフになるまで待ってから、バックグラウンドで実行します</string>
+    <string name="speed_queued_behind">待機中: 他のノートの処理が終わったらバックグラウンドで実行します</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">現在、速度テストを実行できませんでした。後でもう一度試します。</string>
+    <string name="speed_test_saver">バッテリーセーバーがオンのため、速度テストは待機中です。</string>
 </resources>

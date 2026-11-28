@@ -22,6 +22,9 @@ class SecureVoxApp : Application() {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /** When this process began: job rows last touched before it belong to a process that is gone. */
+    private val processStartMs = System.currentTimeMillis()
+
     val database: SecureVoxDatabase by lazy {
         SecureVoxDatabase.getInstance(this)
     }
@@ -37,6 +40,7 @@ class SecureVoxApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        com.securevox.app.speed.AppForeground.register(this)
         // On-phone usage ledger (Tier A): counts of setup and usage steps, shown under Settings > On this phone.
         // Local only: no network, nothing leaves the phone unless the user attaches it to a problem report.
         FunnelHolder.install(FunnelLedger(PrefsLedgerStore(this), System::currentTimeMillis))
@@ -54,6 +58,8 @@ class SecureVoxApp : Application() {
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }
+        // A transcription job a dead process left "running" is shown as paused until WorkManager runs it again from its checkpoint.
+        appScope.launch { runCatching { com.securevox.app.speed.JobStore(this@SecureVoxApp).recoverAfterProcessDeath(processStartMs) } }
     }
 
     companion object {

@@ -64,7 +64,7 @@ fun SetupScreen(
         val saved = context.dataStore.data.first()[stringPreferencesKey("selected_language")]
         if (saved != null) language = WhisperLanguage.fromCode(saved)
     }
-    val offer = remember(language) { FirstRunModel.offerFor(language) }
+    val offer = remember(language) { FirstRunModel.offerFor(language, com.securevox.app.util.MemoryPolicy.read(context).totalBytes) }
     var showLanguagePicker by remember { mutableStateOf(false) }
     val appContextForLanguage = context.applicationContext
 

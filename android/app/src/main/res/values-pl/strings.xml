@@ -405,4 +405,50 @@
         <item quantity="many">%1$d słów</item>
         <item quantity="other">%1$d słowa</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Szybkość transkrypcji</string>
+    <string name="speed_mode_auto">Automatyczna (zalecane)</string>
+    <string name="speed_mode_instant">Szybka na tym telefonie</string>
+    <string name="speed_mode_background">Działa w tle</string>
+    <string name="speed_mode_background_eta">Działa w tle (około %1$d min na 10 min audio)</string>
+    <string name="speed_card_title">Jak ten telefon powinien transkrybować?</string>
+    <string name="speed_card_checking">Sprawdzanie, jak szybki jest ten telefon…</string>
+    <string name="speed_card_fast">Ten telefon jest wystarczająco szybki, aby transkrybować w czasie oczekiwania.</string>
+    <string name="speed_card_background">Ten telefon jest wolniejszy niż czas rzeczywisty. Notatki czekają w kolejce i kończą się w tle, z powiadomieniem. Możesz dalej korzystać z telefonu.</string>
+    <string name="speed_result">Test szybkości: %1$s x czasu rzeczywistego (model %2$s)</string>
+    <string name="speed_result_none">Szybkość jeszcze nie testowana</string>
+    <string name="speed_test_now">Przetestuj szybkość teraz</string>
+    <string name="speed_test_hot">Telefon jest za ciepły, aby przetestować. Spróbuj ponownie za kilka minut.</string>
+    <string name="speed_test_memory">Za mało wolnej pamięci, aby przetestować teraz.</string>
+    <string name="speed_test_busy">Transkrypcja jest w trakcie. Przetestuj ponownie, gdy się zakończy.</string>
+    <string name="speed_only_charging">Tylko podczas ładowania</string>
+    <string name="speed_only_charging_sub">Notatki w tle czekają, aż telefon zostanie podłączony do ładowania.</string>
+    <string name="speed_retries">Powtórz niejasne fragmenty</string>
+    <string name="speed_retries_sub">Wolniej, ale zapobiega gubieniu i powtarzaniu słów, głównie w hindi. Wyłącz, aby zaoszczędzić czas.</string>
+    <string name="speed_short_chunks">Krótsze fragmenty (15 s)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Około 20% szybciej na niektórych telefonach. Dokładność jeszcze nie zmierzona.</string>
+    <string name="speed_build_fast">Używana jest szybsza wersja dostosowana do procesora tego telefonu.</string>
+    <string name="speed_build_standard">Używana jest standardowa wersja.</string>
+    <string name="speed_queued_eta">Działa w tle, około %1$d min</string>
+    <string name="notif_bg_title">Transkrypcja w tle</string>
+    <string name="notif_bg_text">%1$d%% gotowe, zostało około %2$d min</string>
+    <string name="notif_bg_text_nominutes">%1$d%% gotowe</string>
+    <string name="notif_bg_cancel">Anuluj</string>
+    <string name="notif_bg_paused_charging">Wstrzymano: czeka na ładowarkę</string>
+    <string name="notif_bg_paused_battery">Wstrzymano: niski poziom baterii</string>
+    <string name="notif_bg_paused_saver">Wstrzymano: włączony tryb oszczędzania baterii</string>
+    <string name="notif_bg_paused_storage">Wstrzymano: pamięć jest prawie pełna</string>
+    <string name="notif_bg_switched">Wolniej niż czas rzeczywisty na tym telefonie, więc ta notatka jest kontynuowana w tle.</string>
+    <string name="model_desc_tiny_hi">Mały model tylko dla języka hindi, dla telefonów z małą pamięcią</string>
+    <string name="model_accuracy_hindi_only">Tylko hindi</string>
+    <string name="model_speed_tiny_hi">Około 1x czasu rzeczywistego na telefonie budżetowym</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Czeka na ładowanie, potem działa w tle</string>
+    <string name="speed_queued_battery">Czeka na naładowanie baterii, potem działa w tle</string>
+    <string name="speed_queued_storage">Czeka na wolne miejsce w pamięci, potem działa w tle</string>
+    <string name="speed_queued_saver">Czeka na wyłączenie oszczędzania baterii, potem działa w tle</string>
+    <string name="speed_queued_behind">W kolejce: działa w tle po zakończeniu pozostałych notatek</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Nie udało się teraz przeprowadzić testu szybkości. Spróbuje ponownie później.</string>
+    <string name="speed_test_saver">Oszczędzanie baterii jest włączone, więc test szybkości czeka.</string>
 </resources>

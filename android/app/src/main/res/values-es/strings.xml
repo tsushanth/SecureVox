@@ -403,4 +403,50 @@
         <item quantity="one">%1$d palabra</item>
         <item quantity="other">%1$d palabras</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Velocidad de transcripción</string>
+    <string name="speed_mode_auto">Automático (recomendado)</string>
+    <string name="speed_mode_instant">Rápido en este teléfono</string>
+    <string name="speed_mode_background">Se ejecuta en segundo plano</string>
+    <string name="speed_mode_background_eta">Se ejecuta en segundo plano (unos %1$d min para 10 min de audio)</string>
+    <string name="speed_card_title">¿Cómo debería transcribir este teléfono?</string>
+    <string name="speed_card_checking">Comprobando la velocidad de este teléfono…</string>
+    <string name="speed_card_fast">Este teléfono es lo bastante rápido para transcribir mientras esperas.</string>
+    <string name="speed_card_background">Este teléfono es más lento que el tiempo real. Las notas se encolan y terminan en segundo plano, con una notificación. Puedes seguir usando el teléfono.</string>
+    <string name="speed_result">Prueba de velocidad: %1$s x tiempo real (modelo %2$s)</string>
+    <string name="speed_result_none">Velocidad aún no probada</string>
+    <string name="speed_test_now">Probar velocidad ahora</string>
+    <string name="speed_test_hot">El teléfono está demasiado caliente para la prueba. Inténtalo de nuevo en unos minutos.</string>
+    <string name="speed_test_memory">No hay suficiente memoria libre para probar ahora.</string>
+    <string name="speed_test_busy">Hay una transcripción en curso. Vuelve a probar cuando termine.</string>
+    <string name="speed_only_charging">Solo mientras se carga</string>
+    <string name="speed_only_charging_sub">Las notas en segundo plano esperan a que el teléfono esté enchufado.</string>
+    <string name="speed_retries">Reintentar partes poco claras</string>
+    <string name="speed_retries_sub">Más lento, pero evita palabras omitidas y repetidas, sobre todo en hindi. Desactívalo para ahorrar tiempo.</string>
+    <string name="speed_short_chunks">Fragmentos más cortos (15 s)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Alrededor de un 20% más rápido en algunos teléfonos. La precisión aún no se ha medido.</string>
+    <string name="speed_build_fast">Usando la versión más rápida para el procesador de este teléfono.</string>
+    <string name="speed_build_standard">Usando la versión estándar.</string>
+    <string name="speed_queued_eta">Se ejecuta en segundo plano, unos %1$d min</string>
+    <string name="notif_bg_title">Transcribiendo en segundo plano</string>
+    <string name="notif_bg_text">%1$d%% completado, quedan unos %2$d min</string>
+    <string name="notif_bg_text_nominutes">%1$d%% completado</string>
+    <string name="notif_bg_cancel">Cancelar</string>
+    <string name="notif_bg_paused_charging">En pausa: esperando el cargador</string>
+    <string name="notif_bg_paused_battery">En pausa: batería baja</string>
+    <string name="notif_bg_paused_saver">En pausa: el ahorro de batería está activado</string>
+    <string name="notif_bg_paused_storage">En pausa: el almacenamiento está casi lleno</string>
+    <string name="notif_bg_switched">Más lento que el tiempo real en este teléfono, así que esta nota continúa en segundo plano.</string>
+    <string name="model_desc_tiny_hi">Modelo pequeño solo para hindi, para teléfonos con poca memoria</string>
+    <string name="model_accuracy_hindi_only">Solo hindi</string>
+    <string name="model_speed_tiny_hi">Alrededor de 1x tiempo real en un teléfono básico</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Espera al cargador y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_battery">Espera a que la batería se recupere y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_storage">Espera a que haya espacio de almacenamiento libre y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_saver">Espera a que se desactive el ahorro de batería y luego se ejecuta en segundo plano</string>
+    <string name="speed_queued_behind">En cola: se ejecuta en segundo plano cuando terminen las demás notas</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">La prueba de velocidad no se pudo ejecutar en este momento. Se volverá a intentar más adelante.</string>
+    <string name="speed_test_saver">El ahorro de batería está activado, así que la prueba de velocidad está en espera.</string>
 </resources>

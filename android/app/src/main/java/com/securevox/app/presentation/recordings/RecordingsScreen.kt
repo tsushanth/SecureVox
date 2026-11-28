@@ -148,6 +148,21 @@ fun RecordingsScreen(
     LaunchedEffect(Unit) {
         viewModel.transcriptionQueued.collect { offerNotifications() }
     }
+    // A note that will run in the background says so, with how long it should take.
+    LaunchedEffect(Unit) {
+        viewModel.scheduled.collect { s ->
+            val text = when (s.start) {
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_CHARGER -> context.getString(R.string.speed_queued_charger)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_BATTERY -> context.getString(R.string.speed_queued_battery)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_STORAGE -> context.getString(R.string.speed_queued_storage)
+                com.securevox.app.speed.StartExpectation.WAITS_FOR_SAVER_OFF -> context.getString(R.string.speed_queued_saver)
+                com.securevox.app.speed.StartExpectation.QUEUED_BEHIND -> context.getString(R.string.speed_queued_behind)
+                com.securevox.app.speed.StartExpectation.IMMEDIATE ->
+                    if (s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND && s.etaMinutes != null) context.getString(R.string.speed_queued_eta, s.etaMinutes) else null
+            }
+            if (text != null && s.mode == com.securevox.app.speed.TranscriptionMode.BACKGROUND) Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+        }
+    }
     LaunchedEffect(Unit) {
         viewModel.nothingRecorded.collect {
             Toast.makeText(context, R.string.nothing_recorded_toast, Toast.LENGTH_SHORT).show()
@@ -391,6 +406,9 @@ fun RecordingsScreen(
                     onDismiss = { viewModel.dismissModelUpgrade() }
                 )
             }
+
+            // Speed of this phone for transcription: measured once in the background, then which way notes will run.
+            com.securevox.app.speed.SpeedModeCard(enabled = !isRecording && hasModel && !showModelUpgrade)
 
             // One-time question about anonymous crash reports; not stacked on top of the model upgrade card.
             if (showReportsPrompt && !isRecording && !showModelUpgrade) {

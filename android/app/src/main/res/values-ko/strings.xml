@@ -402,4 +402,50 @@
     <plurals name="words_count">
         <item quantity="other">%1$d단어</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">변환 속도</string>
+    <string name="speed_mode_auto">자동 (권장)</string>
+    <string name="speed_mode_instant">이 휴대폰에서 빠르게</string>
+    <string name="speed_mode_background">백그라운드에서 실행</string>
+    <string name="speed_mode_background_eta">백그라운드에서 실행 (오디오 10분당 약 %1$d분)</string>
+    <string name="speed_card_title">이 휴대폰에서 어떻게 변환할까요?</string>
+    <string name="speed_card_checking">이 휴대폰의 속도를 확인하는 중…</string>
+    <string name="speed_card_fast">이 휴대폰은 기다리는 동안 변환할 수 있을 만큼 빠릅니다.</string>
+    <string name="speed_card_background">이 휴대폰은 실시간보다 느립니다. 노트는 대기열에 추가되어 백그라운드에서 완료되며 알림이 표시됩니다. 그동안 휴대폰을 계속 사용할 수 있습니다.</string>
+    <string name="speed_result">속도 테스트: %1$s x 실시간 (%2$s 모델)</string>
+    <string name="speed_result_none">아직 속도를 테스트하지 않았습니다</string>
+    <string name="speed_test_now">지금 속도 테스트</string>
+    <string name="speed_test_hot">휴대폰이 너무 뜨거워 테스트할 수 없습니다. 몇 분 후 다시 시도해 주세요.</string>
+    <string name="speed_test_memory">지금은 여유 메모리가 부족해 테스트할 수 없습니다.</string>
+    <string name="speed_test_busy">변환이 진행 중입니다. 완료 후 다시 테스트해 주세요.</string>
+    <string name="speed_only_charging">충전 중일 때만</string>
+    <string name="speed_only_charging_sub">백그라운드 노트는 휴대폰이 충전기에 연결될 때까지 대기합니다.</string>
+    <string name="speed_retries">불명확한 부분 재시도</string>
+    <string name="speed_retries_sub">속도는 느려지지만, 주로 힌디어에서 발생하는 단어 누락과 반복을 방지합니다. 시간을 절약하려면 꺼두세요.</string>
+    <string name="speed_short_chunks">더 짧은 구간 (15초)</string>
+    <string name="speed_short_chunks_sub" formatted="false">일부 휴대폰에서 약 20% 더 빠릅니다. 정확도는 아직 측정되지 않았습니다.</string>
+    <string name="speed_build_fast">이 휴대폰의 프로세서에 맞는 더 빠른 빌드를 사용 중입니다.</string>
+    <string name="speed_build_standard">표준 빌드를 사용 중입니다.</string>
+    <string name="speed_queued_eta">백그라운드에서 실행, 약 %1$d분</string>
+    <string name="notif_bg_title">백그라운드에서 변환 중</string>
+    <string name="notif_bg_text">%1$d%% 완료, 약 %2$d분 남음</string>
+    <string name="notif_bg_text_nominutes">%1$d%% 완료</string>
+    <string name="notif_bg_cancel">취소</string>
+    <string name="notif_bg_paused_charging">일시 중지됨: 충전기 연결 대기 중</string>
+    <string name="notif_bg_paused_battery">일시 중지됨: 배터리 부족</string>
+    <string name="notif_bg_paused_saver">일시 중지됨: 절전 모드 켜짐</string>
+    <string name="notif_bg_paused_storage">일시 중지됨: 저장공간이 거의 가득 찼습니다</string>
+    <string name="notif_bg_switched">이 휴대폰에서는 실시간보다 느려서, 이 노트는 백그라운드에서 계속 진행됩니다.</string>
+    <string name="model_desc_tiny_hi">메모리가 적은 휴대폰을 위한 소형 힌디어 전용 모델</string>
+    <string name="model_accuracy_hindi_only">힌디어만 지원</string>
+    <string name="model_speed_tiny_hi">보급형 휴대폰에서 약 1x 실시간</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">충전기가 연결되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_battery">배터리가 회복되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_storage">저장 공간이 확보되면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_saver">배터리 절약 모드가 꺼지면 백그라운드에서 실행됩니다</string>
+    <string name="speed_queued_behind">대기 중: 다른 노트 처리가 끝난 후 백그라운드에서 실행됩니다</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">지금은 속도 테스트를 실행할 수 없습니다. 나중에 다시 시도합니다.</string>
+    <string name="speed_test_saver">배터리 절약 모드가 켜져 있어 속도 테스트가 대기 중입니다.</string>
 </resources>

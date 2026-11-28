@@ -411,4 +411,50 @@
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>
     </plurals>
+    <!-- Background transcription, speed test and the compact Hindi model entry. -->
+    <string name="speed_title">Transcription speed</string>
+    <string name="speed_mode_auto">Automatic (recommended)</string>
+    <string name="speed_mode_instant">Fast on this phone</string>
+    <string name="speed_mode_background">Runs in the background</string>
+    <string name="speed_mode_background_eta">Runs in the background (about %1$d min for 10 min of audio)</string>
+    <string name="speed_card_title">How should this phone transcribe?</string>
+    <string name="speed_card_checking">Checking how fast this phone is…</string>
+    <string name="speed_card_fast">This phone is fast enough to transcribe while you wait.</string>
+    <string name="speed_card_background">This phone is slower than real time here. Notes are queued and finish in the background, with a notification. You can keep using the phone.</string>
+    <string name="speed_result">Speed test: %1$s x real time (%2$s model)</string>
+    <string name="speed_result_none">Speed not tested yet</string>
+    <string name="speed_test_now">Test speed now</string>
+    <string name="speed_test_hot">The phone is too warm to test. Try again in a few minutes.</string>
+    <string name="speed_test_memory">Not enough free memory to test right now.</string>
+    <string name="speed_test_busy">A transcription is running. Test again when it finishes.</string>
+    <string name="speed_only_charging">Only while charging</string>
+    <string name="speed_only_charging_sub">Background notes wait until the phone is plugged in.</string>
+    <string name="speed_retries">Retry unclear parts</string>
+    <string name="speed_retries_sub">Slower, but avoids dropped and repeated words, mostly in Hindi. Switch off to save time.</string>
+    <string name="speed_short_chunks">Shorter pieces (15 s)</string>
+    <string name="speed_short_chunks_sub" formatted="false">About 20% faster on some phones. Accuracy not yet measured.</string>
+    <string name="speed_build_fast">Using the faster build for this phone\'s processor.</string>
+    <string name="speed_build_standard">Using the standard build.</string>
+    <string name="speed_queued_eta">Runs in the background, about %1$d min</string>
+    <string name="notif_bg_title">Transcribing in the background</string>
+    <string name="notif_bg_text">%1$d%% done, about %2$d min left</string>
+    <string name="notif_bg_text_nominutes">%1$d%% done</string>
+    <string name="notif_bg_cancel">Cancel</string>
+    <string name="notif_bg_paused_charging">Paused: waiting for the charger</string>
+    <string name="notif_bg_paused_battery">Paused: battery is low</string>
+    <string name="notif_bg_paused_saver">Paused: battery saver is on</string>
+    <string name="notif_bg_paused_storage">Paused: storage is almost full</string>
+    <string name="notif_bg_switched">Slower than real time on this phone, so this note continues in the background.</string>
+    <string name="model_desc_tiny_hi">Small Hindi-only model for phones with little memory</string>
+    <string name="model_accuracy_hindi_only">Hindi only</string>
+    <string name="model_speed_tiny_hi">About 1x real time on a budget phone</string>
+    <!-- Honest start text for a queued note that does not start right away. -->
+    <string name="speed_queued_charger">Waits for the charger, then runs in the background</string>
+    <string name="speed_queued_battery">Waits for the battery to recover, then runs in the background</string>
+    <string name="speed_queued_storage">Waits for free storage space, then runs in the background</string>
+    <string name="speed_queued_saver">Waits until battery saver is off, then runs in the background</string>
+    <string name="speed_queued_behind">Queued: runs in the background after the other notes finish</string>
+    <!-- Speed test messages. -->
+    <string name="speed_test_failed">The speed test could not run just now. It will try again later.</string>
+    <string name="speed_test_saver">Battery saver is on, so the speed test is waiting.</string>
 </resources>

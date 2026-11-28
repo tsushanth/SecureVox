@@ -240,7 +240,7 @@ class RecordingDetailViewModel(
     /** Returns all WhisperModels that are currently downloaded on device. */
     fun getDownloadedModels(): List<WhisperModel> {
         val modelManager = SecureVoxApp.instance.modelManager
-        return WhisperModel.entries.filter { modelManager.isModelDownloaded(it) }
+        return WhisperModel.available.filter { modelManager.isModelDownloaded(it) }
     }
 
     /**
@@ -266,13 +266,9 @@ class RecordingDetailViewModel(
                 ?.takeIf { it != WhisperLanguage.AUTO }
                 ?.code
                 ?: rec.language
-            val workRequest = TranscriptionWorker.createWorkRequest(
-                recordingId = rec.id,
-                modelName = model.fileName,
-                language = currentLanguageCode,
-                trigger = Trigger.RETRANSCRIBE.code
+            com.securevox.app.speed.TranscriptionScheduler.enqueue(
+                getApplication(), rec.id, model.fileName, currentLanguageCode, Trigger.RETRANSCRIBE.code
             )
-            WorkManager.getInstance(getApplication()).enqueue(workRequest)
         }
     }
 
@@ -285,8 +281,7 @@ class RecordingDetailViewModel(
         viewModelScope.launch {
             recording.value?.let { rec ->
                 // Stop a transcription still running for it, so it does not try to save into a row that is gone.
-                WorkManager.getInstance(getApplication())
-                    .cancelAllWorkByTag("${TranscriptionWorker.TAG_RECORDING_PREFIX}${rec.id}")
+                com.securevox.app.speed.TranscriptionScheduler.cancelForRecording(getApplication(), rec.id)
                 repository.deleteRecording(rec)
             }
         }

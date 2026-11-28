@@ -403,4 +403,50 @@
         <item quantity="one">%1$d Wort</item>
         <item quantity="other">%1$d Wörter</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Transkriptionsgeschwindigkeit</string>
+    <string name="speed_mode_auto">Automatisch (empfohlen)</string>
+    <string name="speed_mode_instant">Schnell auf diesem Gerät</string>
+    <string name="speed_mode_background">Läuft im Hintergrund</string>
+    <string name="speed_mode_background_eta">Läuft im Hintergrund (etwa %1$d Min. für 10 Min. Audio)</string>
+    <string name="speed_card_title">Wie soll dieses Gerät transkribieren?</string>
+    <string name="speed_card_checking">Es wird geprüft, wie schnell dieses Gerät ist…</string>
+    <string name="speed_card_fast">Dieses Gerät ist schnell genug, um während des Wartens zu transkribieren.</string>
+    <string name="speed_card_background">Dieses Gerät ist hier langsamer als Echtzeit. Notizen werden eingereiht und im Hintergrund fertiggestellt, mit einer Benachrichtigung. Du kannst das Gerät währenddessen weiter nutzen.</string>
+    <string name="speed_result">Geschwindigkeitstest: %1$s x Echtzeit (Modell %2$s)</string>
+    <string name="speed_result_none">Geschwindigkeit noch nicht getestet</string>
+    <string name="speed_test_now">Geschwindigkeit jetzt testen</string>
+    <string name="speed_test_hot">Das Gerät ist zu warm zum Testen. Versuch es in ein paar Minuten erneut.</string>
+    <string name="speed_test_memory">Nicht genug freier Speicher, um jetzt zu testen.</string>
+    <string name="speed_test_busy">Eine Transkription läuft gerade. Teste erneut, wenn sie abgeschlossen ist.</string>
+    <string name="speed_only_charging">Nur beim Aufladen</string>
+    <string name="speed_only_charging_sub">Hintergrundnotizen warten, bis das Gerät angeschlossen ist.</string>
+    <string name="speed_retries">Unklare Stellen wiederholen</string>
+    <string name="speed_retries_sub">Langsamer, aber vermeidet ausgelassene und wiederholte Wörter, vor allem im Hindi. Zum Zeitsparen ausschalten.</string>
+    <string name="speed_short_chunks">Kürzere Abschnitte (15 s)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Auf manchen Geräten etwa 20 % schneller. Genauigkeit noch nicht gemessen.</string>
+    <string name="speed_build_fast">Verwendet die schnellere Version für den Prozessor dieses Geräts.</string>
+    <string name="speed_build_standard">Verwendet die Standardversion.</string>
+    <string name="speed_queued_eta">Läuft im Hintergrund, etwa %1$d Min.</string>
+    <string name="notif_bg_title">Transkription im Hintergrund</string>
+    <string name="notif_bg_text">%1$d%% erledigt, noch etwa %2$d Min.</string>
+    <string name="notif_bg_text_nominutes">%1$d%% erledigt</string>
+    <string name="notif_bg_cancel">Abbrechen</string>
+    <string name="notif_bg_paused_charging">Pausiert: wartet auf Ladegerät</string>
+    <string name="notif_bg_paused_battery">Pausiert: Akku ist schwach</string>
+    <string name="notif_bg_paused_saver">Pausiert: Energiesparmodus ist aktiv</string>
+    <string name="notif_bg_paused_storage">Pausiert: Speicher ist fast voll</string>
+    <string name="notif_bg_switched">Auf diesem Gerät langsamer als Echtzeit, daher wird diese Notiz im Hintergrund fortgesetzt.</string>
+    <string name="model_desc_tiny_hi">Kleines Modell nur für Hindi, für Geräte mit wenig Speicher</string>
+    <string name="model_accuracy_hindi_only">Nur Hindi</string>
+    <string name="model_speed_tiny_hi">Etwa 1x Echtzeit auf einem Einsteigergerät</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Wartet auf das Ladegerät und läuft dann im Hintergrund</string>
+    <string name="speed_queued_battery">Wartet, bis sich der Akku erholt hat, und läuft dann im Hintergrund</string>
+    <string name="speed_queued_storage">Wartet auf freien Speicherplatz und läuft dann im Hintergrund</string>
+    <string name="speed_queued_saver">Wartet, bis der Energiesparmodus aus ist, und läuft dann im Hintergrund</string>
+    <string name="speed_queued_behind">In Warteschlange: läuft im Hintergrund, nachdem die anderen Notizen fertig sind</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Der Geschwindigkeitstest konnte gerade nicht ausgeführt werden. Er wird es später erneut versuchen.</string>
+    <string name="speed_test_saver">Der Energiesparmodus ist aktiv, daher wartet der Geschwindigkeitstest.</string>
 </resources>

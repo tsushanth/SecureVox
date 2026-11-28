@@ -43,7 +43,7 @@ class ModelManager(private val context: Context) {
         private const val HTTP_RANGE_NOT_SATISFIABLE = 416
 
         // HuggingFace model URLs
-        private const val BASE_URL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main"
+        // Model URLs live in ModelCatalogue (stock models: huggingface.co/ggerganov/whisper.cpp; catalogue entries: configured host)
 
         /**
          * Models being downloaded right now. Shared across instances (Settings has its own ModelManager) so two
@@ -95,7 +95,7 @@ class ModelManager(private val context: Context) {
      * Refresh the list of available models and their download status.
      */
     fun refreshModelList() {
-        val models = WhisperModel.entries.map { model ->
+        val models = WhisperModel.available.map { model ->
             val file = getModelFile(model)
             val installed = ModelIntegrity.isInstalled(file, model)
 
@@ -142,7 +142,7 @@ class ModelManager(private val context: Context) {
      */
     fun getBestAvailableModel(): WhisperModel {
         // Prefer larger models if downloaded
-        return WhisperModel.entries
+        return WhisperModel.available
             .sortedByDescending { it.sizeBytes }
             .firstOrNull { isModelDownloaded(it) }
             ?: WhisperModel.TINY
@@ -165,7 +165,7 @@ class ModelManager(private val context: Context) {
     }
 
     /** True when at least one model is installed, so the app can transcribe. */
-    fun isAnyModelInstalled(): Boolean = WhisperModel.entries.any { isModelDownloaded(it) }
+    fun isAnyModelInstalled(): Boolean = WhisperModel.available.any { isModelDownloaded(it) }
 
     /**
      * Download a model from HuggingFace.
@@ -341,7 +341,7 @@ class ModelManager(private val context: Context) {
     }
 
     private fun openConnection(model: WhisperModel, resumeFrom: Long): HttpURLConnection {
-        val url = URL("$BASE_URL/${model.fileName}")
+        val url = URL(ModelCatalogue.downloadUrl(model))
         val connection = url.openConnection() as HttpURLConnection
         connection.connectTimeout = CONNECT_TIMEOUT_MS
         connection.readTimeout = READ_TIMEOUT_MS
@@ -393,7 +393,7 @@ class ModelManager(private val context: Context) {
     fun deleteModel(model: WhisperModel): Boolean {
         // Don't allow deleting the tiny model if it's the only one
         if (model == WhisperModel.TINY) {
-            val otherModelsExist = WhisperModel.entries
+            val otherModelsExist = WhisperModel.available
                 .filter { it != WhisperModel.TINY }
                 .any { isModelDownloaded(it) }
 

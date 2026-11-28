@@ -54,6 +54,17 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
 
+        // Catalogue switches (see whisper/ModelCatalogue.kt). The compact Hindi model is OFF unless both are given, e.g.
+        //   ./gradlew assembleRelease -PcompactHindiEnabled=true -PcompactHindiUrl=https://host.example/ggml-tiny-hi-q5_1.bin
+        // The file is hosted by us and downloaded like the other models; nothing here puts a model in the repository or the APK.
+        val compactHindiEnabled = providers.gradleProperty("compactHindiEnabled").orElse("false").get().toBoolean()
+        val compactHindiUrl = providers.gradleProperty("compactHindiUrl").orElse("").get().replace("\\", "").replace("\"", "")
+        // The dot-product native copy is used where the phone provably supports it; -PdotprodEnabled=false ships the baseline only
+        // (measured: transcripts differ on 2 to 6 of 40 clips, WER up to +2.2 points for the compact Hindi base model).
+        buildConfigField("boolean", "DOTPROD_ENABLED", providers.gradleProperty("dotprodEnabled").orElse("true").get().toBoolean().toString())
+        buildConfigField("boolean", "COMPACT_HINDI_ENABLED", compactHindiEnabled.toString())
+        buildConfigField("String", "COMPACT_HINDI_URL", "\"$compactHindiUrl\"")
+
         externalNativeBuild {
             cmake {
                 arguments += listOf(
@@ -122,6 +133,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
 
@@ -141,6 +153,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Robolectric (tests only): real SQLite for the job table, its race guards and the Room migration.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -175,7 +189,9 @@ dependencies {
     implementation("androidx.media:media:1.7.0")
 
     // Work Manager for background transcription
-    implementation("androidx.work:work-runtime-ktx:2.9.0")
+    // 2.10 adds the Android 15 foreground-service timeout handling (STOP_REASON_FOREGROUND_SERVICE_TIMEOUT; fixes an ANR when a
+    // dataSync worker hits its limit): https://developer.android.com/jetpack/androidx/releases/work
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("androidx.biometric:biometric:1.1.0")
     // sherpa-onnx: on-device speaker diarization (AAR fetched by downloadSherpaOnnx)
     implementation(files(sherpaAar))
@@ -191,6 +207,8 @@ dependencies {
 
     // Testing
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     // Real SQLite on the JVM, to reproduce the segment foreign-key failure (RecordingGoneTest).
     testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")

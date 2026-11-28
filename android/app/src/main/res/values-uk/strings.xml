@@ -381,4 +381,50 @@
         <item quantity="many">%1$d слів</item>
         <item quantity="other">%1$d слова</item>
     </plurals>
+    <!-- Background transcription and speed test. Machine-written; needs native review. -->
+    <string name="speed_title">Швидкість транскрибування</string>
+    <string name="speed_mode_auto">Автоматично (рекомендовано)</string>
+    <string name="speed_mode_instant">Швидко на цьому телефоні</string>
+    <string name="speed_mode_background">Виконується у фоновому режимі</string>
+    <string name="speed_mode_background_eta">Виконується у фоновому режимі (близько %1$d хв на 10 хв аудіо)</string>
+    <string name="speed_card_title">Як цьому телефону транскрибувати?</string>
+    <string name="speed_card_checking">Перевіряємо швидкість цього телефону…</string>
+    <string name="speed_card_fast">Цей телефон достатньо швидкий, щоб транскрибувати, поки ви чекаєте.</string>
+    <string name="speed_card_background">Цей телефон працює повільніше за реальний час. Нотатки стають у черзі й завершуються у фоновому режимі, з повідомленням. Ви можете продовжувати користуватися телефоном.</string>
+    <string name="speed_result">Тест швидкості: %1$s x реального часу (модель %2$s)</string>
+    <string name="speed_result_none">Швидкість ще не перевірено</string>
+    <string name="speed_test_now">Перевірити швидкість зараз</string>
+    <string name="speed_test_hot">Телефон занадто теплий для перевірки. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="speed_test_memory">Недостатньо вільної пам\'яті для перевірки зараз.</string>
+    <string name="speed_test_busy">Триває транскрибування. Повторіть перевірку після завершення.</string>
+    <string name="speed_only_charging">Тільки під час заряджання</string>
+    <string name="speed_only_charging_sub">Фонові нотатки чекають, поки телефон підключать до зарядки.</string>
+    <string name="speed_retries">Повторювати нечіткі частини</string>
+    <string name="speed_retries_sub">Повільніше, але уникає пропущених і повторених слів, переважно в хінді. Вимкніть, щоб заощадити час.</string>
+    <string name="speed_short_chunks">Коротші фрагменти (15 с)</string>
+    <string name="speed_short_chunks_sub" formatted="false">Приблизно на 20% швидше на деяких телефонах. Точність ще не вимірювалась.</string>
+    <string name="speed_build_fast">Використовується швидша збірка для процесора цього телефону.</string>
+    <string name="speed_build_standard">Використовується стандартна збірка.</string>
+    <string name="speed_queued_eta">Виконується у фоновому режимі, близько %1$d хв</string>
+    <string name="notif_bg_title">Транскрибування у фоновому режимі</string>
+    <string name="notif_bg_text">Готово %1$d%%, залишилось близько %2$d хв</string>
+    <string name="notif_bg_text_nominutes">Готово %1$d%%</string>
+    <string name="notif_bg_cancel">Скасувати</string>
+    <string name="notif_bg_paused_charging">Пауза: очікування зарядного пристрою</string>
+    <string name="notif_bg_paused_battery">Пауза: низький заряд батареї</string>
+    <string name="notif_bg_paused_saver">Пауза: увімкнено режим заощадження заряду</string>
+    <string name="notif_bg_paused_storage">Пауза: майже немає вільного місця</string>
+    <string name="notif_bg_switched">На цьому телефоні це повільніше за реальний час, тому нотатка продовжує обробку у фоновому режимі.</string>
+    <string name="model_desc_tiny_hi">Невелика модель лише для гінді для телефонів з малим обсягом пам\'яті</string>
+    <string name="model_accuracy_hindi_only">Лише гінді</string>
+    <string name="model_speed_tiny_hi">Близько 1x реального часу на бюджетному телефоні</string>
+    <!-- Honest start text for a queued note that does not start right away. Machine-written; needs native review. -->
+    <string name="speed_queued_charger">Чекає на підключення до зарядки, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_battery">Чекає, поки заряд батареї відновиться, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_storage">Чекає на вільне місце в пам\'яті, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_saver">Чекає, поки вимкнеться режим заощадження заряду, потім запускається у фоновому режимі</string>
+    <string name="speed_queued_behind">У черзі: запуститься у фоновому режимі після завершення інших нотаток</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Наразі не вдалося виконати тест швидкості. Спроба буде повторена пізніше.</string>
+    <string name="speed_test_saver">Увімкнено режим заощадження заряду, тому тест швидкості на паузі.</string>
 </resources>
