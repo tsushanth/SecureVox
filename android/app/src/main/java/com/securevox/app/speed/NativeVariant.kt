@@ -71,40 +71,79 @@ object CpuFeatures {
     }
 }
 
-/** Remembers whether a DOTPROD attempt finished. Backed by SharedPreferences in the app; faked in tests. */
+/** What the crash guard remembers between processes. Backed by SharedPreferences in the app; faked in tests. */
 interface VariantGuardStore {
-    /** Attempts that started and never reported success. */
-    var unfinishedAttempts: Int
+    /** A native run with the dot-product build was started and has not reported back (so the process may have died in it). */
+    var inFlight: Boolean
+    /** Runs found in flight when a later process started, since the build was last proven or re-enabled. */
+    var crashes: Int
+    /** A whole decode finished with this build on this phone: later deaths are no longer blamed on the build. */
+    var proven: Boolean
     var disabled: Boolean
+    var disabledAtMs: Long
+    var disabledVersion: Int
 }
 
 /**
- * Crash-loop protection for the DOTPROD build. A SIGILL kills the process and cannot be caught, so the only defence is
- * to notice it afterwards: [beforeLoad] counts an attempt, [afterSuccess] (called when the first real transcription
- * has run) clears it. If the process died in between, the count survives; after [MAX_UNFINISHED] such attempts the
- * variant is switched off for good on this phone. A false positive (the process was killed for another reason) only
- * costs the roughly 25% speed-up, which is why the limit is two, not one.
+ * Crash-loop protection for the DOTPROD build. A SIGILL kills the process and cannot be caught, so the only defence is to
+ * notice afterwards: before native code of the new build runs, [run] writes "in flight" to disk (synchronously, by the store);
+ * when it returns or throws normally the process is alive and the marker is cleared. If the process dies inside it, the next
+ * process finds the marker in [recoverAtStart] and counts ONE crash. [MAX_CRASHES] crashes before the build has ever finished a
+ * decode switch it off.
+ *
+ * What it deliberately does not do: count launches. Opening the app, looking at a screen and closing it never runs the build and
+ * never counts. And once one decode has finished ([markProven]) the marker is no longer written, so a later kill (memory,
+ * an OEM task killer) cannot disable a build that is known to work on this phone.
+ *
+ * A false alarm (killed for memory during the first decodes) only costs the speed-up, so it is not permanent: the build is tried
+ * again after [RETRY_AFTER_MS] or when the app version changes, with a single strike left.
  */
-class VariantGuard(private val store: VariantGuardStore) {
+class VariantGuard(
+    private val store: VariantGuardStore,
+    private val nowMs: () -> Long = System::currentTimeMillis,
+    private val appVersion: Int = 0
+) {
     companion object {
-        const val MAX_UNFINISHED = 2
+        const val MAX_CRASHES = 2
+        const val RETRY_AFTER_MS = 14L * 24 * 3600 * 1000
+    }
+
+    /** Call once per process, before choosing a build. */
+    fun recoverAtStart() {
+        if (store.inFlight) {
+            store.inFlight = false
+            store.crashes += 1
+            if (store.crashes >= MAX_CRASHES && !store.disabled) {
+                store.disabled = true
+                store.disabledAtMs = nowMs()
+                store.disabledVersion = appVersion
+            }
+        }
+        if (store.disabled && (appVersion != store.disabledVersion || nowMs() - store.disabledAtMs >= RETRY_AFTER_MS)) {
+            // Try once more, with one strike left: another crash switches it off again.
+            store.disabled = false
+            store.proven = false
+            store.crashes = MAX_CRASHES - 1
+        }
     }
 
     val allowed: Boolean get() = !store.disabled
 
-    /** Call right before loading the DOTPROD library. Returns false when it must not be loaded. */
-    fun beforeLoad(): Boolean {
-        if (store.disabled) return false
-        if (store.unfinishedAttempts >= MAX_UNFINISHED) {
-            store.disabled = true
-            return false
+    /** Runs [block] (native code of the dot-product build) with the in-flight marker armed until it is proven. */
+    fun <T> run(block: () -> T): T {
+        if (store.proven) return block()
+        store.inFlight = true
+        try {
+            return block()
+        } finally {
+            store.inFlight = false
         }
-        store.unfinishedAttempts += 1
-        return true
     }
 
-    fun afterSuccess() {
-        if (store.unfinishedAttempts != 0) store.unfinishedAttempts = 0
+    /** A whole decode finished with the dot-product build. */
+    fun markProven() {
+        if (!store.proven) store.proven = true
+        if (store.crashes != 0) store.crashes = 0
     }
 }
 

@@ -95,47 +95,139 @@ class NativeVariantTest {
         assertEquals(NativeVariant.BASELINE, NativeVariantSelector.select("arm64-v8a", true, true, dotprodLibPresent = false))
     }
 
-    // ---- Crash-loop guard (SIGILL cannot be caught, so a process that died is remembered) ---------------------------
+    // ---- Crash-loop guard (SIGILL cannot be caught, so a run that died is remembered) -----------------------------------
 
     private class FakeStore : VariantGuardStore {
-        override var unfinishedAttempts = 0
+        override var inFlight = false
+        override var crashes = 0
+        override var proven = false
         override var disabled = false
+        override var disabledAtMs = 0L
+        override var disabledVersion = 0
+    }
+
+    private var clock = 1_000_000_000L
+    private fun guard(store: VariantGuardStore, version: Int = 10) = VariantGuard(store, { clock }, version).also { it.recoverAtStart() }
+
+    /** One process: starts, optionally runs native code, optionally dies inside it. */
+    private fun process(store: VariantGuardStore, runs: Int = 0, dieInRun: Boolean = false, version: Int = 10, success: Boolean = false): Boolean {
+        val g = guard(store, version)
+        val allowed = g.allowed
+        if (allowed) {
+            repeat(runs) { i ->
+                if (dieInRun && i == runs - 1) {
+                    // The process is killed inside native code: no finally block runs, so whatever the guard had written stays on disk.
+                    var onDisk = false
+                    g.run { onDisk = store.inFlight }
+                    store.inFlight = onDisk
+                } else {
+                    g.run { }
+                    if (success) g.markProven()
+                }
+            }
+        }
+        return allowed
     }
 
     @Test
-    fun aSuccessfulFirstRunClearsTheAttempt() {
+    fun ordinaryLaunchesNeverDisableIt() {
+        // The old guard counted launches: three launches that never finished a chunk switched the build off for good.
         val s = FakeStore()
-        val g = VariantGuard(s)
-        assertTrue(g.beforeLoad())
-        assertEquals(1, s.unfinishedAttempts)
-        g.afterSuccess()
-        assertEquals(0, s.unfinishedAttempts)
-        assertTrue(g.allowed)
-        assertTrue(VariantGuard(s).beforeLoad())
-    }
-
-    @Test
-    fun twoProcessesThatDiedBeforeFinishingDisableItForGood() {
-        val s = FakeStore()
-        assertTrue(VariantGuard(s).beforeLoad())   // process 1 starts, dies mid-run (SIGILL)
-        assertTrue(VariantGuard(s).beforeLoad())   // process 2 gets one more try
-        assertFalse(VariantGuard(s).beforeLoad())  // process 3: two unfinished attempts, switched off
-        assertTrue(s.disabled)
-        assertFalse(VariantGuard(s).allowed)
-        assertFalse(VariantGuard(s).beforeLoad())
-        // Success after that cannot re-enable it: only a deliberate reset could.
-        VariantGuard(s).afterSuccess()
-        assertTrue(s.disabled)
-    }
-
-    @Test
-    fun oneUnexplainedDeathIsForgivenAfterASuccess() {
-        val s = FakeStore()
-        VariantGuard(s).beforeLoad()               // killed for memory, not SIGILL
-        val g = VariantGuard(s)
-        assertTrue(g.beforeLoad())
-        g.afterSuccess()
-        assertEquals(0, s.unfinishedAttempts)
+        repeat(10) { assertTrue(process(s, runs = 0)) }
         assertFalse(s.disabled)
+        assertEquals(0, s.crashes)
+    }
+
+    @Test
+    fun launchesThatLoadAndReturnNormallyDoNotCount() {
+        val s = FakeStore()
+        repeat(10) { assertTrue(process(s, runs = 2)) } // runs that returned (even without proving) are not crashes
+        assertFalse(s.disabled)
+    }
+
+    @Test
+    fun aSuccessfulFirstDecodeProvesTheBuild() {
+        val s = FakeStore()
+        assertTrue(process(s, runs = 1, success = true))
+        assertTrue(s.proven)
+        assertEquals(0, s.crashes)
+    }
+
+    @Test
+    fun twoProcessesThatDiedInsideNativeCodeDisableItAndTheThirdUsesTheBaseline() {
+        val s = FakeStore()
+        assertTrue(process(s, runs = 1, dieInRun = true))   // process 1: SIGILL
+        assertTrue(process(s, runs = 1, dieInRun = true))   // process 2 gets one more try, SIGILL again
+        assertFalse(process(s))                              // process 3: switched off
+        assertTrue(s.disabled)
+    }
+
+    @Test
+    fun oneUnexplainedDeathBeforeProofIsForgiven() {
+        val s = FakeStore()
+        process(s, runs = 1, dieInRun = true)               // killed for memory, not SIGILL
+        assertTrue(process(s, runs = 1, success = true))    // next process finishes a decode: proven, strikes cleared
+        assertEquals(0, s.crashes)
+        assertFalse(s.disabled)
+    }
+
+    @Test
+    fun afterProofLaterKillsAreNeverBlamedOnTheBuild() {
+        val s = FakeStore()
+        process(s, runs = 1, success = true)
+        repeat(5) { process(s, runs = 3, dieInRun = true) } // an OEM task killer, again and again
+        assertFalse(s.disabled)
+        assertTrue(process(s))
+    }
+
+    @Test
+    fun theMarkerIsWrittenBeforeNativeCodeRunsAndClearedWhenItReturns() {
+        val s = FakeStore()
+        val g = guard(s)
+        var seen = false
+        g.run { seen = s.inFlight }
+        assertTrue("the marker must be on disk while native code runs", seen)
+        assertFalse(s.inFlight)
+    }
+
+    @Test
+    fun anExceptionInNativeCodeIsNotACrash() {
+        val s = FakeStore()
+        val g = guard(s)
+        try { g.run { throw IllegalStateException("model failed to load") } } catch (_: IllegalStateException) { }
+        assertFalse(s.inFlight)
+        assertEquals(0, s.crashes)
+    }
+
+    @Test
+    fun disabledIsTriedAgainAfterTwoWeeks() {
+        val s = FakeStore()
+        process(s, runs = 1, dieInRun = true); process(s, runs = 1, dieInRun = true)
+        assertFalse(process(s))
+        clock += VariantGuard.RETRY_AFTER_MS - 1
+        assertFalse(process(s))
+        clock += 1
+        assertTrue(process(s))
+        assertFalse(s.disabled)
+        // One strike is left: a single crash now switches it off again.
+        process(s, runs = 1, dieInRun = true)
+        assertFalse(process(s))
+    }
+
+    @Test
+    fun disabledIsTriedAgainAfterAnAppUpdate() {
+        val s = FakeStore()
+        process(s, runs = 1, dieInRun = true, version = 10); process(s, runs = 1, dieInRun = true, version = 10)
+        assertFalse(process(s, version = 10))
+        assertTrue(process(s, version = 11))
+    }
+
+    @Test
+    fun aMissingLibraryAndLaunchesBeforeFirstUseLeaveNoTrace() {
+        // NativeLoader no longer touches the counters when the dot-product library cannot be linked (it used to zero real crash history).
+        val s = FakeStore().apply { crashes = 1 }
+        val g = guard(s)
+        assertTrue(g.allowed)
+        assertEquals(1, s.crashes)
     }
 }

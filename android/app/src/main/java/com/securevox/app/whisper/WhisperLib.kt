@@ -49,7 +49,7 @@ class WhisperLib(private val context: Context) {
         if (contextPtr != 0L) {
             freeContext(contextPtr)
         }
-        contextPtr = initContext(modelPath)
+        contextPtr = NativeLoader.guardedNative { initContext(modelPath) }
         contextPtr != 0L
     }
 
@@ -103,7 +103,7 @@ class WhisperLib(private val context: Context) {
         // An abort asked for between chunks must not start another one.
         if (abortRequested) { abortRequested = false; throw AbortedException() }
         val callback = onProgress?.let { ProgressCallback(it) }
-        val jsonResult = transcribeAudio(contextPtr, audioData, language, callback, fast, prompt, retriesOff, threads)
+        val jsonResult = NativeLoader.guardedNative { transcribeAudio(contextPtr, audioData, language, callback, fast, prompt, retriesOff, threads) }
         if (abortRequested) { abortRequested = false; throw AbortedException() }
         // The loaded native build ran a whole chunk: it is proven on this phone (clears the crash-loop guard).
         NativeLoader.markRunSucceeded()
