@@ -402,7 +402,7 @@
     <string name="speed_retries">Opakovat nejasné části</string>
     <string name="speed_retries_sub">Pomalejsi, ale zabranuje vynechanym a opakovanym slovum, zejmena v hindstine. Vypnete pro usetreni casu.</string>
     <string name="speed_short_chunks">Kratší úseky (15 s)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Na některých telefonech asi o 20 % rychlejší. Přesnost ještě nebyla změřena.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Na některých telefonech asi o 20 % rychlejší. Může snížit přesnost.</string>
     <string name="speed_build_fast">Pro procesor tohoto telefonu se používá rychlejší verze.</string>
     <string name="speed_build_standard">Používá se standardní verze.</string>
     <string name="speed_queued_eta">Běží na pozadí, asi %1$d min</string>

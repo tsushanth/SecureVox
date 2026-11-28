@@ -401,7 +401,7 @@
     <string name="speed_retries">Reîncearcă părțile neclare</string>
     <string name="speed_retries_sub">Mai lent, dar evita cuvintele omise si repetate, mai ales in hindi. Dezactiveaza pentru a economisi timp.</string>
     <string name="speed_short_chunks">Fragmente mai scurte (15 s)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Cu circa 20% mai rapid pe unele telefoane. Acuratețea nu a fost încă măsurată.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Cu circa 20% mai rapid pe unele telefoane. Poate reduce acuratețea.</string>
     <string name="speed_build_fast">Se folosește versiunea mai rapidă pentru procesorul acestui telefon.</string>
     <string name="speed_build_standard">Se folosește versiunea standard.</string>
     <string name="speed_queued_eta">Funcționează în fundal, circa %1$d min</string>

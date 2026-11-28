@@ -424,7 +424,7 @@
     <string name="speed_retries">Belirsiz kısımları yeniden dene</string>
     <string name="speed_retries_sub">Daha yavaş ama atlanan ve tekrarlanan kelimeleri (çoğunlukla Hintçede) önler. Zaman kazanmak için kapatabilirsiniz.</string>
     <string name="speed_short_chunks">Daha kısa parçalar (15 sn)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Bazı telefonlarda yaklaşık %20 daha hızlı. Doğruluk henüz ölçülmedi.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Bazı telefonlarda yaklaşık %20 daha hızlı. Doğruluğu azaltabilir.</string>
     <string name="speed_build_fast">Bu telefonun işlemcisi için daha hızlı sürüm kullanılıyor.</string>
     <string name="speed_build_standard">Standart sürüm kullanılıyor.</string>
     <string name="speed_queued_eta">Arka planda çalışır, yaklaşık %1$d dk</string>

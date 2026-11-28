@@ -424,7 +424,7 @@
     <string name="speed_retries">अस्पष्ट हिस्सों को फिर से कोशिश करें</string>
     <string name="speed_retries_sub">धीमा, लेकिन शब्द छूटने और दोहराव से बचाता है, ज़्यादातर हिंदी में। समय बचाने के लिए इसे बंद करें।</string>
     <string name="speed_short_chunks">छोटे हिस्से (15 सेकंड)</string>
-    <string name="speed_short_chunks_sub" formatted="false">कुछ फ़ोन पर लगभग 20% तेज़। सटीकता अभी मापी नहीं गई है।</string>
+    <string name="speed_short_chunks_sub" formatted="false">कुछ फ़ोन पर लगभग 20% तेज़। सटीकता कम हो सकती है।</string>
     <string name="speed_build_fast">इस फ़ोन के प्रोसेसर के लिए तेज़ बिल्ड का इस्तेमाल किया जा रहा है।</string>
     <string name="speed_build_standard">स्टैंडर्ड बिल्ड का इस्तेमाल किया जा रहा है।</string>
     <string name="speed_queued_eta">बैकग्राउंड में चलता है, लगभग %1$d मिनट</string>

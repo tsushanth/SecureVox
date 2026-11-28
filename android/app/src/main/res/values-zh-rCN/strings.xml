@@ -423,7 +423,7 @@
     <string name="speed_retries">重试不清晰的部分</string>
     <string name="speed_retries_sub">较慢，但能避免丢词和重复词，主要针对印地语。关闭可节省时间。</string>
     <string name="speed_short_chunks">更短片段（15 秒）</string>
-    <string name="speed_short_chunks_sub" formatted="false">在某些手机上速度提升约 20%。准确度尚未测量。</string>
+    <string name="speed_short_chunks_sub" formatted="false">在某些手机上速度提升约 20%。可能降低准确度。</string>
     <string name="speed_build_fast">正在使用适合这台手机处理器的快速版本。</string>
     <string name="speed_build_standard">正在使用标准版本。</string>
     <string name="speed_queued_eta">将在后台运行，约需 %1$d 分钟</string>

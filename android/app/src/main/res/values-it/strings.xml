@@ -424,7 +424,7 @@
     <string name="speed_retries">Riprova le parti poco chiare</string>
     <string name="speed_retries_sub">Più lento, ma evita parole perse o ripetute, soprattutto in hindi. Disattiva per risparmiare tempo.</string>
     <string name="speed_short_chunks">Segmenti più brevi (15 s)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Circa il 20% più veloce su alcuni telefoni. Precisione non ancora misurata.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Circa il 20% più veloce su alcuni telefoni. Può ridurre la precisione.</string>
     <string name="speed_build_fast">Utilizzo della versione più veloce per il processore di questo telefono.</string>
     <string name="speed_build_standard">Utilizzo della versione standard.</string>
     <string name="speed_queued_eta">Viene eseguita in background, circa %1$d min</string>
