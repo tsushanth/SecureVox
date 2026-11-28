@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Aspetta spazio di archiviazione libero, poi viene eseguito in background</string>
     <string name="speed_queued_saver">Aspetta che il risparmio energetico sia disattivato, poi viene eseguito in background</string>
     <string name="speed_queued_behind">In coda: verra eseguito in background dopo le altre note</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Il test di velocita non e stato possibile in questo momento. Verra ritentato piu tardi.</string>
+    <string name="speed_test_saver">Il risparmio energetico e attivo, quindi il test di velocita e in attesa.</string>
 </resources>

@@ -422,4 +422,7 @@
     <string name="speed_queued_storage">Megvárja a szabad tárhelyet, majd a háttérben fut</string>
     <string name="speed_queued_saver">Megvárja, amíg az energiatakarékos mód kikapcsol, majd a háttérben fut</string>
     <string name="speed_queued_behind">Sorban áll: a háttérben fut, miután a többi jegyzet elkészült</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">A sebességteszt most nem futott le. Később újra megpróbáljuk.</string>
+    <string name="speed_test_saver">Az energiatakarékos mód be van kapcsolva, így a sebességteszt várakozik.</string>
 </resources>

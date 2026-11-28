@@ -185,6 +185,45 @@ class SpeedPolicyTest {
         assertEquals(ProbeGuard.Verdict.TOO_HOT, ProbeGuard.check(WhisperModel.SMALL, 100, 0, true, Thermal.SEVERE))
     }
 
+    @Test
+    fun guardRefusesUnderBatterySaver() {
+        // Battery saver lowers the CPU limits on many phones; a probe under it would be cached as the phone's normal speed.
+        assertEquals(ProbeGuard.Verdict.BATTERY_SAVER, ProbeGuard.check(WhisperModel.TINY, 2_000_000_000, 200_000_000, false, 0, powerSave = true))
+        assertEquals(ProbeGuard.Verdict.OK, ProbeGuard.check(WhisperModel.TINY, 2_000_000_000, 200_000_000, false, 0, powerSave = false))
+        // Thermal still outranks it, memory does not.
+        assertEquals(ProbeGuard.Verdict.TOO_HOT, ProbeGuard.check(WhisperModel.TINY, 2_000_000_000, 200_000_000, false, Thermal.SEVERE, powerSave = true))
+        assertEquals(ProbeGuard.Verdict.BATTERY_SAVER, ProbeGuard.check(WhisperModel.SMALL, 100, 0, true, 0, powerSave = true))
+    }
+
+    // ---- Live captions ----------------------------------------------------------------------------------------------
+
+    @Test
+    fun anExplicitBackgroundChoiceTurnsLiveCaptionsOff() {
+        // It used to be the other way round: only Automatic was gated, so a user who picked Background on a slow phone kept the captions.
+        assertFalse(LiveCaptionPolicy.allowed(ModeChoice.BACKGROUND, 0.2, false, false))
+        assertFalse(LiveCaptionPolicy.allowed(ModeChoice.BACKGROUND, null, false, false))
+    }
+
+    @Test
+    fun anExplicitFastChoiceKeepsThem() {
+        assertTrue(LiveCaptionPolicy.allowed(ModeChoice.INSTANT, 3.0, true, false))
+    }
+
+    @Test
+    fun automaticFollowsTheMeasurementAndAMissingResultIsNotSlowness() {
+        assertTrue(LiveCaptionPolicy.allowed(ModeChoice.AUTO, 0.4, false, false))
+        assertFalse(LiveCaptionPolicy.allowed(ModeChoice.AUTO, 1.1, false, false))
+        assertFalse(LiveCaptionPolicy.allowed(ModeChoice.AUTO, 0.6, true, false)) // low-RAM bar is 0.5
+        // A lost result (new phone, cleared data) must not switch the captions off.
+        assertTrue(LiveCaptionPolicy.allowed(ModeChoice.AUTO, null, false, false))
+        assertTrue(LiveCaptionPolicy.allowed(ModeChoice.AUTO, null, true, false))
+    }
+
+    @Test
+    fun noCaptionsNextToARunningModel() {
+        for (c in ModeChoice.entries) assertFalse(c.name, LiveCaptionPolicy.allowed(c, 0.1, false, modelHeld = true))
+    }
+
     // ---- Cache key and re-probe ------------------------------------------------------------------------------------
 
     private fun key(

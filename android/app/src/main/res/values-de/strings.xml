@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Wartet auf freien Speicherplatz und läuft dann im Hintergrund</string>
     <string name="speed_queued_saver">Wartet, bis der Energiesparmodus aus ist, und läuft dann im Hintergrund</string>
     <string name="speed_queued_behind">In Warteschlange: läuft im Hintergrund, nachdem die anderen Notizen fertig sind</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Der Geschwindigkeitstest konnte gerade nicht ausgeführt werden. Er wird es später erneut versuchen.</string>
+    <string name="speed_test_saver">Der Energiesparmodus ist aktiv, daher wartet der Geschwindigkeitstest.</string>
 </resources>

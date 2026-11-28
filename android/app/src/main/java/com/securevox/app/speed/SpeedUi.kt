@@ -46,7 +46,10 @@ private fun skipText(skip: ProbeSkip?): String? = when (skip) {
     ProbeSkip.TOO_HOT -> stringResource(R.string.speed_test_hot)
     ProbeSkip.LOW_MEMORY -> stringResource(R.string.speed_test_memory)
     ProbeSkip.BUSY -> stringResource(R.string.speed_test_busy)
-    else -> null
+    ProbeSkip.BATTERY_SAVER -> stringResource(R.string.speed_test_saver)
+    // Nothing to explain when the app was simply not on screen; anything else that stopped the test gets one honest line.
+    ProbeSkip.BACKGROUNDED, null -> null
+    ProbeSkip.MODEL_MISSING, ProbeSkip.NO_CLIP, ProbeSkip.FAILED -> stringResource(R.string.speed_test_failed)
 }
 
 /**

@@ -424,4 +424,7 @@
     <string name="speed_queued_storage">Čeká na volné úložiště, poté poběží na pozadí</string>
     <string name="speed_queued_saver">Čeká, až se vypne spořič baterie, poté poběží na pozadí</string>
     <string name="speed_queued_behind">V řadě: poběží na pozadí po dokončení ostatních poznámek</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Test rychlosti se teď nepodařilo spustit. Zkusí to znovu později.</string>
+    <string name="speed_test_saver">Je zapnutý spořič baterie, takže test rychlosti čeká.</string>
 </resources>

@@ -445,4 +445,7 @@
     <string name="speed_queued_storage">Menunggu ruang penyimpanan kosong, lalu berjalan di latar belakang</string>
     <string name="speed_queued_saver">Menunggu penghemat baterai dimatikan, lalu berjalan di latar belakang</string>
     <string name="speed_queued_behind">Dalam antrean: berjalan di latar belakang setelah catatan lain selesai</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Uji kecepatan tidak dapat dijalankan sekarang. Akan dicoba lagi nanti.</string>
+    <string name="speed_test_saver">Penghemat baterai aktif, jadi uji kecepatan sedang menunggu.</string>
 </resources>

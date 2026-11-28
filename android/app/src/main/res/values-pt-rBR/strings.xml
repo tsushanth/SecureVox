@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Espera por espaço livre de armazenamento e depois roda em segundo plano</string>
     <string name="speed_queued_saver">Espera o economizador de bateria ser desativado e depois roda em segundo plano</string>
     <string name="speed_queued_behind">Na fila: roda em segundo plano após as outras notas terminarem</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">O teste de velocidade não pôde ser executado agora. Ele será tentado novamente mais tarde.</string>
+    <string name="speed_test_saver">O economizador de bateria está ativado, então o teste de velocidade está aguardando.</string>
 </resources>

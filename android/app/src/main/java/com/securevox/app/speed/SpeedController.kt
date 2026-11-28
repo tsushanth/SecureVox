@@ -66,7 +66,11 @@ object SpeedController {
         val app = context.applicationContext
         if (_state.value.running) return
         scope.launch {
-            val (model, language) = target(app) ?: return@launch
+            val (model, language) = target(app) ?: run {
+                // No model installed: say so instead of leaving the card on "Checking how fast this phone is".
+                _state.value = UiState(skipped = ProbeSkip.MODEL_MISSING)
+                return@launch
+            }
             _state.value = UiState(running = true, model = model, language = language, record = _state.value.record)
             val outcome = try {
                 SpeedProbe(app).run(model, language, force)

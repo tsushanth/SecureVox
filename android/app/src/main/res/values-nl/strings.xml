@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Wacht op vrije opslagruimte en gaat daarna verder op de achtergrond</string>
     <string name="speed_queued_saver">Wacht tot batterijbesparing uit staat en gaat daarna verder op de achtergrond</string>
     <string name="speed_queued_behind">In wachtrij: wordt op de achtergrond uitgevoerd nadat de andere notities klaar zijn</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">De snelheidstest kon nu niet worden uitgevoerd. Het wordt later opnieuw geprobeerd.</string>
+    <string name="speed_test_saver">Batterijbesparing staat aan, waardoor de snelheidstest wacht.</string>
 </resources>

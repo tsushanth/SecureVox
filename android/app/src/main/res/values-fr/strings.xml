@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Attend un espace de stockage libre, puis s\'exécute en arrière-plan</string>
     <string name="speed_queued_saver">Attend que l\'économiseur de batterie soit désactivé, puis s\'exécute en arrière-plan</string>
     <string name="speed_queued_behind">En attente : s\'exécutera en arrière-plan après les autres notes</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Le test de vitesse n\'a pas pu s\'exécuter pour l\'instant. Il sera réessayé plus tard.</string>
+    <string name="speed_test_saver">L\'économiseur de batterie est activé, le test de vitesse est donc en attente.</string>
 </resources>

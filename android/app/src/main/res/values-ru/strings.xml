@@ -448,4 +448,7 @@
     <string name="speed_queued_storage">Ждёт освобождения места в хранилище, затем выполнится в фоне</string>
     <string name="speed_queued_saver">Ждёт отключения режима энергосбережения, затем выполнится в фоне</string>
     <string name="speed_queued_behind">В очереди: выполнится в фоне после завершения других заметок</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Не удалось выполнить тест скорости сейчас. Попытка будет повторена позже.</string>
+    <string name="speed_test_saver">Включён режим энергосбережения, поэтому тест скорости ожидает.</string>
 </resources>

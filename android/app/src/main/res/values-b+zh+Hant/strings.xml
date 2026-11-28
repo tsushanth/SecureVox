@@ -445,4 +445,7 @@
     <string name="speed_queued_storage">等待可用儲存空間後，將在背景執行</string>
     <string name="speed_queued_saver">等待省電模式關閉後，將在背景執行</string>
     <string name="speed_queued_behind">排隊中：將在其他語音筆記完成後於背景執行</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">速度測試目前無法執行，稍後會再次嘗試。</string>
+    <string name="speed_test_saver">省電模式已開啟，速度測試正在等待中。</string>
 </resources>

@@ -172,7 +172,7 @@ object SpeedPolicy {
 /** The cheap guard that runs BEFORE a model is loaded for the probe. It never decides the mode; it only avoids loading a model that cannot fit. */
 object ProbeGuard {
 
-    enum class Verdict { OK, TOO_LITTLE_MEMORY, TOO_HOT }
+    enum class Verdict { OK, TOO_LITTLE_MEMORY, TOO_HOT, BATTERY_SAVER }
 
     /**
      * Memory a model needs while running inside the app (native peak plus JVM, JNI copy and UI). Tiny and Base are
@@ -194,9 +194,12 @@ object ProbeGuard {
         availBytes: Long,
         thresholdBytes: Long,
         lowMemoryNow: Boolean,
-        thermalStatus: Int
+        thermalStatus: Int,
+        /** Battery saver lowers the CPU limits on many phones: a probe taken under it would be cached as the phone's normal speed. */
+        powerSave: Boolean = false
     ): Verdict {
         if (thermalStatus >= Thermal.PROBE_BLOCKED_FROM) return Verdict.TOO_HOT
+        if (powerSave) return Verdict.BATTERY_SAVER
         val free = availBytes - thresholdBytes
         if (lowMemoryNow || free < (peakBytes(model) * SAFETY).toLong()) return Verdict.TOO_LITTLE_MEMORY
         return Verdict.OK
@@ -215,6 +218,24 @@ data class ProbeMeasurement(
     /** Wall time of the whole pass (model load excluded). */
     val wallMs: Long
 )
+
+/** Whether live captions are worth starting for a recording. Pure; the app supplies what it knows. */
+object LiveCaptionPolicy {
+    /**
+     * Captions re-run the model every couple of seconds, so they only make sense on a phone that keeps up with real time, and not
+     * next to a running note's model.
+     *  - a speech model is already loaded by a note or the probe: no
+     *  - the user chose "Runs in the background" (because the phone is slow): no. This was inverted before: only Automatic was gated.
+     *  - the user chose "Fast on this phone": yes, their call
+     *  - Automatic: the measurement decides; with no measurement (lost result, first run) captions stay on, as they always were
+     */
+    fun allowed(choice: ModeChoice, measuredRtf: Double?, isLowRamDevice: Boolean, modelHeld: Boolean): Boolean = when {
+        modelHeld -> false
+        choice == ModeChoice.BACKGROUND -> false
+        choice == ModeChoice.INSTANT -> true
+        else -> SpeedPolicy.autoMode(measuredRtf, isLowRamDevice) == TranscriptionMode.INSTANT
+    }
+}
 
 /** What a probe saw, stored per [ProbeKey]. */
 data class ProbeRecord(

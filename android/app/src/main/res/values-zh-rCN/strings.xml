@@ -445,4 +445,7 @@
     <string name="speed_queued_storage">等待存储空间释放后，将在后台运行</string>
     <string name="speed_queued_saver">等待省电模式关闭后，将在后台运行</string>
     <string name="speed_queued_behind">排队中：将在其他笔记处理完成后在后台运行</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">当前无法运行速度测试，稍后会重试。</string>
+    <string name="speed_test_saver">省电模式已开启，速度测试正在等待。</string>
 </resources>

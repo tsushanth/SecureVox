@@ -422,4 +422,7 @@
     <string name="speed_queued_storage">Odottaa vapaata tallennustilaa ja jatkaa sitten taustalla</string>
     <string name="speed_queued_saver">Odottaa, että virransäästö on pois päältä, ja jatkaa sitten taustalla</string>
     <string name="speed_queued_behind">Jonossa: suoritetaan taustalla muiden muistiinpanojen valmistuttua</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Nopeustestiä ei voitu suorittaa juuri nyt. Se yritetään uudelleen myöhemmin.</string>
+    <string name="speed_test_saver">Virransäästö on päällä, joten nopeustesti odottaa.</string>
 </resources>

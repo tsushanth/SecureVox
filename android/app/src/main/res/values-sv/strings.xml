@@ -422,4 +422,7 @@
     <string name="speed_queued_storage">Väntar på ledigt lagringsutrymme, körs sedan i bakgrunden</string>
     <string name="speed_queued_saver">Väntar tills batterisparläget är av, körs sedan i bakgrunden</string>
     <string name="speed_queued_behind">I kö: körs i bakgrunden när de andra anteckningarna är klara</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Hastighetstestet kunde inte köras just nu. Det försöker igen senare.</string>
+    <string name="speed_test_saver">Batterisparläget är på, så hastighetstestet väntar.</string>
 </resources>

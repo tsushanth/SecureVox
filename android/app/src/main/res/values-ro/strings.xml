@@ -423,4 +423,7 @@
     <string name="speed_queued_storage">Așteaptă spațiu de stocare liber, apoi rulează în fundal</string>
     <string name="speed_queued_saver">Așteaptă ca economisirea bateriei să fie dezactivată, apoi rulează în fundal</string>
     <string name="speed_queued_behind">În așteptare: rulează în fundal după ce celelalte notițe se termină</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Testul de viteză nu a putut fi efectuat chiar acum. Va încerca din nou mai târziu.</string>
+    <string name="speed_test_saver">Economisirea bateriei este activă, așa că testul de viteză așteaptă.</string>
 </resources>

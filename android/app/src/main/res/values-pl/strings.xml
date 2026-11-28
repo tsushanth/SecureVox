@@ -448,4 +448,7 @@
     <string name="speed_queued_storage">Czeka na wolne miejsce w pamięci, potem działa w tle</string>
     <string name="speed_queued_saver">Czeka na wyłączenie oszczędzania baterii, potem działa w tle</string>
     <string name="speed_queued_behind">W kolejce: działa w tle po zakończeniu pozostałych notatek</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Nie udało się teraz przeprowadzić testu szybkości. Spróbuje ponownie później.</string>
+    <string name="speed_test_saver">Oszczędzanie baterii jest włączone, więc test szybkości czeka.</string>
 </resources>

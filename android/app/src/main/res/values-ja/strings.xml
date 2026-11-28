@@ -445,4 +445,7 @@
     <string name="speed_queued_storage">空きストレージを待ってから、バックグラウンドで実行します</string>
     <string name="speed_queued_saver">バッテリーセーバーがオフになるまで待ってから、バックグラウンドで実行します</string>
     <string name="speed_queued_behind">待機中: 他のノートの処理が終わったらバックグラウンドで実行します</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">現在、速度テストを実行できませんでした。後でもう一度試します。</string>
+    <string name="speed_test_saver">バッテリーセーバーがオンのため、速度テストは待機中です。</string>
 </resources>

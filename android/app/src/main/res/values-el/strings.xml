@@ -422,4 +422,7 @@
     <string name="speed_queued_storage">Περιμένει ελεύθερο χώρο αποθήκευσης και εκτελείται στο παρασκήνιο</string>
     <string name="speed_queued_saver">Περιμένει να απενεργοποιηθεί η εξοικονόμηση μπαταρίας και εκτελείται στο παρασκήνιο</string>
     <string name="speed_queued_behind">Σε αναμονή: εκτελείται στο παρασκήνιο μόλις τελειώσουν οι άλλες σημειώσεις</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Η δοκιμή ταχύτητας δεν μπόρεσε να εκτελεστεί τώρα. Θα ξαναδοκιμάσει αργότερα.</string>
+    <string name="speed_test_saver">Η εξοικονόμηση μπαταρίας είναι ενεργή, γι\' αυτό η δοκιμή ταχύτητας βρίσκεται σε αναμονή.</string>
 </resources>

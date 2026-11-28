@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Boş depolama alanını bekliyor, ardından arka planda çalışır</string>
     <string name="speed_queued_saver">Batarya tasarrufu kapanana kadar bekliyor, ardından arka planda çalışır</string>
     <string name="speed_queued_behind">Sırada: diğer notlar tamamlandıktan sonra arka planda çalışır</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Hız testi şu anda çalıştırılamadı. Daha sonra yeniden denenecek.</string>
+    <string name="speed_test_saver">Batarya tasarrufu açık olduğu için hız testi bekliyor.</string>
 </resources>

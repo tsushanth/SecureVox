@@ -454,4 +454,7 @@
     <string name="speed_queued_storage">Waits for free storage space, then runs in the background</string>
     <string name="speed_queued_saver">Waits until battery saver is off, then runs in the background</string>
     <string name="speed_queued_behind">Queued: runs in the background after the other notes finish</string>
+    <!-- Speed test messages. -->
+    <string name="speed_test_failed">The speed test could not run just now. It will try again later.</string>
+    <string name="speed_test_saver">Battery saver is on, so the speed test is waiting.</string>
 </resources>

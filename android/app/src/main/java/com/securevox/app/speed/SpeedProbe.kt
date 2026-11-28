@@ -3,6 +3,7 @@ package com.securevox.app.speed
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
+import android.os.PowerManager
 import android.os.SystemClock
 import com.securevox.app.util.MemoryPolicy
 import com.securevox.app.SecureVoxApp
@@ -17,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Why a probe did not run. None of these is an error: the app just keeps (or chooses) Background and retries later. */
-enum class ProbeSkip { MODEL_MISSING, BUSY, TOO_HOT, LOW_MEMORY, NO_CLIP, FAILED }
+enum class ProbeSkip { MODEL_MISSING, BUSY, TOO_HOT, LOW_MEMORY, BATTERY_SAVER, BACKGROUNDED, NO_CLIP, FAILED }
 
 sealed interface ProbeOutcome {
     data class Done(val key: ProbeKey, val record: ProbeRecord, val fromCache: Boolean) : ProbeOutcome
@@ -72,11 +73,15 @@ class SpeedProbe(context: Context) {
         val modelManager = SecureVoxApp.instance.modelManager
         if (!modelManager.isModelDownloaded(model)) return@withContext ProbeOutcome.Skipped(ProbeSkip.MODEL_MISSING)
         // One speech model in memory at a time on small phones: not while a job runs, and not twice at once.
+        // Measured only while the app is on screen: the system gives a background process fewer and slower cores.
+        if (!AppForeground.isForeground) return@withContext ProbeOutcome.Skipped(ProbeSkip.BACKGROUNDED)
         if (!ModelGate.tryLock(this@SpeedProbe)) return@withContext ProbeOutcome.Skipped(ProbeSkip.BUSY)
         try {
             val thermal = DeviceConditions.thermalStatus(app)
-            when (ProbeGuard.check(model, mem.availBytes, mem.thresholdBytes, mem.lowMemory, thermal)) {
+            val powerSave = (app.getSystemService(Context.POWER_SERVICE) as PowerManager).isPowerSaveMode
+            when (ProbeGuard.check(model, mem.availBytes, mem.thresholdBytes, mem.lowMemory, thermal, powerSave)) {
                 ProbeGuard.Verdict.TOO_HOT -> return@withContext ProbeOutcome.Skipped(ProbeSkip.TOO_HOT)
+                ProbeGuard.Verdict.BATTERY_SAVER -> return@withContext ProbeOutcome.Skipped(ProbeSkip.BATTERY_SAVER)
                 ProbeGuard.Verdict.TOO_LITTLE_MEMORY -> return@withContext ProbeOutcome.Skipped(ProbeSkip.LOW_MEMORY)
                 ProbeGuard.Verdict.OK -> Unit
             }
@@ -88,8 +93,11 @@ class SpeedProbe(context: Context) {
             val lib = WhisperLib(app)
             try {
                 if (!lib.initialize(modelManager.getModelPath(model))) return@withContext ProbeOutcome.Skipped(ProbeSkip.FAILED)
-                val record = measure(lib, samples, clipMs, ProbeClip.decoderLanguage(clipId), threads, mem.availBytes, thermal)
-                    ?: return@withContext ProbeOutcome.Skipped(ProbeSkip.FAILED)
+                val record = when (val m = measure(lib, samples, clipMs, ProbeClip.decoderLanguage(clipId), threads, mem.availBytes, thermal)) {
+                    is Measured.Record -> m.record
+                    Measured.Backgrounded -> return@withContext ProbeOutcome.Skipped(ProbeSkip.BACKGROUNDED) // not remembered
+                    Measured.Failed -> return@withContext ProbeOutcome.Skipped(ProbeSkip.FAILED)
+                }
                 SpeedProbeStore.put(app, key, record)
                 ProbeOutcome.Done(key, record, fromCache = false)
             } finally {
@@ -100,36 +108,50 @@ class SpeedProbe(context: Context) {
         }
     }
 
+    private sealed interface Measured {
+        data class Record(val record: ProbeRecord) : Measured
+        /** The app left the screen during the pass: the reading is discarded, not stored. */
+        data object Backgrounded : Measured
+        data object Failed : Measured
+    }
+
     private suspend fun measure(
         lib: WhisperLib, samples: FloatArray, clipMs: Long, decoderLanguage: String, threads: Int, availBytes: Long, thermal: Int
-    ): ProbeRecord? = coroutineScope {
-        // A watchdog stops a hopelessly slow phone instead of making the user wait: its answer is "Background".
-        val watchdog: Job = launch {
-            delay(SpeedPolicy.PROBE_TIMEOUT_MS)
-            lib.requestAbort()
-        }
+    ): Measured = coroutineScope {
         val t0 = SystemClock.elapsedRealtime()
+        val leftScreen = java.util.concurrent.atomic.AtomicBoolean(false)
+        // A watchdog stops a hopelessly slow phone instead of making the user wait (its answer is "Background"), and a pass the user
+        // walked away from, which the system would have slowed down.
+        val watchdog: Job = launch {
+            while (true) {
+                delay(250)
+                if (!AppForeground.isForeground) { leftScreen.set(true); lib.requestAbort(); break }
+                if (SystemClock.elapsedRealtime() - t0 >= SpeedPolicy.PROBE_TIMEOUT_MS) { lib.requestAbort(); break }
+            }
+        }
         try {
             lib.transcribe(samples, decoderLanguage, retriesOff = true, threads = threads)
         } catch (e: WhisperLib.AbortedException) {
+            if (leftScreen.get()) return@coroutineScope Measured.Backgrounded
             val wall = SystemClock.elapsedRealtime() - t0
-            return@coroutineScope ProbeRecord(
+            return@coroutineScope Measured.Record(ProbeRecord(
                 rtf = null, timedOut = true, rtfAtLeast = (wall.toDouble() / clipMs).coerceAtLeast(SpeedPolicy.INSTANT_MAX_RTF + 0.01),
                 measuredAtMs = System.currentTimeMillis(), availBytesAtProbe = availBytes, thermalAtProbe = thermal,
                 clipAudioMs = clipMs, processingMs = wall
-            )
+            ))
         } finally {
             watchdog.cancel()
         }
+        if (leftScreen.get() || !AppForeground.isForeground) return@coroutineScope Measured.Backgrounded
         val wall = SystemClock.elapsedRealtime() - t0
-        val timings = lib.lastTimings() ?: return@coroutineScope null
+        val timings = lib.lastTimings() ?: return@coroutineScope Measured.Failed
         val decodeMs = (wall - timings.encodeMsPerWindow).coerceAtLeast(0.0)
         val measurement = ProbeMeasurement(clipMs, timings.encodeMsPerWindow, decodeMs, timings.tokens, wall)
-        val rtf = SpeedPolicy.projectedRtf(measurement) ?: return@coroutineScope null
-        ProbeRecord(
+        val rtf = SpeedPolicy.projectedRtf(measurement) ?: return@coroutineScope Measured.Failed
+        Measured.Record(ProbeRecord(
             rtf = rtf, timedOut = false, rtfAtLeast = null, measuredAtMs = System.currentTimeMillis(),
             availBytesAtProbe = availBytes, thermalAtProbe = thermal, clipAudioMs = clipMs, processingMs = wall,
             encodeMsPerWindow = timings.encodeMsPerWindow, decodeMs = decodeMs, tokens = timings.tokens
-        )
+        ))
     }
 }

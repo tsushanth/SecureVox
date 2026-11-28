@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">खाली स्टोरेज का इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
     <string name="speed_queued_saver">बैटरी सेवर बंद होने तक इंतज़ार कर रहा है, फिर बैकग्राउंड में चलेगा</string>
     <string name="speed_queued_behind">कतार में: अन्य नोट्स पूरे होने के बाद बैकग्राउंड में चलेगा</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">स्पीड टेस्ट अभी नहीं चल सका। यह बाद में फिर से कोशिश करेगा।</string>
+    <string name="speed_test_saver">बैटरी सेवर चालू है, इसलिए स्पीड टेस्ट रुका हुआ है।</string>
 </resources>

@@ -446,4 +446,7 @@
     <string name="speed_queued_storage">Hihintayin ang libreng storage space, pagkatapos ay tatakbo sa background</string>
     <string name="speed_queued_saver">Hihintayin na mapatay ang battery saver, pagkatapos ay tatakbo sa background</string>
     <string name="speed_queued_behind">Nahihintay: tatakbo sa background pagkatapos matapos ang iba pang mga tala</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Hindi ma-run ang speed test ngayon. Susubukan ulit mamaya.</string>
+    <string name="speed_test_saver">Naka-on ang battery saver, kaya naghihintay ang speed test.</string>
 </resources>

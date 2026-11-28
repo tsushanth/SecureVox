@@ -44,6 +44,12 @@ object SpeedAdvisor {
         return if (choice == ModeChoice.AUTO) SpeedPolicy.autoMode(rtf, lowRam) else SpeedPolicy.decide(rtf, lowRam, choice)
     }
 
+    /** Whether live captions should start for a recording in [language] with the caption [model]. Reads storage: call off the main thread. */
+    fun liveCaptionsAllowed(context: Context, model: WhisperModel, language: WhisperLanguage): Boolean =
+        LiveCaptionPolicy.allowed(
+            SpeedPrefs.choice(context), probedRtf(context, model, language), SpeedProbe.isLowRamDevice(context), ModelGate.isHeld
+        )
+
     /** What to promise for a Background job of [audioMs]: a real finished run of this model if there is one, else the probe. */
     fun expectedRtf(context: Context, model: WhisperModel, language: WhisperLanguage): Double? =
         TranscriptionSpeedStore.get(context, model.fileName)?.toDouble() ?: probedRtf(context, model, language)

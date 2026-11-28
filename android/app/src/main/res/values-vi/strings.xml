@@ -445,4 +445,7 @@
     <string name="speed_queued_storage">Chờ đủ dung lượng trống, sau đó chạy ngầm</string>
     <string name="speed_queued_saver">Chờ tắt chế độ tiết kiệm pin, sau đó chạy ngầm</string>
     <string name="speed_queued_behind">Đang chờ: sẽ chạy ngầm sau khi các ghi âm khác hoàn tất</string>
+    <!-- Speed test messages. Machine-written; needs native review. -->
+    <string name="speed_test_failed">Không thể chạy kiểm tra tốc độ ngay lúc này. Ứng dụng sẽ thử lại sau.</string>
+    <string name="speed_test_saver">Chế độ tiết kiệm pin đang bật, nên kiểm tra tốc độ phải chờ.</string>
 </resources>

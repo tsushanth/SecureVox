@@ -40,6 +40,7 @@ class SecureVoxApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        com.securevox.app.speed.AppForeground.register(this)
         // On-phone usage ledger (Tier A): counts of setup and usage steps, shown under Settings > On this phone.
         // Local only: no network, nothing leaves the phone unless the user attaches it to a problem report.
         FunnelHolder.install(FunnelLedger(PrefsLedgerStore(this), System::currentTimeMillis))
