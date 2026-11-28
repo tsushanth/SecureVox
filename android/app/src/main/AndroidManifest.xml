@@ -81,14 +81,14 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- WorkManager's own service that backs setForeground() calls — must declare the same
-             foregroundServiceType TranscriptionWorker passes to ForegroundInfo, or lint (and the
-             OS) reject the promotion. -->
         <!-- Cancel button of the transcription notifications. Not exported: only this app's own PendingIntent can reach it. -->
         <receiver
             android:name=".speed.JobControlReceiver"
             android:exported="false" />
 
+        <!-- WorkManager's own service that backs setForeground() calls — must declare the same
+             foregroundServiceType TranscriptionWorker passes to ForegroundInfo, or lint (and the
+             OS) reject the promotion. -->
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"

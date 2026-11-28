@@ -45,12 +45,12 @@ object JobNotifications {
             .setAction(IncomingActions.ACTION_OPEN_RECORDING)
             .putExtra(IncomingActions.EXTRA_RECORDING_ID, recordingId)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        return PendingIntent.getActivity(context, 30_000 + (recordingId.hashCode() and 0xFFF), open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        return PendingIntent.getActivity(context, "open:$recordingId".hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
     private fun cancelIntent(context: Context, recordingId: String): PendingIntent {
         val intent = Intent(context, JobControlReceiver::class.java).setAction(ACTION_CANCEL).putExtra(IncomingActions.EXTRA_RECORDING_ID, recordingId)
-        return PendingIntent.getBroadcast(context, 31_000 + (recordingId.hashCode() and 0xFFF), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        return PendingIntent.getBroadcast(context, "cancel:$recordingId".hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
     /** The progress notification. [etaMinutes] null shows percent only; [note] is a one-line explanation (for example the mode switch). */
