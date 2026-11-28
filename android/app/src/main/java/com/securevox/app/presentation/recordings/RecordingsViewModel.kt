@@ -302,7 +302,7 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
             // Captions are only worth having when this phone keeps up with real time, and a second speech model must not be
             // loaded next to a background job's: on a phone the speed test put in Background mode, captions stay off.
             val captionLanguage = WhisperLanguage.fromCode(getSelectedLanguageCode())
-            val tooSlowOrBusy = com.securevox.app.speed.JobStore(getApplication()).anyRunning() ||
+            val tooSlowOrBusy = com.securevox.app.speed.ModelGate.isHeld ||
                 (com.securevox.app.speed.SpeedPrefs.choice(getApplication()) == com.securevox.app.speed.ModeChoice.AUTO &&
                     com.securevox.app.speed.SpeedAdvisor.modeFor(getApplication(), model, captionLanguage) == com.securevox.app.speed.TranscriptionMode.BACKGROUND)
             if (tooSlowOrBusy) {

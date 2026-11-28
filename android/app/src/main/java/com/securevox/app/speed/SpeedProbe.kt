@@ -15,7 +15,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.concurrent.atomic.AtomicBoolean
 
 /** Why a probe did not run. None of these is an error: the app just keeps (or chooses) Background and retries later. */
 enum class ProbeSkip { MODEL_MISSING, BUSY, TOO_HOT, LOW_MEMORY, NO_CLIP, FAILED }
@@ -36,8 +35,6 @@ class SpeedProbe(context: Context) {
     private val app = context.applicationContext
 
     companion object {
-        private val running = AtomicBoolean(false)
-
         fun keyFor(context: Context, model: WhisperModel, clipId: String, threads: Int): ProbeKey {
             val app = context.applicationContext
             val soc = if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL.isNotBlank() && Build.SOC_MODEL != "unknown") Build.SOC_MODEL else Build.HARDWARE
@@ -75,7 +72,7 @@ class SpeedProbe(context: Context) {
         val modelManager = SecureVoxApp.instance.modelManager
         if (!modelManager.isModelDownloaded(model)) return@withContext ProbeOutcome.Skipped(ProbeSkip.MODEL_MISSING)
         // One speech model in memory at a time on small phones: not while a job runs, and not twice at once.
-        if (JobStore(app).anyRunning() || !running.compareAndSet(false, true)) return@withContext ProbeOutcome.Skipped(ProbeSkip.BUSY)
+        if (!ModelGate.tryLock(this@SpeedProbe)) return@withContext ProbeOutcome.Skipped(ProbeSkip.BUSY)
         try {
             val thermal = DeviceConditions.thermalStatus(app)
             when (ProbeGuard.check(model, mem.availBytes, mem.thresholdBytes, mem.lowMemory, thermal)) {
@@ -99,7 +96,7 @@ class SpeedProbe(context: Context) {
                 lib.release()
             }
         } finally {
-            running.set(false)
+            ModelGate.unlock(this@SpeedProbe)
         }
     }
 

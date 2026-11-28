@@ -38,6 +38,7 @@ import com.securevox.app.speed.JobMachine
 import com.securevox.app.speed.JobNotifications
 import com.securevox.app.speed.JobState
 import com.securevox.app.speed.JobStore
+import com.securevox.app.speed.ModelGate
 import com.securevox.app.speed.PaceEvent
 import com.securevox.app.speed.PaceMonitor
 import com.securevox.app.speed.PauseReason
@@ -199,6 +200,7 @@ class TranscriptionWorker(
         // Speech engine for this recording (engines package); closed in the finally below.
         var engine: TranscriptionEngine? = null
         var whisperLibForAbort: WhisperLib? = null
+        var gateHeld = false
 
         // Waiting for the charger, low battery, battery saver or low storage: do not even load the model.
         if (mode == TranscriptionMode.BACKGROUND && job != null) {
@@ -242,6 +244,10 @@ class TranscriptionWorker(
                 if (generation != Generations.NONE) jobStore.finish(recordingId, generation)
                 return@withContext failedResult()
             }
+
+            // One speech model in memory at a time (the probe and other notes included): wait here for our turn.
+            ModelGate.lock(this@TranscriptionWorker)
+            gateHeld = true
 
             val whisperLib = WhisperLib(applicationContext)
             whisperLibForAbort = whisperLib
@@ -568,6 +574,7 @@ class TranscriptionWorker(
             // The speech model (hundreds of MB) must not outlive a paused, stopped or failed run: a worker that
             // is retried later loads its own. Idempotent: the success path has already released it.
             whisperLibForAbort?.release()
+            if (gateHeld) ModelGate.unlock(this@TranscriptionWorker)
         }
     }
 
