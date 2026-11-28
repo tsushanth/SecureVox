@@ -423,7 +423,7 @@
     <string name="speed_retries">ลองใหม่ในส่วนที่ไม่ชัดเจน</string>
     <string name="speed_retries_sub">ช้าลง แต่ช่วยลดคำที่หายไปหรือซ้ำกัน ส่วนใหญ่ในภาษาฮินดี ปิดเพื่อประหยัดเวลา</string>
     <string name="speed_short_chunks">แบ่งเป็นช่วงสั้นลง (15 วินาที)</string>
-    <string name="speed_short_chunks_sub" formatted="false">เร็วขึ้นประมาณ 20% บนโทรศัพท์บางเครื่อง ยังไม่มีการวัดความแม่นยำ</string>
+    <string name="speed_short_chunks_sub" formatted="false">เร็วขึ้นประมาณ 20% บนโทรศัพท์บางเครื่อง อาจลดความแม่นยำ</string>
     <string name="speed_build_fast">ใช้รุ่นที่เร็วกว่าสำหรับโปรเซสเซอร์ของโทรศัพท์เครื่องนี้</string>
     <string name="speed_build_standard">ใช้รุ่นมาตรฐาน</string>
     <string name="speed_queued_eta">ทำงานในพื้นหลัง ประมาณ %1$d นาที</string>

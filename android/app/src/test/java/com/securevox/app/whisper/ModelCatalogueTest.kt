@@ -78,7 +78,9 @@ class ModelCatalogueTest {
         val big = FirstRunModel.offerFor(WhisperLanguage.HINDI, 8_000_000_000L)
         assertEquals(WhisperModel.SMALL, big.suggested)
         ModelCatalogue.override(ModelCatalogue.Config(false, ""))
-        assertEquals(WhisperModel.SMALL, FirstRunModel.offerFor(WhisperLanguage.HINDI, 1_800_000_000L).suggested)
+        // Off: no compact model, and Small would likely run out of memory on 1.8e9 bytes, so the quick Tiny stays preselected.
+        assertEquals(WhisperModel.TINY, FirstRunModel.offerFor(WhisperLanguage.HINDI, 1_800_000_000L).suggested)
+        assertEquals(WhisperModel.SMALL, FirstRunModel.offerFor(WhisperLanguage.HINDI, 8_000_000_000L).suggested)
     }
 
     @Test

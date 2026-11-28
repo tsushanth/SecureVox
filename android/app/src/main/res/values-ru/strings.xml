@@ -426,7 +426,7 @@
     <string name="speed_retries">Повторять нечёткие фрагменты</string>
     <string name="speed_retries_sub">Медленнее, но без пропущенных и повторяющихся слов, в основном на хинди. Отключите, чтобы сэкономить время.</string>
     <string name="speed_short_chunks">Более короткие фрагменты (15 с)</string>
-    <string name="speed_short_chunks_sub" formatted="false">На некоторых телефонах быстрее примерно на 20%. Точность пока не измерена.</string>
+    <string name="speed_short_chunks_sub" formatted="false">На некоторых телефонах быстрее примерно на 20%. Может снизить точность.</string>
     <string name="speed_build_fast">Используется более быстрая сборка для процессора этого телефона.</string>
     <string name="speed_build_standard">Используется стандартная сборка.</string>
     <string name="speed_queued_eta">Выполняется в фоне, около %1$d мин</string>

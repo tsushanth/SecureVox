@@ -424,7 +424,7 @@
     <string name="speed_retries">Unklare Stellen wiederholen</string>
     <string name="speed_retries_sub">Langsamer, aber vermeidet ausgelassene und wiederholte Wörter, vor allem im Hindi. Zum Zeitsparen ausschalten.</string>
     <string name="speed_short_chunks">Kürzere Abschnitte (15 s)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Auf manchen Geräten etwa 20 % schneller. Genauigkeit noch nicht gemessen.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Auf manchen Geräten etwa 20 % schneller. Kann die Genauigkeit verringern.</string>
     <string name="speed_build_fast">Verwendet die schnellere Version für den Prozessor dieses Geräts.</string>
     <string name="speed_build_standard">Verwendet die Standardversion.</string>
     <string name="speed_queued_eta">Läuft im Hintergrund, etwa %1$d Min.</string>

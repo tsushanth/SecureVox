@@ -423,7 +423,7 @@
     <string name="speed_retries">不明瞭な部分を再試行</string>
     <string name="speed_retries_sub">速度は落ちますが、主にヒンディー語での単語の欠落や繰り返しを防げます。時間を節約するにはオフにしてください。</string>
     <string name="speed_short_chunks">短い区切り（15秒）</string>
-    <string name="speed_short_chunks_sub" formatted="false">一部の端末では約20%高速です。精度はまだ測定していません。</string>
+    <string name="speed_short_chunks_sub" formatted="false">一部の端末では約20%高速です。精度が下がることがあります。</string>
     <string name="speed_build_fast">この端末のプロセッサ向けの高速版を使用しています。</string>
     <string name="speed_build_standard">標準版を使用しています。</string>
     <string name="speed_queued_eta">バックグラウンドで実行中、約%1$d分</string>

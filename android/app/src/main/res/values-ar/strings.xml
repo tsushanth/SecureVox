@@ -428,7 +428,7 @@
     <string name="speed_retries">إعادة محاولة الأجزاء غير الواضحة</string>
     <string name="speed_retries_sub">أبطأ، لكنه يتجنب حذف وتكرار الكلمات، خصوصًا في اللغة الهندية. أوقف هذا الخيار لتوفير الوقت.</string>
     <string name="speed_short_chunks">أجزاء أقصر (15 ثانية)</string>
-    <string name="speed_short_chunks_sub" formatted="false">أسرع بنحو 20% على بعض الهواتف. لم تُقاس الدقة بعد.</string>
+    <string name="speed_short_chunks_sub" formatted="false">أسرع بنحو 20% على بعض الهواتف. قد تقل الدقة.</string>
     <string name="speed_build_fast">يتم استخدام الإصدار الأسرع المناسب لمعالج هذا الهاتف.</string>
     <string name="speed_build_standard">يتم استخدام الإصدار العادي.</string>
     <string name="speed_queued_eta">يعمل في الخلفية، حوالي %1$d دقيقة</string>

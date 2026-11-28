@@ -400,7 +400,7 @@
     <string name="speed_retries">Nem tiszta részek újrapróbálása</string>
     <string name="speed_retries_sub">Lassabb, de elkerüli a kihagyott és ismételt szavakat, főleg hindi nyelven. Kapcsold ki az idő megspórolásáért.</string>
     <string name="speed_short_chunks">Rövidebb részek (15 s)</string>
-    <string name="speed_short_chunks_sub" formatted="false">Egyes telefonokon kb. 20% gyorsabb. A pontosságot még nem mértük.</string>
+    <string name="speed_short_chunks_sub" formatted="false">Egyes telefonokon kb. 20% gyorsabb. Csökkentheti a pontosságot.</string>
     <string name="speed_build_fast">A gyorsabb build használata ennek a telefonnak a processzorához.</string>
     <string name="speed_build_standard">A szabványos build használata.</string>
     <string name="speed_queued_eta">Háttérben fut, kb. %1$d perc</string>
