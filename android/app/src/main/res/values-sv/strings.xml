@@ -383,15 +383,15 @@
     <string name="speed_title">Hur anteckningar transkriberas</string>
     <string name="speed_mode_auto">Automatisk (rekommenderas)</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Vi testar din telefon och väljer det bästa alternativet åt dig.</string>
-    <string name="speed_mode_instant_desc">Liveundertexter kan visas medan du spelar in. Transkriberingen fortsätter även när batteriet är lågt eller batterisparläget är på. Hinner den inte med ljudet byter den själv till ”Batterisnål”.</string>
-    <string name="speed_mode_background_desc">Inga liveundertexter medan du spelar in. Pausar när batteriet är lågt eller batterisparläget är på och fortsätter sedan. En avisering visar förloppet.</string>
+    <string name="speed_mode_auto_desc">Vi testar din telefon och väljer åt dig: liveundertexter på en telefon som hänger med, inga på en långsammare.</string>
+    <string name="speed_mode_instant_desc">Liveundertexter kan visas medan du spelar in. Transkriberingen fortsätter även när batteriet är lågt eller batterisparläget är på. Hinner den inte med ljudet byter den själv till ”Utan liveundertexter”.</string>
+    <string name="speed_mode_background_desc">Inga liveundertexter medan du spelar in. Pausar när batteriet är lågt eller batterisparläget är på, om inte telefonen laddas, och fortsätter sedan. En avisering visar förloppet.</string>
     <string name="speed_either_way">I båda fallen fortsätter transkriberingen om du lämnar appen eller låser skärmen, och återupptas där den slutade om något avbryter den.</string>
     <string name="speed_card_slow_title">10 minuters ljud tar cirka %1$d minuter på den här telefonen, vilket du än väljer.</string>
-    <string name="speed_card_slow_body">Vi valde ”Batterisnål” åt dig. Välj ”Liveundertexter” om du vill ha undertexter medan du spelar in.</string>
-    <string name="speed_options_title">Alternativ för anteckningar i ”Batterisnål”</string>
-    <string name="speed_mode_instant">Liveundertexter</string>
-    <string name="speed_mode_background">Batterisnål</string>
+    <string name="speed_card_slow_body">Den här telefonen är långsam, så vi valde ”Utan liveundertexter” åt dig. Välj ”Med liveundertexter” om du vill ha undertexter medan du spelar in.</string>
+    <string name="speed_options_title">Alternativ för anteckningar i ”Utan liveundertexter”</string>
+    <string name="speed_mode_instant">Med liveundertexter</string>
+    <string name="speed_mode_background">Utan liveundertexter</string>
     <string name="speed_card_checking">Kontrollerar hur snabb den här telefonen är…</string>
     <string name="speed_result">Senaste test: %1$s sekunders arbete för varje sekund ljud (%2$s-modell)</string>
     <string name="speed_result_none">Hastighet inte testad än</string>
@@ -400,7 +400,7 @@
     <string name="speed_test_memory">Inte nog ledigt minne för att testa just nu.</string>
     <string name="speed_test_busy">En transkribering pågår. Testa igen när den är klar.</string>
     <string name="speed_only_charging">Endast vid laddning</string>
-    <string name="speed_only_charging_sub">Anteckningar i ”Batterisnål” väntar tills telefonen sitter i laddaren.</string>
+    <string name="speed_only_charging_sub">Anteckningar i ”Utan liveundertexter” väntar tills telefonen sitter i laddaren.</string>
     <string name="speed_retries">Försök igen med otydliga delar</string>
     <string name="speed_retries_sub">Långsammare, men undviker tappade och upprepade ord, främst på hindi. Stäng av för att spara tid.</string>
     <string name="speed_short_chunks">Kortare bitar (15 s)</string>
@@ -416,7 +416,7 @@
     <string name="notif_bg_paused_battery">Pausad: batteriet är lågt</string>
     <string name="notif_bg_paused_saver">Pausad: batterisparläge är på</string>
     <string name="notif_bg_paused_storage">Pausad: lagringsutrymmet är nästan fullt</string>
-    <string name="notif_bg_switched">Den här telefonen hinner inte med ljudet, så den här anteckningen bytte till ”Batterisnål”: den pausar när batteriet är lågt och fortsätter senare.</string>
+    <string name="notif_bg_switched">Den här telefonen hinner inte med ljudet, så den här anteckningen pausar nu när batteriet är lågt och fortsätter senare.</string>
     <string name="model_desc_tiny_hi">Liten hindi-modell för telefoner med lite minne</string>
     <string name="model_accuracy_hindi_only">Endast hindi</string>
     <string name="model_speed_tiny_hi">Cirka 1x realtid på en budgettelefon</string>

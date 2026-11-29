@@ -415,15 +415,15 @@
     <string name="speed_title">How to transcribe</string>
     <string name="speed_mode_auto">Automatic (recommended)</string>
     <!-- What each choice really does, in plain words (checked against the code; see docs/background-transcription.md). -->
-    <string name="speed_mode_auto_desc">We test your phone and choose the best option for you.</string>
-    <string name="speed_mode_instant_desc">Live captions can appear while you record. Keeps transcribing even when the battery is low or battery saver is on. If it cannot keep up with the audio, it switches to Battery-friendly by itself.</string>
-    <string name="speed_mode_background_desc">No live captions while you record. Pauses when the battery is low or battery saver is on, then carries on. A notification shows progress.</string>
+    <string name="speed_mode_auto_desc">We test your phone and choose for you: live captions on a phone that keeps up, none on a slower one.</string>
+    <string name="speed_mode_instant_desc">Live captions can appear while you record. Keeps transcribing even when the battery is low or battery saver is on. If it cannot keep up with the audio, it switches to “Without live captions” by itself.</string>
+    <string name="speed_mode_background_desc">No live captions while you record. Pauses when the battery is low or battery saver is on, unless the phone is charging, then carries on. A notification shows progress.</string>
     <string name="speed_either_way">Either way, transcribing keeps going if you leave the app or lock the screen, and picks up where it stopped if something interrupts it.</string>
     <string name="speed_card_slow_title">10 minutes of audio takes about %1$d minutes on this phone, whichever you choose.</string>
-    <string name="speed_card_slow_body">We chose Battery-friendly for you. Choose Live captions if you want captions while you record.</string>
-    <string name="speed_options_title">Options for Battery-friendly notes</string>
-    <string name="speed_mode_instant">Live captions</string>
-    <string name="speed_mode_background">Battery-friendly</string>
+    <string name="speed_card_slow_body">This phone is slow, so we chose “Without live captions” for you. Choose “With live captions” if you want captions while you record.</string>
+    <string name="speed_options_title">Options for notes without live captions</string>
+    <string name="speed_mode_instant">With live captions</string>
+    <string name="speed_mode_background">Without live captions</string>
     <string name="speed_card_checking">Checking how fast this phone is…</string>
     <string name="speed_result">Last test: %1$s seconds of work for each second of audio (%2$s model)</string>
     <string name="speed_result_none">Speed not tested yet</string>
@@ -432,7 +432,7 @@
     <string name="speed_test_memory">Not enough free memory to test right now.</string>
     <string name="speed_test_busy">A transcription is running. Test again when it finishes.</string>
     <string name="speed_only_charging">Only while charging</string>
-    <string name="speed_only_charging_sub">Battery-friendly notes wait until the phone is plugged in.</string>
+    <string name="speed_only_charging_sub">Notes without live captions wait until the phone is plugged in.</string>
     <string name="speed_retries">Retry unclear parts</string>
     <string name="speed_retries_sub">Slower, but avoids dropped and repeated words, mostly in Hindi. Switch off to save time.</string>
     <string name="speed_short_chunks">Shorter pieces (15 s)</string>
@@ -448,7 +448,7 @@
     <string name="notif_bg_paused_battery">Paused: battery is low</string>
     <string name="notif_bg_paused_saver">Paused: battery saver is on</string>
     <string name="notif_bg_paused_storage">Paused: storage is almost full</string>
-    <string name="notif_bg_switched">This phone cannot keep up with the audio, so this note switched to Battery-friendly: it pauses when the battery is low and carries on later.</string>
+    <string name="notif_bg_switched">This phone cannot keep up with the audio, so this note now pauses when the battery is low and carries on later.</string>
     <string name="model_desc_tiny_hi">Small Hindi-only model for phones with little memory</string>
     <string name="model_accuracy_hindi_only">Hindi only</string>
     <string name="model_speed_tiny_hi">About 1x real time on a budget phone</string>

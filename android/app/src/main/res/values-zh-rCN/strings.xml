@@ -406,15 +406,15 @@
     <string name="speed_title">转录方式</string>
     <string name="speed_mode_auto">自动（推荐）</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">我们会测试您的手机，并为您选择最合适的选项。</string>
-    <string name="speed_mode_instant_desc">录音时可以显示实时字幕。即使电量偏低或开启省电模式，也会继续转录。如果跟不上音频，会自动切换为“省电模式”。</string>
-    <string name="speed_mode_background_desc">录音时不显示实时字幕。电量偏低或开启省电模式时会暂停，之后再继续。通知会显示进度。</string>
+    <string name="speed_mode_auto_desc">我们会测试您的手机并为您选择：跟得上的手机有实时字幕，较慢的手机则没有。</string>
+    <string name="speed_mode_instant_desc">录音时可以显示实时字幕。即使电量偏低或开启不含实时字幕，也会继续转录。如果跟不上音频，会自动切换为“不含实时字幕”。</string>
+    <string name="speed_mode_background_desc">录音时不显示实时字幕。电量偏低或开启省电模式时会暂停（充电时除外），之后再继续。通知会显示进度。</string>
     <string name="speed_either_way">无论选哪一种，离开应用或锁定屏幕后转录都会继续，被中断后也会从停止的地方接着做。</string>
     <string name="speed_card_slow_title">在这台手机上，10 分钟的音频约需 %1$d 分钟，无论您选哪一种。</string>
-    <string name="speed_card_slow_body">我们已为您选择“省电模式”。如果想在录音时看到字幕，请选“实时字幕”。</string>
-    <string name="speed_options_title">“省电模式”笔记的选项</string>
-    <string name="speed_mode_instant">实时字幕</string>
-    <string name="speed_mode_background">省电模式</string>
+    <string name="speed_card_slow_body">这台手机较慢，因此我们为您选择“不含实时字幕”。如果想在录音时看到字幕，请选“含实时字幕”。</string>
+    <string name="speed_options_title">“不含实时字幕”笔记的选项</string>
+    <string name="speed_mode_instant">含实时字幕</string>
+    <string name="speed_mode_background">不含实时字幕</string>
     <string name="speed_card_checking">正在检测这台手机的速度…</string>
     <string name="speed_result">上次测试：每 1 秒音频需处理 %1$s 秒（%2$s 模型）</string>
     <string name="speed_result_none">尚未测试速度</string>
@@ -423,7 +423,7 @@
     <string name="speed_test_memory">当前可用内存不足，无法测试。</string>
     <string name="speed_test_busy">正在进行转录。完成后再试一次。</string>
     <string name="speed_only_charging">仅在充电时</string>
-    <string name="speed_only_charging_sub">“省电模式”笔记会等到手机接上电源才开始。</string>
+    <string name="speed_only_charging_sub">“不含实时字幕”笔记会等到手机接上电源才开始。</string>
     <string name="speed_retries">重试不清晰的部分</string>
     <string name="speed_retries_sub">较慢，但能避免丢词和重复词，主要针对印地语。关闭可节省时间。</string>
     <string name="speed_short_chunks">更短片段（15 秒）</string>
@@ -439,7 +439,7 @@
     <string name="notif_bg_paused_battery">已暂停：电量过低</string>
     <string name="notif_bg_paused_saver">已暂停：省电模式已开启</string>
     <string name="notif_bg_paused_storage">已暂停：存储空间即将用尽</string>
-    <string name="notif_bg_switched">这台手机跟不上音频速度，因此这条笔记已切换为“省电模式”：电量偏低时会暂停，之后再继续。</string>
+    <string name="notif_bg_switched">这台手机跟不上音频速度，因此这条笔记现在会在电量偏低时暂停，之后再继续。</string>
     <string name="model_desc_tiny_hi">适用于内存较小手机的印地语专用小型模型</string>
     <string name="model_accuracy_hindi_only">仅支持印地语</string>
     <string name="model_speed_tiny_hi">在入门级手机上约为 1x 实时速度</string>

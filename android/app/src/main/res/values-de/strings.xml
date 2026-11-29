@@ -407,15 +407,15 @@
     <string name="speed_title">So wird transkribiert</string>
     <string name="speed_mode_auto">Automatisch (empfohlen)</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Wir testen Ihr Gerät und wählen die beste Option für Sie aus.</string>
-    <string name="speed_mode_instant_desc">Während der Aufnahme können Live-Untertitel erscheinen. Die Transkription läuft auch bei niedrigem Akkustand oder aktivem Energiesparmodus weiter. Kommt sie mit dem Audio nicht mit, wechselt sie von selbst zu „Akkuschonend“.</string>
-    <string name="speed_mode_background_desc">Keine Live-Untertitel während der Aufnahme. Pausiert bei niedrigem Akkustand oder aktivem Energiesparmodus und macht danach weiter. Eine Benachrichtigung zeigt den Fortschritt.</string>
+    <string name="speed_mode_auto_desc">Wir testen Ihr Gerät und wählen für Sie: Live-Untertitel auf einem Gerät, das mithält, keine auf einem langsameren.</string>
+    <string name="speed_mode_instant_desc">Während der Aufnahme können Live-Untertitel erscheinen. Die Transkription läuft auch bei niedrigem Akkustand oder aktivem Energiesparmodus weiter. Kommt sie mit dem Audio nicht mit, wechselt sie von selbst zu „Ohne Live-Untertitel“.</string>
+    <string name="speed_mode_background_desc">Keine Live-Untertitel während der Aufnahme. Pausiert bei niedrigem Akkustand oder aktivem Energiesparmodus, außer das Gerät lädt, und macht danach weiter. Eine Benachrichtigung zeigt den Fortschritt.</string>
     <string name="speed_either_way">In beiden Fällen läuft die Transkription weiter, wenn Sie die App verlassen oder den Bildschirm sperren, und macht nach einer Unterbrechung dort weiter, wo sie stehen geblieben ist.</string>
     <string name="speed_card_slow_title">10 Minuten Audio brauchen auf diesem Gerät etwa %1$d Minuten, egal was Sie wählen.</string>
-    <string name="speed_card_slow_body">Wir haben „Akkuschonend“ für Sie gewählt. Wählen Sie „Live-Untertitel“, wenn Sie während der Aufnahme Untertitel möchten.</string>
-    <string name="speed_options_title">Optionen für Notizen im Modus „Akkuschonend“</string>
-    <string name="speed_mode_instant">Live-Untertitel</string>
-    <string name="speed_mode_background">Akkuschonend</string>
+    <string name="speed_card_slow_body">Dieses Gerät ist langsam, daher haben wir „Ohne Live-Untertitel“ für Sie gewählt. Wählen Sie „Mit Live-Untertiteln“, wenn Sie während der Aufnahme Untertitel möchten.</string>
+    <string name="speed_options_title">Optionen für Notizen im Modus „Ohne Live-Untertitel“</string>
+    <string name="speed_mode_instant">Mit Live-Untertiteln</string>
+    <string name="speed_mode_background">Ohne Live-Untertitel</string>
     <string name="speed_card_checking">Es wird geprüft, wie schnell dieses Gerät ist…</string>
     <string name="speed_result">Letzter Test: %1$s Sekunden Arbeit pro Sekunde Audio (Modell %2$s)</string>
     <string name="speed_result_none">Geschwindigkeit noch nicht getestet</string>
@@ -424,7 +424,7 @@
     <string name="speed_test_memory">Nicht genug freier Speicher, um jetzt zu testen.</string>
     <string name="speed_test_busy">Eine Transkription läuft gerade. Teste erneut, wenn sie abgeschlossen ist.</string>
     <string name="speed_only_charging">Nur beim Aufladen</string>
-    <string name="speed_only_charging_sub">Notizen im Modus „Akkuschonend“ warten, bis das Gerät am Ladegerät hängt.</string>
+    <string name="speed_only_charging_sub">Notizen im Modus „Ohne Live-Untertitel“ warten, bis das Gerät am Ladegerät hängt.</string>
     <string name="speed_retries">Unklare Stellen wiederholen</string>
     <string name="speed_retries_sub">Langsamer, aber vermeidet ausgelassene und wiederholte Wörter, vor allem im Hindi. Zum Zeitsparen ausschalten.</string>
     <string name="speed_short_chunks">Kürzere Abschnitte (15 s)</string>
@@ -440,7 +440,7 @@
     <string name="notif_bg_paused_battery">Pausiert: Akku ist schwach</string>
     <string name="notif_bg_paused_saver">Pausiert: Energiesparmodus ist aktiv</string>
     <string name="notif_bg_paused_storage">Pausiert: Speicher ist fast voll</string>
-    <string name="notif_bg_switched">Dieses Gerät kommt mit dem Audio nicht mit, daher wurde diese Notiz auf „Akkuschonend“ umgestellt: Sie pausiert bei niedrigem Akkustand und macht später weiter.</string>
+    <string name="notif_bg_switched">Dieses Gerät kommt mit dem Audio nicht mit, daher pausiert diese Notiz nun bei niedrigem Akkustand und macht später weiter.</string>
     <string name="model_desc_tiny_hi">Kleines Modell nur für Hindi, für Geräte mit wenig Speicher</string>
     <string name="model_accuracy_hindi_only">Nur Hindi</string>
     <string name="model_speed_tiny_hi">Etwa 1x Echtzeit auf einem Einsteigergerät</string>

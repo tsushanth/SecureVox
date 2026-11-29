@@ -385,15 +385,15 @@
     <string name="speed_title">Як транскрибувати</string>
     <string name="speed_mode_auto">Автоматично (рекомендовано)</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Ми перевіримо ваш телефон і виберемо найкращий варіант.</string>
-    <string name="speed_mode_instant_desc">Під час запису можуть з’являтися живі субтитри. Транскрибування триває, навіть якщо заряд низький або ввімкнено режим енергозбереження. Якщо воно не встигає за звуком, то саме перемикається на «Економія заряду».</string>
-    <string name="speed_mode_background_desc">Без живих субтитрів під час запису. Призупиняється, коли заряд низький або ввімкнено енергозбереження, а потім продовжується. Сповіщення показує перебіг.</string>
+    <string name="speed_mode_auto_desc">Ми перевіримо ваш телефон і виберемо за вас: живі субтитри на телефоні, який встигає, і без них на повільнішому.</string>
+    <string name="speed_mode_instant_desc">Під час запису можуть з’являтися живі субтитри. Транскрибування триває, навіть якщо заряд низький або ввімкнено режим енергозбереження. Якщо воно не встигає за звуком, то саме перемикається на «Без живих субтитрів».</string>
+    <string name="speed_mode_background_desc">Без живих субтитрів під час запису. Призупиняється, коли заряд низький або ввімкнено енергозбереження, якщо телефон не заряджається, а потім продовжується. Сповіщення показує перебіг.</string>
     <string name="speed_either_way">В обох випадках транскрибування триває, якщо вийти із застосунку або заблокувати екран, а після переривання продовжується з того місця, де зупинилося.</string>
     <string name="speed_card_slow_title">10 хвилин аудіо обробляються на цьому телефоні приблизно %1$d хв, що б ви не обрали.</string>
-    <string name="speed_card_slow_body">Ми обрали для вас «Економія заряду». Виберіть «Живі субтитри», якщо хочете бачити субтитри під час запису.</string>
-    <string name="speed_options_title">Параметри для нотаток у режимі «Економія заряду»</string>
-    <string name="speed_mode_instant">Живі субтитри</string>
-    <string name="speed_mode_background">Економія заряду</string>
+    <string name="speed_card_slow_body">Цей телефон повільний, тому ми обрали для вас «Без живих субтитрів». Виберіть «Із живими субтитрами», якщо хочете бачити субтитри під час запису.</string>
+    <string name="speed_options_title">Параметри для нотаток у режимі «Без живих субтитрів»</string>
+    <string name="speed_mode_instant">Із живими субтитрами</string>
+    <string name="speed_mode_background">Без живих субтитрів</string>
     <string name="speed_card_checking">Перевіряємо швидкість цього телефону…</string>
     <string name="speed_result">Останній тест: %1$s с роботи на кожну секунду аудіо (модель %2$s)</string>
     <string name="speed_result_none">Швидкість ще не перевірено</string>
@@ -402,7 +402,7 @@
     <string name="speed_test_memory">Недостатньо вільної пам\'яті для перевірки зараз.</string>
     <string name="speed_test_busy">Триває транскрибування. Повторіть перевірку після завершення.</string>
     <string name="speed_only_charging">Тільки під час заряджання</string>
-    <string name="speed_only_charging_sub">Нотатки в режимі «Економія заряду» чекають, доки телефон не буде підключено до зарядки.</string>
+    <string name="speed_only_charging_sub">Нотатки в режимі «Без живих субтитрів» чекають, доки телефон не буде підключено до зарядки.</string>
     <string name="speed_retries">Повторювати нечіткі частини</string>
     <string name="speed_retries_sub">Повільніше, але уникає пропущених і повторених слів, переважно в хінді. Вимкніть, щоб заощадити час.</string>
     <string name="speed_short_chunks">Коротші фрагменти (15 с)</string>
@@ -418,7 +418,7 @@
     <string name="notif_bg_paused_battery">Пауза: низький заряд батареї</string>
     <string name="notif_bg_paused_saver">Пауза: увімкнено режим заощадження заряду</string>
     <string name="notif_bg_paused_storage">Пауза: майже немає вільного місця</string>
-    <string name="notif_bg_switched">Цей телефон не встигає за звуком, тому ця нотатка перемкнулася на «Економія заряду»: вона призупиняється, коли заряд низький, і продовжується пізніше.</string>
+    <string name="notif_bg_switched">Цей телефон не встигає за звуком, тому ця нотатка тепер призупинятиметься при низькому заряді й продовжиться пізніше.</string>
     <string name="model_desc_tiny_hi">Невелика модель лише для гінді для телефонів з малим обсягом пам\'яті</string>
     <string name="model_accuracy_hindi_only">Лише гінді</string>
     <string name="model_speed_tiny_hi">Близько 1x реального часу на бюджетному телефоні</string>

@@ -68,10 +68,37 @@ class SpeedChoiceWordingTest {
     }
 
     @Test
+    fun noUserVisibleStringStillUsesTheOldBatteryFriendlyName() {
+        // "Battery-friendly" read as the system's battery saver and promised a saving nobody measured.
+        val files = listOf(File(res(), "values/strings.xml")) + locales().map { File(it, "strings.xml") }
+        for (f in files) {
+            val t = strings(f)
+            for (key in changedKeys) assertFalse("${f.parentFile.name} $key", t.getValue(key).contains("Battery-friendly", ignoreCase = true))
+        }
+        val en = strings(File(res(), "values/strings.xml"))
+        assertFalse(en.values.any { it.contains("battery-friendly", ignoreCase = true) })
+    }
+
+    @Test
+    fun theTwoLabelsDifferInEveryLocale() {
+        for (dir in locales()) {
+            val t = strings(File(dir, "strings.xml"))
+            assertTrue("${dir.name} labels", t.getValue("speed_mode_instant") != t.getValue("speed_mode_background"))
+        }
+    }
+
+    @Test
+    fun theNoCaptionsOptionSaysItDoesNotPauseWhileCharging() {
+        // JobMachine.pauseReason: low battery and battery saver pause only when the phone is not charging.
+        val en = strings(File(res(), "values/strings.xml"))
+        assertTrue(en.getValue("speed_mode_background_desc").contains("unless the phone is charging"))
+    }
+
+    @Test
     fun theTwoOptionsAreNamedForTheirConsequenceNotForSpeed() {
         val en = strings(File(res(), "values/strings.xml"))
-        assertEquals("Live captions", en["speed_mode_instant"])
-        assertEquals("Battery-friendly", en["speed_mode_background"])
+        assertEquals("With live captions", en["speed_mode_instant"])
+        assertEquals("Without live captions", en["speed_mode_background"])
         val labels = listOf("speed_mode_instant", "speed_mode_background", "speed_mode_auto").map { en.getValue(it).lowercase() }
         for (l in labels) assertFalse("a label implies a speed advantage: $l", Regex("fast|quick|slow|instant").containsMatchIn(l))
     }

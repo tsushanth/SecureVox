@@ -407,15 +407,15 @@
     <string name="speed_title">Cómo transcribir</string>
     <string name="speed_mode_auto">Automático (recomendado)</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Probamos tu teléfono y elegimos la mejor opción para ti.</string>
-    <string name="speed_mode_instant_desc">Pueden aparecer subtítulos en vivo mientras grabas. Sigue transcribiendo aunque la batería esté baja o el ahorro de batería esté activado. Si no puede seguir el ritmo del audio, cambia solo a «Ahorro de batería».</string>
-    <string name="speed_mode_background_desc">Sin subtítulos en vivo mientras grabas. Se pausa cuando la batería está baja o el ahorro de batería está activado, y luego continúa. Una notificación muestra el progreso.</string>
+    <string name="speed_mode_auto_desc">Probamos tu teléfono y elegimos por ti: subtítulos en vivo en un teléfono que va al ritmo, sin ellos en uno más lento.</string>
+    <string name="speed_mode_instant_desc">Pueden aparecer subtítulos en vivo mientras grabas. Sigue transcribiendo aunque la batería esté baja o el ahorro de batería esté activado. Si no puede seguir el ritmo del audio, cambia solo a «Sin subtítulos en vivo».</string>
+    <string name="speed_mode_background_desc">Sin subtítulos en vivo mientras grabas. Se pausa cuando la batería está baja o el ahorro de batería está activado, salvo que el teléfono esté cargando, y luego continúa. Una notificación muestra el progreso.</string>
     <string name="speed_either_way">En ambos casos, la transcripción sigue si sales de la app o bloqueas la pantalla, y continúa donde se quedó si algo la interrumpe.</string>
     <string name="speed_card_slow_title">10 minutos de audio tardan unos %1$d minutos en este teléfono, elijas lo que elijas.</string>
-    <string name="speed_card_slow_body">Hemos elegido «Ahorro de batería» para ti. Elige «Subtítulos en vivo» si quieres subtítulos mientras grabas.</string>
-    <string name="speed_options_title">Opciones de las notas en modo «Ahorro de batería»</string>
-    <string name="speed_mode_instant">Subtítulos en vivo</string>
-    <string name="speed_mode_background">Ahorro de batería</string>
+    <string name="speed_card_slow_body">Este teléfono es lento, así que hemos elegido «Sin subtítulos en vivo» para ti. Elige «Con subtítulos en vivo» si quieres subtítulos mientras grabas.</string>
+    <string name="speed_options_title">Opciones de las notas en modo «Sin subtítulos en vivo»</string>
+    <string name="speed_mode_instant">Con subtítulos en vivo</string>
+    <string name="speed_mode_background">Sin subtítulos en vivo</string>
     <string name="speed_card_checking">Comprobando la velocidad de este teléfono…</string>
     <string name="speed_result">Última prueba: %1$s segundos de trabajo por cada segundo de audio (modelo %2$s)</string>
     <string name="speed_result_none">Velocidad aún no probada</string>
@@ -424,7 +424,7 @@
     <string name="speed_test_memory">No hay suficiente memoria libre para probar ahora.</string>
     <string name="speed_test_busy">Hay una transcripción en curso. Vuelve a probar cuando termine.</string>
     <string name="speed_only_charging">Solo mientras se carga</string>
-    <string name="speed_only_charging_sub">Las notas en modo «Ahorro de batería» esperan hasta que el teléfono esté conectado al cargador.</string>
+    <string name="speed_only_charging_sub">Las notas en modo «Sin subtítulos en vivo» esperan hasta que el teléfono esté conectado al cargador.</string>
     <string name="speed_retries">Reintentar partes poco claras</string>
     <string name="speed_retries_sub">Más lento, pero evita palabras omitidas y repetidas, sobre todo en hindi. Desactívalo para ahorrar tiempo.</string>
     <string name="speed_short_chunks">Fragmentos más cortos (15 s)</string>
@@ -440,7 +440,7 @@
     <string name="notif_bg_paused_battery">En pausa: batería baja</string>
     <string name="notif_bg_paused_saver">En pausa: el ahorro de batería está activado</string>
     <string name="notif_bg_paused_storage">En pausa: el almacenamiento está casi lleno</string>
-    <string name="notif_bg_switched">Este teléfono no puede seguir el ritmo del audio, así que esta nota cambió a «Ahorro de batería»: se pausa cuando la batería está baja y continúa más tarde.</string>
+    <string name="notif_bg_switched">Este teléfono no puede seguir el ritmo del audio, así que esta nota ahora se pausará cuando la batería esté baja y continuará más tarde.</string>
     <string name="model_desc_tiny_hi">Modelo pequeño solo para hindi, para teléfonos con poca memoria</string>
     <string name="model_accuracy_hindi_only">Solo hindi</string>
     <string name="model_speed_tiny_hi">Alrededor de 1x tiempo real en un teléfono básico</string>
