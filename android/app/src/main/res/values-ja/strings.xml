@@ -200,8 +200,8 @@
     <string name="lock_unlock">ロック解除</string>
     <string name="waveform_scrubber">録音位置。ドラッグして移動します。</string>
     <string name="on_device_badge">このデバイス上で文字起こし済み</string>
-    <string name="live_captions">ライブキャプション</string>
-    <string name="live_captions_subtitle">録音中にテキストを表示します。電池の消費が増えます。保存される文字起こしは、停止したときに作成されます。</string>
+    <string name="live_captions">録音中にライブキャプションを表示</string>
+    <string name="live_captions_subtitle">保存される文字起こしは停止したときに作られます。</string>
     <string name="no_speech_detected">音声が検出されませんでした</string>
     <string name="no_speech_detected_hint">録音の再生や、より大きなモデルでの再文字起こしは引き続き可能です。</string>
     <string name="upgrade_model_title">より正確な文字起こしを</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d語</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">文字起こしの方法</string>
-    <string name="speed_mode_auto">自動（推奨）</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">お使いの端末をテストして、最適な方法を選びます。</string>
-    <string name="speed_mode_instant_desc">録音中にライブキャプションが表示されることがあります。バッテリー残量が少なくても、バッテリーセーバーがオンでも文字起こしを続けます。音声に追いつけない場合は、自動で「バッテリーにやさしい」に切り替わります。</string>
-    <string name="speed_mode_background_desc">録音中のライブキャプションはありません。バッテリー残量が少ないときやバッテリーセーバーがオンのときは一時停止し、あとで再開します。進行状況は通知に表示されます。</string>
-    <string name="speed_either_way">どちらを選んでも、アプリを閉じたり画面をロックしたりしても文字起こしは続き、中断されても止まったところから再開します。</string>
-    <string name="speed_card_slow_title">この端末では、10分の音声に約%1$d分かかります。どちらを選んでも同じです。</string>
-    <string name="speed_card_slow_body">あなたには「バッテリーにやさしい」を選びました。録音中にキャプションが欲しい場合は「ライブキャプション」を選んでください。</string>
-    <string name="speed_options_title">「バッテリーにやさしい」のノートのオプション</string>
-    <string name="speed_mode_instant">ライブキャプション</string>
-    <string name="speed_mode_background">バッテリーにやさしい</string>
+    <string name="speed_title">文字起こしの速度</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">この端末では処理が追いつかないため、ライブキャプションをオフにしました。オンにすることもできます。</string>
+    <string name="speed_slow_eta">この端末では、10分の音声に約%1$d分かかります。</string>
+    <string name="speed_turn_on">オンにする</string>
+    <string name="speed_options_title">「ライブキャプションなし」のノートのオプション</string>
     <string name="speed_card_checking">この端末の速度を確認しています…</string>
     <string name="speed_result">前回のテスト：音声1秒あたり%1$s秒の処理（%2$sモデル）</string>
     <string name="speed_result_none">まだ速度を測定していません</string>
@@ -423,7 +417,7 @@
     <string name="speed_test_memory">空きメモリが足りないため、今はテストできません。</string>
     <string name="speed_test_busy">文字起こしが進行中です。完了後に再度テストしてください。</string>
     <string name="speed_only_charging">充電中のみ</string>
-    <string name="speed_only_charging_sub">「バッテリーにやさしい」のノートは、端末が充電器につながるまで待ちます。</string>
+    <string name="speed_only_charging_sub">「ライブキャプションなし」のノートは、端末が充電器につながるまで待ちます。</string>
     <string name="speed_retries">不明瞭な部分を再試行</string>
     <string name="speed_retries_sub">速度は落ちますが、主にヒンディー語での単語の欠落や繰り返しを防げます。時間を節約するにはオフにしてください。</string>
     <string name="speed_short_chunks">短い区切り（15秒）</string>
@@ -439,7 +433,7 @@
     <string name="notif_bg_paused_battery">一時停止：バッテリー残量が少ないです</string>
     <string name="notif_bg_paused_saver">一時停止：バッテリーセーバーがオンです</string>
     <string name="notif_bg_paused_storage">一時停止：ストレージの空き容量が少ないです</string>
-    <string name="notif_bg_switched">この端末では音声に追いつけないため、このノートは「バッテリーにやさしい」に切り替わりました。バッテリー残量が少ないときは一時停止し、あとで再開します。</string>
+    <string name="notif_bg_switched">この端末では音声に追いつけないため、このノートはバッテリー残量が少ないと一時停止し、あとで再開します。</string>
     <string name="model_desc_tiny_hi">メモリが少ない端末向けの、ヒンディー語専用の小型モデル</string>
     <string name="model_accuracy_hindi_only">ヒンディー語のみ</string>
     <string name="model_speed_tiny_hi">エントリーモデルの端末で実時間の約1倍</string>

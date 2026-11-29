@@ -200,8 +200,8 @@
     <string name="lock_unlock">잠금 해제</string>
     <string name="waveform_scrubber">녹음 위치. 드래그하여 이동합니다.</string>
     <string name="on_device_badge">이 기기에서 텍스트 변환됨</string>
-    <string name="live_captions">실시간 자막</string>
-    <string name="live_captions_subtitle">녹음하는 동안 텍스트를 표시합니다. 배터리를 더 사용하며, 저장되는 텍스트 변환 결과는 중지할 때 만들어집니다.</string>
+    <string name="live_captions">녹음 중 실시간 자막 표시</string>
+    <string name="live_captions_subtitle">저장되는 텍스트 변환은 중지할 때 만들어집니다.</string>
     <string name="no_speech_detected">음성이 감지되지 않았습니다</string>
     <string name="no_speech_detected_hint">녹음을 재생하거나 더 큰 모델로 다시 텍스트 변환할 수 있습니다.</string>
     <string name="upgrade_model_title">더 정확한 텍스트 변환</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d단어</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">변환 방식</string>
-    <string name="speed_mode_auto">자동 (권장)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">휴대폰을 테스트하여 가장 좋은 방법을 골라 드립니다.</string>
-    <string name="speed_mode_instant_desc">녹음하는 동안 실시간 자막이 표시될 수 있습니다. 배터리가 부족하거나 절전 모드가 켜져 있어도 변환을 계속합니다. 오디오 속도를 따라가지 못하면 자동으로 \"배터리 절약\"(으)로 전환됩니다.</string>
-    <string name="speed_mode_background_desc">녹음하는 동안 실시간 자막이 없습니다. 배터리가 부족하거나 절전 모드가 켜져 있으면 일시 중지했다가 다시 이어서 진행합니다. 알림으로 진행 상황을 볼 수 있습니다.</string>
-    <string name="speed_either_way">어느 쪽이든 앱을 나가거나 화면을 잠가도 변환은 계속되며, 중단되면 멈춘 곳부터 다시 이어집니다.</string>
-    <string name="speed_card_slow_title">이 휴대폰에서는 10분 분량의 오디오에 약 %1$d분이 걸립니다. 어느 쪽을 선택해도 같습니다.</string>
-    <string name="speed_card_slow_body">\"배터리 절약\"(을)를 선택해 두었습니다. 녹음하는 동안 자막이 필요하면 \"실시간 자막\"을(를) 선택하세요.</string>
-    <string name="speed_options_title">\"배터리 절약\" 노트 옵션</string>
-    <string name="speed_mode_instant">실시간 자막</string>
-    <string name="speed_mode_background">배터리 절약</string>
+    <string name="speed_title">변환 속도</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">이 휴대폰은 속도를 따라가지 못해 실시간 자막을 껐습니다. 다시 켤 수 있습니다.</string>
+    <string name="speed_slow_eta">이 휴대폰에서는 10분 분량의 오디오에 약 %1$d분이 걸립니다.</string>
+    <string name="speed_turn_on">켜기</string>
+    <string name="speed_options_title">\"실시간 자막 없음\" 노트 옵션</string>
     <string name="speed_card_checking">이 휴대폰의 속도를 확인하는 중…</string>
     <string name="speed_result">마지막 테스트: 오디오 1초당 %1$s초 작업 (%2$s 모델)</string>
     <string name="speed_result_none">아직 속도를 테스트하지 않았습니다</string>
@@ -423,7 +417,7 @@
     <string name="speed_test_memory">지금은 여유 메모리가 부족해 테스트할 수 없습니다.</string>
     <string name="speed_test_busy">변환이 진행 중입니다. 완료 후 다시 테스트해 주세요.</string>
     <string name="speed_only_charging">충전 중일 때만</string>
-    <string name="speed_only_charging_sub">\"배터리 절약\" 노트는 휴대폰이 충전기에 연결될 때까지 기다립니다.</string>
+    <string name="speed_only_charging_sub">\"실시간 자막 없음\" 노트는 휴대폰이 충전기에 연결될 때까지 기다립니다.</string>
     <string name="speed_retries">불명확한 부분 재시도</string>
     <string name="speed_retries_sub">속도는 느려지지만, 주로 힌디어에서 발생하는 단어 누락과 반복을 방지합니다. 시간을 절약하려면 꺼두세요.</string>
     <string name="speed_short_chunks">더 짧은 구간 (15초)</string>
@@ -439,7 +433,7 @@
     <string name="notif_bg_paused_battery">일시 중지됨: 배터리 부족</string>
     <string name="notif_bg_paused_saver">일시 중지됨: 절전 모드 켜짐</string>
     <string name="notif_bg_paused_storage">일시 중지됨: 저장공간이 거의 가득 찼습니다</string>
-    <string name="notif_bg_switched">이 휴대폰은 오디오 속도를 따라가지 못해 이 노트가 \"배터리 절약\"(으)로 전환되었습니다. 배터리가 부족하면 일시 중지했다가 나중에 이어서 진행합니다.</string>
+    <string name="notif_bg_switched">이 휴대폰은 오디오 속도를 따라가지 못해 이 노트는 이제 배터리가 부족하면 일시 중지했다가 나중에 이어서 진행합니다.</string>
     <string name="model_desc_tiny_hi">메모리가 적은 휴대폰을 위한 소형 힌디어 전용 모델</string>
     <string name="model_accuracy_hindi_only">힌디어만 지원</string>
     <string name="model_speed_tiny_hi">보급형 휴대폰에서 약 1x 실시간</string>

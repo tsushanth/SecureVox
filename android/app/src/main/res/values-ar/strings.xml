@@ -200,8 +200,8 @@
     <string name="lock_unlock">فتح القفل</string>
     <string name="waveform_scrubber">موضع التسجيل. اسحب للانتقال.</string>
     <string name="on_device_badge">تم النسخ على هذا الجهاز</string>
-    <string name="live_captions">التسميات التوضيحية المباشرة</string>
-    <string name="live_captions_subtitle">عرض النص أثناء التسجيل. يستهلك مزيدًا من البطارية؛ ويُنشأ النص المحفوظ عند الإيقاف كالمعتاد.</string>
+    <string name="live_captions">عرض التسميات التوضيحية المباشرة أثناء التسجيل</string>
+    <string name="live_captions_subtitle">يُنشأ النص المحفوظ عند الإيقاف.</string>
     <string name="no_speech_detected">لم يتم اكتشاف كلام</string>
     <string name="no_speech_detected_hint">لا يزال بإمكانك تشغيل التسجيل أو إعادة نسخه بنموذج أكبر.</string>
     <string name="upgrade_model_title">احصل على نصوص أدق</string>
@@ -408,18 +408,12 @@
         <item quantity="other">%1$d كلمة</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">كيفية النسخ</string>
-    <string name="speed_mode_auto">تلقائي (موصى به)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">نختبر هاتفك ونختار لك أفضل خيار.</string>
-    <string name="speed_mode_instant_desc">قد تظهر التسميات التوضيحية المباشرة أثناء التسجيل. يستمر النسخ حتى عندما تكون البطارية منخفضة أو يكون موفّر الطاقة مفعّلًا. وإذا لم يستطع مواكبة الصوت ينتقل تلقائيًا إلى «موفّر للبطارية».</string>
-    <string name="speed_mode_background_desc">لا توجد تسميات توضيحية مباشرة أثناء التسجيل. يتوقف مؤقتًا عندما تكون البطارية منخفضة أو يكون موفّر الطاقة مفعّلًا، ثم يتابع. يعرض إشعار التقدّم.</string>
-    <string name="speed_either_way">في الحالتين يستمر النسخ إذا غادرت التطبيق أو قفلت الشاشة، ويتابع من حيث توقف إذا قاطعه شيء.</string>
-    <string name="speed_card_slow_title">تستغرق 10 دقائق من الصوت حوالي %1$d دقيقة على هذا الهاتف، أيًّا كان اختيارك.</string>
-    <string name="speed_card_slow_body">اخترنا لك «موفّر للبطارية». اختر «التسميات التوضيحية المباشرة» إذا أردت تسميات توضيحية أثناء التسجيل.</string>
-    <string name="speed_options_title">خيارات ملاحظات «موفّر للبطارية»</string>
-    <string name="speed_mode_instant">التسميات التوضيحية المباشرة</string>
-    <string name="speed_mode_background">موفّر للبطارية</string>
+    <string name="speed_title">سرعة تحويل الصوت إلى نص</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">أوقفنا التسميات التوضيحية المباشرة لأن هذا الهاتف لا يستطيع مواكبتها؛ يمكنك تشغيلها.</string>
+    <string name="speed_slow_eta">10 دقائق من الصوت تستغرق حوالي %1$d دقيقة على هذا الهاتف.</string>
+    <string name="speed_turn_on">تشغيل</string>
+    <string name="speed_options_title">خيارات ملاحظات «بدون التسميات التوضيحية المباشرة»</string>
     <string name="speed_card_checking">جارٍ التحقق من سرعة هذا الهاتف…</string>
     <string name="speed_result">آخر اختبار: %1$s ثانية من العمل لكل ثانية من الصوت (نموذج %2$s)</string>
     <string name="speed_result_none">لم يتم اختبار السرعة بعد</string>
@@ -428,7 +422,7 @@
     <string name="speed_test_memory">لا توجد ذاكرة متاحة كافية للاختبار الآن.</string>
     <string name="speed_test_busy">هناك تحويل صوتي قيد التشغيل. أعد الاختبار عند انتهائه.</string>
     <string name="speed_only_charging">فقط أثناء الشحن</string>
-    <string name="speed_only_charging_sub">ملاحظات «موفّر للبطارية» تنتظر حتى يتم توصيل الهاتف بالشاحن.</string>
+    <string name="speed_only_charging_sub">ملاحظات «بدون التسميات التوضيحية المباشرة» تنتظر حتى يتم توصيل الهاتف بالشاحن.</string>
     <string name="speed_retries">إعادة محاولة الأجزاء غير الواضحة</string>
     <string name="speed_retries_sub">أبطأ، لكنه يتجنب حذف وتكرار الكلمات، خصوصًا في اللغة الهندية. أوقف هذا الخيار لتوفير الوقت.</string>
     <string name="speed_short_chunks">أجزاء أقصر (15 ثانية)</string>
@@ -444,7 +438,7 @@
     <string name="notif_bg_paused_battery">متوقف مؤقتًا: البطارية منخفضة</string>
     <string name="notif_bg_paused_saver">متوقف مؤقتًا: توفير البطارية مفعّل</string>
     <string name="notif_bg_paused_storage">متوقف مؤقتًا: مساحة التخزين ممتلئة تقريبًا</string>
-    <string name="notif_bg_switched">هذا الهاتف لا يستطيع مواكبة الصوت، لذلك انتقلت هذه الملاحظة إلى «موفّر للبطارية»: تتوقف مؤقتًا عندما تكون البطارية منخفضة وتتابع لاحقًا.</string>
+    <string name="notif_bg_switched">هذا الهاتف لا يستطيع مواكبة الصوت، لذلك ستتوقف هذه الملاحظة مؤقتًا عندما تكون البطارية منخفضة وتتابع لاحقًا.</string>
     <string name="model_desc_tiny_hi">نموذج صغير مخصص للهندية فقط للهواتف ذات الذاكرة المحدودة</string>
     <string name="model_accuracy_hindi_only">الهندية فقط</string>
     <string name="model_speed_tiny_hi">حوالي 1x الزمن الحقيقي على هاتف اقتصادي</string>

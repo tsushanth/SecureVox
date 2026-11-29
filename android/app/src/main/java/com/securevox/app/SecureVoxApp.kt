@@ -58,6 +58,8 @@ class SecureVoxApp : Application() {
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }
+        // The earlier speed choice and "Live captions" switch become the one captions switch (once; a restored phone does it again).
+        appScope.launch { runCatching { com.securevox.app.speed.LiveCaptionsSetting.ensureMigrated(this@SecureVoxApp) } }
         // A transcription job a dead process left "running" is shown as paused until WorkManager runs it again from its checkpoint.
         appScope.launch { runCatching { com.securevox.app.speed.JobStore(this@SecureVoxApp).recoverAfterProcessDeath(processStartMs) } }
     }

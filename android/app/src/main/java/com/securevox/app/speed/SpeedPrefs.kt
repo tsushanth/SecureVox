@@ -25,11 +25,19 @@ object SpeedPrefs {
     private const val KEY_SKIP_RETRIES = "speed_background_skip_retries"
     private const val KEY_SHORT_CHUNKS = "speed_short_chunks"
     private const val KEY_CARD_DISMISSED = "speed_card_dismissed"
+    private const val KEY_CAPTIONS_MIGRATED = "live_captions_setting_migrated"
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun choice(c: Context): ModeChoice = ModeChoice.fromCode(prefs(c).getString(KEY_CHOICE, null))
     fun setChoice(c: Context, v: ModeChoice) = prefs(c).edit().putString(KEY_CHOICE, v.code).apply()
+
+    /** The saved choice exactly as stored (null when never saved), for the one-time carry-over to the single captions switch. */
+    fun savedChoiceCode(c: Context): String? = prefs(c).getString(KEY_CHOICE, null)
+
+    /** Whether the earlier two settings have been folded into the one captions switch ([LiveCaptionsSetting.migrate]). */
+    fun captionsMigrated(c: Context): Boolean = prefs(c).getBoolean(KEY_CAPTIONS_MIGRATED, false)
+    fun setCaptionsMigrated(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_CAPTIONS_MIGRATED, v).apply()
 
     fun onlyWhileCharging(c: Context): Boolean = prefs(c).getBoolean(KEY_ONLY_CHARGING, false)
     fun setOnlyWhileCharging(c: Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_ONLY_CHARGING, v).apply()

@@ -181,8 +181,8 @@
     <string name="lock_unlock">Odemknout</string>
     <string name="waveform_scrubber">Pozice nahrávky. Přetažením přejdete na jiné místo.</string>
     <string name="on_device_badge">Přepsáno v tomto zařízení</string>
-    <string name="live_captions">Živé titulky</string>
-    <string name="live_captions_subtitle">Zobrazovat text během nahrávání. Spotřebovává více baterie; uložený přepis se stále vytvoří po zastavení.</string>
+    <string name="live_captions">Zobrazovat živé titulky při nahrávání</string>
+    <string name="live_captions_subtitle">Uložený přepis vznikne po zastavení.</string>
     <string name="no_speech_detected">Nebyla zjištěna řeč</string>
     <string name="no_speech_detected_hint">Nahrávku můžete stále přehrát nebo ji přepsat znovu větším modelem.</string>
     <string name="upgrade_model_title">Získejte přesnější přepisy</string>
@@ -382,18 +382,12 @@
         <item quantity="other">%1$d slov</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Jak přepisovat</string>
-    <string name="speed_mode_auto">Automaticky (doporučeno)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Váš telefon otestujeme a vybereme pro vás nejlepší možnost.</string>
-    <string name="speed_mode_instant_desc">Během nahrávání se mohou zobrazovat živé titulky. Přepis pokračuje i při nízké baterii nebo zapnuté úspoře baterie. Pokud nestíhá tempo zvuku, přepne se sám na „Šetrné k baterii“.</string>
-    <string name="speed_mode_background_desc">Během nahrávání žádné živé titulky. Při nízké baterii nebo zapnuté úspoře baterie se pozastaví a pak pokračuje. Průběh ukazuje oznámení.</string>
-    <string name="speed_either_way">V obou případech přepis pokračuje, když opustíte aplikaci nebo zamknete obrazovku, a naváže tam, kde přestal, pokud ho něco přeruší.</string>
-    <string name="speed_card_slow_title">10 minut zvuku se na tomto telefonu přepisuje asi %1$d min, ať vyberete cokoli.</string>
-    <string name="speed_card_slow_body">Vybrali jsme pro vás „Šetrné k baterii“. Zvolte „Živé titulky“, pokud chcete titulky během nahrávání.</string>
-    <string name="speed_options_title">Možnosti pro poznámky v režimu „Šetrné k baterii“</string>
-    <string name="speed_mode_instant">Živé titulky</string>
-    <string name="speed_mode_background">Šetrné k baterii</string>
+    <string name="speed_title">Rychlost přepisu</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Živé titulky jsme vypnuli, protože je tento telefon nestíhá; můžete je zapnout.</string>
+    <string name="speed_slow_eta">10 minut zvuku se na tomto telefonu přepisuje asi %1$d min.</string>
+    <string name="speed_turn_on">Zapnout</string>
+    <string name="speed_options_title">Možnosti pro poznámky v režimu „Bez živých titulků“</string>
     <string name="speed_card_checking">Zjišťuje se rychlost tohoto telefonu…</string>
     <string name="speed_result">Poslední test: %1$s s práce na každou sekundu zvuku (model %2$s)</string>
     <string name="speed_result_none">Rychlost ještě nebyla testována</string>
@@ -402,7 +396,7 @@
     <string name="speed_test_memory">Nyní není dost volné paměti na test.</string>
     <string name="speed_test_busy">Probíhá přepis. Zkuste test znovu, až skončí.</string>
     <string name="speed_only_charging">Pouze při nabíjení</string>
-    <string name="speed_only_charging_sub">Poznámky v režimu „Šetrné k baterii“ počkají, až bude telefon připojen k nabíječce.</string>
+    <string name="speed_only_charging_sub">Poznámky v režimu „Bez živých titulků“ počkají, až bude telefon připojen k nabíječce.</string>
     <string name="speed_retries">Opakovat nejasné části</string>
     <string name="speed_retries_sub">Pomalejsi, ale zabranuje vynechanym a opakovanym slovum, zejmena v hindstine. Vypnete pro usetreni casu.</string>
     <string name="speed_short_chunks">Kratší úseky (15 s)</string>
@@ -418,7 +412,7 @@
     <string name="notif_bg_paused_battery">Pozastaveno: nízký stav baterie</string>
     <string name="notif_bg_paused_saver">Pozastaveno: zapnutý spořič baterie</string>
     <string name="notif_bg_paused_storage">Pozastaveno: úložiště je téměř plné</string>
-    <string name="notif_bg_switched">Tento telefon nestíhá tempo zvuku, proto se tato poznámka přepnula na „Šetrné k baterii“: při nízké baterii se pozastaví a později pokračuje.</string>
+    <string name="notif_bg_switched">Tento telefon nestíhá tempo zvuku, proto se tato poznámka nyní při nízké baterii pozastaví a později pokračuje.</string>
     <string name="model_desc_tiny_hi">Malý model pouze pro hindštinu pro telefony s malou pamětí</string>
     <string name="model_accuracy_hindi_only">Pouze hindština</string>
     <string name="model_speed_tiny_hi">Asi 1x reálného času na levnějším telefonu</string>

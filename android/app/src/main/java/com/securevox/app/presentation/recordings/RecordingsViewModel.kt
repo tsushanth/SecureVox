@@ -280,7 +280,10 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
      */
     private fun startLiveCaptions() {
         viewModelScope.launch {
-            val enabled = dataStore.data.first()[LiveTranscriber.KEY_ENABLED] ?: true
+            // The one captions switch (see LiveCaptionsSetting): fold the earlier settings in first, then "off" means the user's own off.
+            val app = getApplication<android.app.Application>()
+            com.securevox.app.speed.LiveCaptionsSetting.ensureMigrated(app)
+            val enabled = withContext(Dispatchers.IO) { com.securevox.app.speed.SpeedPrefs.choice(app) } != com.securevox.app.speed.ModeChoice.BACKGROUND
             if (!audioRecorder.isRecording.value) return@launch
             if (!enabled) {
                 funnel().step(Step.LIVE_CAPTIONS, LiveState.OFF)

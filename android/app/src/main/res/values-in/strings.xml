@@ -200,8 +200,8 @@
     <string name="lock_unlock">Buka kunci</string>
     <string name="waveform_scrubber">Posisi rekaman. Geser untuk mencari.</string>
     <string name="on_device_badge">Ditranskrip di perangkat ini</string>
-    <string name="live_captions">Teks langsung</string>
-    <string name="live_captions_subtitle">Tampilkan teks saat Anda merekam. Lebih boros baterai; transkrip tersimpan tetap dibuat saat Anda berhenti.</string>
+    <string name="live_captions">Tampilkan teks langsung saat merekam</string>
+    <string name="live_captions_subtitle">Transkrip yang disimpan dibuat saat Anda berhenti.</string>
     <string name="no_speech_detected">Tidak ada ucapan terdeteksi</string>
     <string name="no_speech_detected_hint">Anda tetap dapat memutar rekaman, atau mentranskripnya ulang dengan model yang lebih besar.</string>
     <string name="upgrade_model_title">Dapatkan transkrip yang lebih akurat</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d kata</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Cara mentranskripsi</string>
-    <string name="speed_mode_auto">Otomatis (disarankan)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Kami menguji ponsel Anda dan memilih opsi terbaik untuk Anda.</string>
-    <string name="speed_mode_instant_desc">Teks langsung dapat muncul saat Anda merekam. Transkripsi tetap berjalan meski baterai lemah atau penghemat baterai aktif. Jika tidak bisa mengimbangi audio, transkripsi beralih sendiri ke \"Hemat baterai\".</string>
-    <string name="speed_mode_background_desc">Tidak ada teks langsung saat merekam. Berhenti sementara saat baterai lemah atau penghemat baterai aktif, lalu melanjutkan. Notifikasi menunjukkan kemajuan.</string>
-    <string name="speed_either_way">Dengan pilihan mana pun, transkripsi tetap berjalan jika Anda keluar dari aplikasi atau mengunci layar, dan melanjutkan dari tempat terakhir jika terhenti.</string>
-    <string name="speed_card_slow_title">Audio 10 menit memerlukan sekitar %1$d menit di ponsel ini, apa pun pilihan Anda.</string>
-    <string name="speed_card_slow_body">Kami memilihkan \"Hemat baterai\" untuk Anda. Pilih \"Teks langsung\" jika Anda ingin teks saat merekam.</string>
-    <string name="speed_options_title">Opsi untuk catatan \"Hemat baterai\"</string>
-    <string name="speed_mode_instant">Teks langsung</string>
-    <string name="speed_mode_background">Hemat baterai</string>
+    <string name="speed_title">Kecepatan transkripsi</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Kami mematikan teks langsung karena ponsel ini tidak sanggup mengimbanginya; Anda bisa menyalakannya.</string>
+    <string name="speed_slow_eta">Audio 10 menit memerlukan sekitar %1$d menit di ponsel ini.</string>
+    <string name="speed_turn_on">Nyalakan</string>
+    <string name="speed_options_title">Opsi untuk catatan \"Tanpa teks langsung\"</string>
     <string name="speed_card_checking">Memeriksa seberapa cepat ponsel ini…</string>
     <string name="speed_result">Uji terakhir: %1$s detik kerja untuk setiap detik audio (model %2$s)</string>
     <string name="speed_result_none">Kecepatan belum diuji</string>
@@ -423,7 +417,7 @@
     <string name="speed_test_memory">Memori kosong tidak cukup untuk menguji sekarang.</string>
     <string name="speed_test_busy">Transkripsi sedang berjalan. Uji lagi setelah selesai.</string>
     <string name="speed_only_charging">Hanya saat mengisi daya</string>
-    <string name="speed_only_charging_sub">Catatan \"Hemat baterai\" menunggu sampai ponsel dicolokkan ke pengisi daya.</string>
+    <string name="speed_only_charging_sub">Catatan \"Tanpa teks langsung\" menunggu sampai ponsel dicolokkan ke pengisi daya.</string>
     <string name="speed_retries">Coba ulang bagian yang tidak jelas</string>
     <string name="speed_retries_sub">Lebih lambat, tetapi mencegah kata yang terlewat atau berulang, terutama dalam bahasa Hindi. Matikan untuk menghemat waktu.</string>
     <string name="speed_short_chunks">Bagian lebih pendek (15 dtk)</string>
@@ -439,7 +433,7 @@
     <string name="notif_bg_paused_battery">Dijeda: baterai lemah</string>
     <string name="notif_bg_paused_saver">Dijeda: penghemat baterai aktif</string>
     <string name="notif_bg_paused_storage">Dijeda: penyimpanan hampir penuh</string>
-    <string name="notif_bg_switched">Ponsel ini tidak bisa mengimbangi audio, jadi catatan ini beralih ke \"Hemat baterai\": berhenti sementara saat baterai lemah dan melanjutkan nanti.</string>
+    <string name="notif_bg_switched">Ponsel ini tidak bisa mengimbangi audio, jadi catatan ini sekarang berhenti sementara saat baterai lemah dan melanjutkan nanti.</string>
     <string name="model_desc_tiny_hi">Model kecil khusus Hindi untuk ponsel dengan memori terbatas</string>
     <string name="model_accuracy_hindi_only">Hanya Hindi</string>
     <string name="model_speed_tiny_hi">Sekitar 1x waktu nyata di ponsel kelas bawah</string>

@@ -200,8 +200,8 @@
     <string name="lock_unlock">ปลดล็อก</string>
     <string name="waveform_scrubber">ตำแหน่งการบันทึก ลากเพื่อเลื่อน</string>
     <string name="on_device_badge">ถอดเสียงบนอุปกรณ์นี้</string>
-    <string name="live_captions">คำบรรยายสด</string>
-    <string name="live_captions_subtitle">แสดงข้อความขณะบันทึก ใช้แบตเตอรี่มากขึ้น ข้อความถอดเสียงที่บันทึกไว้ยังคงสร้างเมื่อคุณหยุด</string>
+    <string name="live_captions">แสดงคำบรรยายสดขณะบันทึกเสียง</string>
+    <string name="live_captions_subtitle">ข้อความที่บันทึกไว้จะสร้างเมื่อคุณหยุด</string>
     <string name="no_speech_detected">ไม่พบเสียงพูด</string>
     <string name="no_speech_detected_hint">คุณยังเล่นการบันทึกได้ หรือถอดเสียงใหม่ด้วยโมเดลที่ใหญ่กว่า</string>
     <string name="upgrade_model_title">รับข้อความถอดเสียงที่แม่นยำขึ้น</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d คำ</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">วิธีถอดเสียง</string>
-    <string name="speed_mode_auto">อัตโนมัติ (แนะนำ)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">เราจะทดสอบโทรศัพท์ของคุณและเลือกตัวเลือกที่ดีที่สุดให้</string>
-    <string name="speed_mode_instant_desc">คำบรรยายสดอาจแสดงขึ้นขณะที่คุณบันทึกเสียง การถอดเสียงจะทำต่อแม้แบตเตอรี่เหลือน้อยหรือเปิดโหมดประหยัดแบตเตอรี่ หากตามความเร็วของเสียงไม่ทัน ระบบจะเปลี่ยนเป็น \"ประหยัดแบตเตอรี่\" เอง</string>
-    <string name="speed_mode_background_desc">ไม่มีคำบรรยายสดขณะบันทึกเสียง จะหยุดชั่วคราวเมื่อแบตเตอรี่เหลือน้อยหรือเปิดโหมดประหยัดแบตเตอรี่ แล้วทำต่อภายหลัง การแจ้งเตือนจะแสดงความคืบหน้า</string>
-    <string name="speed_either_way">ไม่ว่าจะเลือกแบบไหน การถอดเสียงจะทำต่อเมื่อคุณออกจากแอปหรือล็อกหน้าจอ และจะเริ่มต่อจากจุดที่หยุดไว้หากมีอะไรมาขัดจังหวะ</string>
-    <string name="speed_card_slow_title">เสียง 10 นาทีใช้เวลาประมาณ %1$d นาทีบนโทรศัพท์เครื่องนี้ ไม่ว่าคุณจะเลือกแบบไหน</string>
-    <string name="speed_card_slow_body">เราเลือก \"ประหยัดแบตเตอรี่\" ให้คุณแล้ว เลือก \"คำบรรยายสด\" หากต้องการคำบรรยายขณะบันทึกเสียง</string>
-    <string name="speed_options_title">ตัวเลือกสำหรับโน้ตแบบ \"ประหยัดแบตเตอรี่\"</string>
-    <string name="speed_mode_instant">คำบรรยายสด</string>
-    <string name="speed_mode_background">ประหยัดแบตเตอรี่</string>
+    <string name="speed_title">ความเร็วในการถอดเสียง</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">เราปิดคำบรรยายสดเพราะโทรศัพท์เครื่องนี้ตามไม่ทัน คุณสามารถเปิดได้</string>
+    <string name="speed_slow_eta">เสียง 10 นาทีใช้เวลาประมาณ %1$d นาทีบนโทรศัพท์เครื่องนี้</string>
+    <string name="speed_turn_on">เปิด</string>
+    <string name="speed_options_title">ตัวเลือกสำหรับโน้ตแบบ \"ไม่มีคำบรรยายสด\"</string>
     <string name="speed_card_checking">กำลังตรวจสอบความเร็วของโทรศัพท์เครื่องนี้…</string>
     <string name="speed_result">ทดสอบล่าสุด: ทำงาน %1$s วินาทีต่อเสียง 1 วินาที (โมเดล %2$s)</string>
     <string name="speed_result_none">ยังไม่ได้ทดสอบความเร็ว</string>
@@ -423,7 +417,7 @@
     <string name="speed_test_memory">หน่วยความจำว่างไม่พอที่จะทดสอบในขณะนี้</string>
     <string name="speed_test_busy">มีการถอดเสียงกำลังทำงานอยู่ ทดสอบใหม่เมื่อเสร็จแล้ว</string>
     <string name="speed_only_charging">เฉพาะเมื่อชาร์จไฟเท่านั้น</string>
-    <string name="speed_only_charging_sub">โน้ตแบบ \"ประหยัดแบตเตอรี่\" จะรอจนกว่าจะเสียบชาร์จโทรศัพท์</string>
+    <string name="speed_only_charging_sub">โน้ตแบบ \"ไม่มีคำบรรยายสด\" จะรอจนกว่าจะเสียบชาร์จโทรศัพท์</string>
     <string name="speed_retries">ลองใหม่ในส่วนที่ไม่ชัดเจน</string>
     <string name="speed_retries_sub">ช้าลง แต่ช่วยลดคำที่หายไปหรือซ้ำกัน ส่วนใหญ่ในภาษาฮินดี ปิดเพื่อประหยัดเวลา</string>
     <string name="speed_short_chunks">แบ่งเป็นช่วงสั้นลง (15 วินาที)</string>
@@ -439,7 +433,7 @@
     <string name="notif_bg_paused_battery">หยุดชั่วคราว: แบตเตอรี่เหลือน้อย</string>
     <string name="notif_bg_paused_saver">หยุดชั่วคราว: เปิดโหมดประหยัดแบตเตอรี่อยู่</string>
     <string name="notif_bg_paused_storage">หยุดชั่วคราว: พื้นที่จัดเก็บเหลือน้อย</string>
-    <string name="notif_bg_switched">โทรศัพท์เครื่องนี้ตามความเร็วของเสียงไม่ทัน โน้ตนี้จึงเปลี่ยนเป็น \"ประหยัดแบตเตอรี่\": จะหยุดชั่วคราวเมื่อแบตเตอรี่เหลือน้อยและทำต่อภายหลัง</string>
+    <string name="notif_bg_switched">โทรศัพท์เครื่องนี้ตามความเร็วของเสียงไม่ทัน โน้ตนี้จึงจะหยุดชั่วคราวเมื่อแบตเตอรี่เหลือน้อยและทำต่อภายหลัง</string>
     <string name="model_desc_tiny_hi">โมเดลขนาดเล็กสำหรับภาษาฮินดีเท่านั้น สำหรับโทรศัพท์ที่มีหน่วยความจำน้อย</string>
     <string name="model_accuracy_hindi_only">ภาษาฮินดีเท่านั้น</string>
     <string name="model_speed_tiny_hi">ประมาณ 1x เรียลไทม์บนโทรศัพท์ระดับเริ่มต้น</string>

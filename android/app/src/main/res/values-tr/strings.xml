@@ -200,8 +200,8 @@
     <string name="lock_unlock">Kilidi aç</string>
     <string name="waveform_scrubber">Kayıt konumu. Aramak için sürükleyin.</string>
     <string name="on_device_badge">Bu cihazda yazıya döküldü</string>
-    <string name="live_captions">Canlı altyazı</string>
-    <string name="live_captions_subtitle">Kayıt sırasında metni gösterir. Daha fazla pil harcar; kaydedilen metin yine de durdurduğunuzda oluşturulur.</string>
+    <string name="live_captions">Kayıt sırasında canlı altyazıyı göster</string>
+    <string name="live_captions_subtitle">Kaydedilen yazıya dökme, durdurduğunuzda yapılır.</string>
     <string name="no_speech_detected">Konuşma algılanmadı</string>
     <string name="no_speech_detected_hint">Kaydı yine de oynatabilir veya daha büyük bir modelle yeniden yazıya dökebilirsiniz.</string>
     <string name="upgrade_model_title">Daha doğru metinler alın</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d kelime</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Yazıya dökme şekli</string>
-    <string name="speed_mode_auto">Otomatik (önerilen)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Telefonunuzu test edip sizin için en iyi seçeneği seçiyoruz.</string>
-    <string name="speed_mode_instant_desc">Kayıt sırasında canlı altyazı görünebilir. Pil azken veya pil tasarrufu açıkken de yazıya dökmeye devam eder. Sese yetişemezse kendiliğinden \"Pil dostu\" seçeneğine geçer.</string>
-    <string name="speed_mode_background_desc">Kayıt sırasında canlı altyazı yoktur. Pil azken veya pil tasarrufu açıkken duraklar, sonra devam eder. Bir bildirim ilerlemeyi gösterir.</string>
-    <string name="speed_either_way">Hangisini seçerseniz seçin, uygulamadan çıksanız veya ekranı kilitleseniz de yazıya dökme sürer; bir şey kesintiye uğratırsa kaldığı yerden devam eder.</string>
-    <string name="speed_card_slow_title">10 dakikalık ses bu telefonda yaklaşık %1$d dakika sürer, hangisini seçerseniz seçin.</string>
-    <string name="speed_card_slow_body">Sizin için \"Pil dostu\" seçeneğini seçtik. Kayıt sırasında altyazı istiyorsanız \"Canlı altyazı\" seçeneğini seçin.</string>
-    <string name="speed_options_title">\"Pil dostu\" notları için seçenekler</string>
-    <string name="speed_mode_instant">Canlı altyazı</string>
-    <string name="speed_mode_background">Pil dostu</string>
+    <string name="speed_title">Transkripsiyon hızı</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Bu telefon yetişemediği için canlı altyazıyı kapattık; açabilirsiniz.</string>
+    <string name="speed_slow_eta">10 dakikalık ses bu telefonda yaklaşık %1$d dakika sürer.</string>
+    <string name="speed_turn_on">Aç</string>
+    <string name="speed_options_title">\"Canlı altyazısız\" notları için seçenekler</string>
     <string name="speed_card_checking">Bu telefonun hızı kontrol ediliyor…</string>
     <string name="speed_result">Son test: her ses saniyesi için %1$s saniyelik iş (%2$s modeli)</string>
     <string name="speed_result_none">Hız henüz test edilmedi</string>
@@ -424,7 +418,7 @@
     <string name="speed_test_memory">Şu anda test için yeterli boş bellek yok.</string>
     <string name="speed_test_busy">Bir transkripsiyon çalışıyor. Bittiğinde tekrar test edin.</string>
     <string name="speed_only_charging">Sadece şarj olurken</string>
-    <string name="speed_only_charging_sub">\"Pil dostu\" notları, telefon şarja takılana kadar bekler.</string>
+    <string name="speed_only_charging_sub">\"Canlı altyazısız\" notları, telefon şarja takılana kadar bekler.</string>
     <string name="speed_retries">Belirsiz kısımları yeniden dene</string>
     <string name="speed_retries_sub">Daha yavaş ama atlanan ve tekrarlanan kelimeleri (çoğunlukla Hintçede) önler. Zaman kazanmak için kapatabilirsiniz.</string>
     <string name="speed_short_chunks">Daha kısa parçalar (15 sn)</string>
@@ -440,7 +434,7 @@
     <string name="notif_bg_paused_battery">Duraklatıldı: pil azaldı</string>
     <string name="notif_bg_paused_saver">Duraklatıldı: pil tasarrufu açık</string>
     <string name="notif_bg_paused_storage">Duraklatıldı: depolama alanı neredeyse dolu</string>
-    <string name="notif_bg_switched">Bu telefon sese yetişemiyor, bu yüzden bu not \"Pil dostu\" seçeneğine geçti: pil azken duraklar ve sonra devam eder.</string>
+    <string name="notif_bg_switched">Bu telefon sese yetişemiyor, bu yüzden bu not artık pil azken duraklayacak ve sonra devam edecek.</string>
     <string name="model_desc_tiny_hi">Az bellekli telefonlar için sadece Hintçe destekleyen küçük model</string>
     <string name="model_accuracy_hindi_only">Sadece Hintçe</string>
     <string name="model_speed_tiny_hi">Ekonomik bir telefonda yaklaşık 1x gerçek zaman</string>

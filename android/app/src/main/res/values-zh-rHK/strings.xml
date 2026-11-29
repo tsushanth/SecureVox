@@ -200,8 +200,8 @@
     <string name="lock_unlock">解鎖</string>
     <string name="waveform_scrubber">錄音位置。拖動可跳轉。</string>
     <string name="on_device_badge">已在此設備上轉錄</string>
-    <string name="live_captions">實時字幕</string>
-    <string name="live_captions_subtitle">錄音時顯示文字。會更耗電；停止後仍會生成保存的轉錄文本。</string>
+    <string name="live_captions">錄音時顯示實時字幕</string>
+    <string name="live_captions_subtitle">儲存的逐字稿會在您停止後產生。</string>
     <string name="no_speech_detected">未檢測到語音</string>
     <string name="no_speech_detected_hint">您仍可播放錄音，或使用更大的模型重新轉錄。</string>
     <string name="upgrade_model_title">獲得更準確的轉錄</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d 個詞</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">轉錄方式</string>
-    <string name="speed_mode_auto">自動（建議使用）</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">我們會測試您的手機，並為您選擇最合適的選項。</string>
-    <string name="speed_mode_instant_desc">錄音時可以顯示實時字幕。即使電量偏低或開啟省電模式，也會繼續轉錄。如果追不上音訊，會自動切換為「省電模式」。</string>
-    <string name="speed_mode_background_desc">錄音時不顯示實時字幕。電量偏低或開啟省電模式時會暫停，之後再繼續。通知會顯示進度。</string>
-    <string name="speed_either_way">無論選哪一種，離開應用程式或鎖定螢幕後轉錄都會繼續，被中斷後也會從停止的地方接着做。</string>
-    <string name="speed_card_slow_title">在這部手機上，10 分鐘的音訊約需 %1$d 分鐘，不論您選哪一種。</string>
-    <string name="speed_card_slow_body">我們已為您選擇「省電模式」。如果想在錄音時看到字幕，請選「實時字幕」。</string>
-    <string name="speed_options_title">「省電模式」筆記的選項</string>
-    <string name="speed_mode_instant">實時字幕</string>
-    <string name="speed_mode_background">省電模式</string>
+    <string name="speed_title">轉錄速度</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">我們已關閉實時字幕，因為這部手機追不上；您可以重新開啟。</string>
+    <string name="speed_slow_eta">在這部手機上，10 分鐘的音訊約需 %1$d 分鐘。</string>
+    <string name="speed_turn_on">開啟</string>
+    <string name="speed_options_title">「不含實時字幕」筆記的選項</string>
     <string name="speed_card_checking">正在檢測此手機的速度……</string>
     <string name="speed_result">上次測試：每 1 秒音訊需處理 %1$s 秒（%2$s 模型）</string>
     <string name="speed_result_none">尚未測試速度</string>
@@ -423,7 +417,7 @@
     <string name="speed_test_memory">目前可用記憶體不足，無法測試。</string>
     <string name="speed_test_busy">目前有轉錄正在進行。完成後再試一次。</string>
     <string name="speed_only_charging">只在充電時</string>
-    <string name="speed_only_charging_sub">「省電模式」筆記會等到手機接上電源才開始。</string>
+    <string name="speed_only_charging_sub">「不含實時字幕」筆記會等到手機接上電源才開始。</string>
     <string name="speed_retries">重試不清晰的部分</string>
     <string name="speed_retries_sub">較慢，但可避免漏字同重複字詞，主要係印地文。關閉可以節省時間。</string>
     <string name="speed_short_chunks">較短片段（15 秒）</string>
@@ -439,7 +433,7 @@
     <string name="notif_bg_paused_battery">已暫停：電量過低</string>
     <string name="notif_bg_paused_saver">已暫停：省電模式已開啟</string>
     <string name="notif_bg_paused_storage">已暫停：儲存空間即將用盡</string>
-    <string name="notif_bg_switched">這部手機追不上音訊速度，因此這則筆記已切換為「省電模式」：電量偏低時會暫停，之後再繼續。</string>
+    <string name="notif_bg_switched">這部手機追不上音訊速度，因此這則筆記現在會在電量偏低時暫停，之後再繼續。</string>
     <string name="model_desc_tiny_hi">適合記憶體較小手機的小型印地語專用模型</string>
     <string name="model_accuracy_hindi_only">只支援印地語</string>
     <string name="model_speed_tiny_hi">在入門手機上約為 1x 實時</string>

@@ -200,8 +200,8 @@
     <string name="lock_unlock">Ontgrendelen</string>
     <string name="waveform_scrubber">Opnamepositie. Sleep om te zoeken.</string>
     <string name="on_device_badge">Getranscribeerd op dit apparaat</string>
-    <string name="live_captions">Live ondertitels</string>
-    <string name="live_captions_subtitle">Toon tekst terwijl je opneemt. Gebruikt meer batterij; het opgeslagen transcript wordt nog steeds gemaakt wanneer je stopt.</string>
+    <string name="live_captions">Live ondertitels tonen tijdens het opnemen</string>
+    <string name="live_captions_subtitle">Het opgeslagen transcript wordt gemaakt als je stopt.</string>
     <string name="no_speech_detected">Geen spraak gedetecteerd</string>
     <string name="no_speech_detected_hint">Je kunt de opname nog steeds afspelen of opnieuw transcriberen met een groter model.</string>
     <string name="upgrade_model_title">Krijg nauwkeurigere transcripten</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d woorden</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Hoe transcriberen</string>
-    <string name="speed_mode_auto">Automatisch (aanbevolen)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">We testen je telefoon en kiezen de beste optie voor je.</string>
-    <string name="speed_mode_instant_desc">Tijdens het opnemen kunnen live ondertitels verschijnen. Het transcriberen gaat door, ook als de batterij bijna leeg is of de batterijbesparing aanstaat. Kan het het geluid niet bijhouden, dan schakelt het zelf over naar \"Batterijvriendelijk\".</string>
-    <string name="speed_mode_background_desc">Geen live ondertitels tijdens het opnemen. Pauzeert als de batterij bijna leeg is of de batterijbesparing aanstaat en gaat daarna verder. Een melding toont de voortgang.</string>
-    <string name="speed_either_way">In beide gevallen gaat het transcriberen door als je de app verlaat of het scherm vergrendelt, en pakt het na een onderbreking op waar het gebleven was.</string>
-    <string name="speed_card_slow_title">10 minuten audio duurt op deze telefoon ongeveer %1$d minuten, wat je ook kiest.</string>
-    <string name="speed_card_slow_body">We hebben \"Batterijvriendelijk\" voor je gekozen. Kies \"Live ondertitels\" als je ondertitels wilt tijdens het opnemen.</string>
-    <string name="speed_options_title">Opties voor notities in \"Batterijvriendelijk\"</string>
-    <string name="speed_mode_instant">Live ondertitels</string>
-    <string name="speed_mode_background">Batterijvriendelijk</string>
+    <string name="speed_title">Transcriptiesnelheid</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">We hebben de live ondertitels uitgezet omdat deze telefoon het niet bijhoudt; je kunt ze aanzetten.</string>
+    <string name="speed_slow_eta">10 minuten audio duurt op deze telefoon ongeveer %1$d minuten.</string>
+    <string name="speed_turn_on">Aanzetten</string>
+    <string name="speed_options_title">Opties voor notities in \"Zonder live ondertitels\"</string>
     <string name="speed_card_checking">Controleren hoe snel deze telefoon is…</string>
     <string name="speed_result">Laatste test: %1$s seconden werk voor elke seconde audio (%2$s model)</string>
     <string name="speed_result_none">Snelheid nog niet getest</string>
@@ -424,7 +418,7 @@
     <string name="speed_test_memory">Niet genoeg vrij geheugen om nu te testen.</string>
     <string name="speed_test_busy">Er loopt een transcriptie. Test opnieuw als deze klaar is.</string>
     <string name="speed_only_charging">Alleen tijdens opladen</string>
-    <string name="speed_only_charging_sub">Notities in \"Batterijvriendelijk\" wachten tot de telefoon aan de oplader ligt.</string>
+    <string name="speed_only_charging_sub">Notities in \"Zonder live ondertitels\" wachten tot de telefoon aan de oplader ligt.</string>
     <string name="speed_retries">Onduidelijke delen opnieuw proberen</string>
     <string name="speed_retries_sub">Langzamer, maar voorkomt weggevallen en herhaalde woorden, vooral in het Hindi. Zet uit om tijd te besparen.</string>
     <string name="speed_short_chunks">Kortere stukken (15 s)</string>
@@ -440,7 +434,7 @@
     <string name="notif_bg_paused_battery">Gepauzeerd: batterij is bijna leeg</string>
     <string name="notif_bg_paused_saver">Gepauzeerd: batterijbesparing staat aan</string>
     <string name="notif_bg_paused_storage">Gepauzeerd: opslag is bijna vol</string>
-    <string name="notif_bg_switched">Deze telefoon kan het geluid niet bijhouden, dus deze notitie is overgeschakeld naar \"Batterijvriendelijk\": hij pauzeert als de batterij bijna leeg is en gaat later verder.</string>
+    <string name="notif_bg_switched">Deze telefoon kan het geluid niet bijhouden, dus deze notitie pauzeert nu als de batterij bijna leeg is en gaat later verder.</string>
     <string name="model_desc_tiny_hi">Klein model alleen voor Hindi, voor telefoons met weinig geheugen</string>
     <string name="model_accuracy_hindi_only">Alleen Hindi</string>
     <string name="model_speed_tiny_hi">Ongeveer 1x realtime op een budgettelefoon</string>

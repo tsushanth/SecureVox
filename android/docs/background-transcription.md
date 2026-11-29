@@ -6,31 +6,36 @@ and the foreground service type were already declared).
 
 ## What the user sees
 
-The two modes are named for what they change, not for speed, because a note takes the same time in both (same engine, same 30 s
-chunks, retries on, same thread count; `DecodeSettings.INSTANT == BACKGROUND_DEFAULT`). What differs, with the code that proves it:
+One switch, in Settings: **Show live captions while recording** ("The saved transcript is made when you stop."). There is no mode to pick. The default is Automatic, which the user never sees as a word: captions are on when the speed test
+says the phone keeps up (or when there is no result yet) and off when it does not. Only when Automatic turned them off for a slow phone
+does one plain line appear under the switch, and once on the recordings screen with a one-tap **Turn on**: "We turned live captions off
+because this phone cannot keep up; you can turn them on." and "10 minutes of audio takes about N minutes on this phone." A tap on the switch
+saves the user's own answer, which then wins over the speed test. Under "Transcription speed" sit the last test, **Test speed now**, and the
+options for notes made without live captions (**Only while charging**, **Retry unclear parts**, **Shorter pieces (15 s)**).
 
-| | **Live captions** (code: Instant) | **Battery-friendly** (code: Background) | Evidence |
+Internally the switch is the old three-way choice, stored as before (`ModeChoice`: INSTANT = on, BACKGROUND = off, AUTO), so nothing in the
+speed test, the thresholds, the decision or the switch-when-it-cannot-keep-up rule changed. `LiveCaptionsSetting` holds the pure rules.
+
+What differs between the two states, with the code that proves it (the two code paths take the same time for the same audio and both keep
+going when the app is left or the screen is locked):
+
+| | Captions on (code: Instant) | Captions off (code: Background) | Evidence |
 |---|---|---|---|
-| Live captions while recording | can appear | none | `LiveCaptionPolicy.allowed` (`SpeedPolicy.kt`): Background choice, or Automatic resolving to Background, returns false |
-| Low battery (15% or less), battery saver, low storage | keeps transcribing | pauses between chunks, resumes later | `TranscriptionWorker`: pause checks run only `if (mode == BACKGROUND)`; `TranscriptionScheduler`: battery-not-low and storage-not-low constraints only on background requests |
+| Live captions while recording | can appear | none | `LiveCaptionPolicy.allowed` (`SpeedPolicy.kt`) |
+| Low battery (15% or less), battery saver, low storage | keeps transcribing | pauses between chunks, resumes later, but not while the phone is charging (low battery and battery saver; low storage and "only while charging" are separate rules) | `TranscriptionWorker`: pause checks run only `if (mode == BACKGROUND)`; `TranscriptionScheduler`: battery-not-low and storage-not-low constraints only on background requests; `JobMachine.pauseReason` |
 | "Only while charging" | not applicable | waits for the charger when switched on | `onlyWhileCharging = mode == BACKGROUND && ...` in `TranscriptionScheduler.enqueue` |
-| Retry unclear parts, Shorter pieces | not applicable | apply (both default to the same as Instant) | `SpeedPrefs.decodeFor` |
-| Cannot keep up with the audio | moves itself to Battery-friendly after two slow chunks | n/a | `PaceMonitor`, `SWITCH_CHUNKS` |
+| Retry unclear parts, Shorter pieces | not used | apply (both default to the same as captions on) | `SpeedPrefs.decodeFor` |
+| Cannot keep up with the audio | moves itself to the captions-off way after two slow chunks | n/a | `PaceMonitor`, `SWITCH_CHUNKS` |
 | Leaving the app, locking the screen | keeps going | keeps going | both run `setForeground(...)` in `TranscriptionWorker` (dataSync foreground service, notification with Cancel) |
 | Interrupted (killed, update, system stop) | resumes from the last saved chunk | resumes from the last saved chunk | `commitChunk` after every chunk, `JobMachine.resumePoint`, `Result.retry()` |
-| Total time | same | same unless paused or the options below are changed | same engine, `DecodeSettings` |
+| Total time | same | same unless paused or the options above are changed | same engine, `DecodeSettings` |
 
-So **"Fast"/"Instant" and "runs in the background" were not honest labels**: both modes run in the background as far as Android is
-concerned, and neither is faster.
+Carry-over from earlier installs (`LiveCaptionsSetting.migrate`, once per preferences file): a "Live captions" switch the user had turned off
+stays off; otherwise a saved Instant becomes on, a saved Background becomes off, and Automatic or nothing stays Automatic. The speed files are
+not backed up, so a restored phone migrates again from the backed-up switch and measures the new phone itself; the migration never touches
+the speed test results, so it does not cause a new test.
 
-- Settings > Transcription: Automatic (recommended: "We test your phone and choose the best option for you."), Live captions,
-  Battery-friendly, each with its plain-words consequence, one line saying what both do alike, the last test ("seconds of work for each
-  second of audio") and **Test speed now**. The three options that only matter to Battery-friendly notes (**Only while charging**,
-  **Retry unclear parts**, **Shorter pieces (15 s)**) sit under "Options for Battery-friendly notes".
-- The card on the recordings screen appears only when the speed test sent Automatic to Battery-friendly (a slow phone), led by the
-  consequence ("10 minutes of audio takes about N minutes on this phone, whichever you choose") with the two options and their
-  consequences side by side. On a phone that keeps up there is nothing to choose, so no card is shown.
-- A Battery-friendly note shows "Paused: ..." notices and a progress notification with the time left and **Cancel**. Partial text is saved after
+- A note that is paused shows "Paused: ..." notices and a progress notification with the time left and **Cancel**. Partial text is saved after
   every chunk and shows in the note while it runs. When it finishes, the existing "Transcript ready" notification opens it.
 - The language card from #33 is untouched.
 

@@ -200,8 +200,8 @@
     <string name="lock_unlock">Odblokuj</string>
     <string name="waveform_scrubber">Pozycja nagrania. Przeciągnij, aby przewinąć.</string>
     <string name="on_device_badge">Zatranskrybowano na tym urządzeniu</string>
-    <string name="live_captions">Napisy na żywo</string>
-    <string name="live_captions_subtitle">Pokazuj tekst podczas nagrywania. Zużywa więcej baterii; zapisany transkrypt i tak powstaje po zatrzymaniu.</string>
+    <string name="live_captions">Pokazuj napisy na żywo podczas nagrywania</string>
+    <string name="live_captions_subtitle">Zapisana transkrypcja powstaje po zatrzymaniu.</string>
     <string name="no_speech_detected">Nie wykryto mowy</string>
     <string name="no_speech_detected_hint">Nadal możesz odtworzyć nagranie lub ponownie je zatranskrybować większym modelem.</string>
     <string name="upgrade_model_title">Uzyskaj dokładniejsze transkrypty</string>
@@ -406,18 +406,12 @@
         <item quantity="other">%1$d słowa</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Jak transkrybować</string>
-    <string name="speed_mode_auto">Automatyczna (zalecane)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Przetestujemy Twój telefon i wybierzemy dla Ciebie najlepszą opcję.</string>
-    <string name="speed_mode_instant_desc">Podczas nagrywania mogą pojawiać się napisy na żywo. Transkrypcja trwa nawet przy niskim poziomie baterii lub włączonym oszczędzaniu baterii. Jeśli nie nadąża za dźwiękiem, sama przełącza się na „Oszczędzanie baterii”.</string>
-    <string name="speed_mode_background_desc">Bez napisów na żywo podczas nagrywania. Wstrzymuje się przy niskim poziomie baterii lub włączonym oszczędzaniu baterii, a potem jest wznawiana. Powiadomienie pokazuje postęp.</string>
-    <string name="speed_either_way">W obu przypadkach transkrypcja trwa dalej, gdy wyjdziesz z aplikacji lub zablokujesz ekran, a po przerwaniu wznawia od miejsca, w którym się zatrzymała.</string>
-    <string name="speed_card_slow_title">10 minut nagrania jest transkrybowane na tym telefonie przez około %1$d min, niezależnie od wyboru.</string>
-    <string name="speed_card_slow_body">Wybraliśmy dla Ciebie „Oszczędzanie baterii”. Wybierz „Napisy na żywo”, jeśli chcesz napisy podczas nagrywania.</string>
-    <string name="speed_options_title">Opcje dla notatek w trybie „Oszczędzanie baterii”</string>
-    <string name="speed_mode_instant">Napisy na żywo</string>
-    <string name="speed_mode_background">Oszczędzanie baterii</string>
+    <string name="speed_title">Szybkość transkrypcji</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Wyłączyliśmy napisy na żywo, bo ten telefon za nimi nie nadąża; możesz je włączyć.</string>
+    <string name="speed_slow_eta">10 minut nagrania jest transkrybowane na tym telefonie przez około %1$d min.</string>
+    <string name="speed_turn_on">Włącz</string>
+    <string name="speed_options_title">Opcje dla notatek w trybie „Bez napisów na żywo”</string>
     <string name="speed_card_checking">Sprawdzanie, jak szybki jest ten telefon…</string>
     <string name="speed_result">Ostatni test: %1$s s pracy na każdą sekundę nagrania (model %2$s)</string>
     <string name="speed_result_none">Szybkość jeszcze nie testowana</string>
@@ -426,7 +420,7 @@
     <string name="speed_test_memory">Za mało wolnej pamięci, aby przetestować teraz.</string>
     <string name="speed_test_busy">Transkrypcja jest w trakcie. Przetestuj ponownie, gdy się zakończy.</string>
     <string name="speed_only_charging">Tylko podczas ładowania</string>
-    <string name="speed_only_charging_sub">Notatki w trybie „Oszczędzanie baterii” czekają, aż telefon zostanie podłączony do ładowarki.</string>
+    <string name="speed_only_charging_sub">Notatki w trybie „Bez napisów na żywo” czekają, aż telefon zostanie podłączony do ładowarki.</string>
     <string name="speed_retries">Powtórz niejasne fragmenty</string>
     <string name="speed_retries_sub">Wolniej, ale zapobiega gubieniu i powtarzaniu słów, głównie w hindi. Wyłącz, aby zaoszczędzić czas.</string>
     <string name="speed_short_chunks">Krótsze fragmenty (15 s)</string>
@@ -442,7 +436,7 @@
     <string name="notif_bg_paused_battery">Wstrzymano: niski poziom baterii</string>
     <string name="notif_bg_paused_saver">Wstrzymano: włączony tryb oszczędzania baterii</string>
     <string name="notif_bg_paused_storage">Wstrzymano: pamięć jest prawie pełna</string>
-    <string name="notif_bg_switched">Ten telefon nie nadąża za dźwiękiem, więc ta notatka przełączyła się na „Oszczędzanie baterii”: wstrzymuje się przy niskim poziomie baterii i wznawia później.</string>
+    <string name="notif_bg_switched">Ten telefon nie nadąża za dźwiękiem, więc ta notatka będzie teraz wstrzymywana przy niskim poziomie baterii i wznawiana później.</string>
     <string name="model_desc_tiny_hi">Mały model tylko dla języka hindi, dla telefonów z małą pamięcią</string>
     <string name="model_accuracy_hindi_only">Tylko hindi</string>
     <string name="model_speed_tiny_hi">Około 1x czasu rzeczywistego na telefonie budżetowym</string>

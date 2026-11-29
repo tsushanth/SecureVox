@@ -181,8 +181,8 @@
     <string name="lock_unlock">Avaa lukitus</string>
     <string name="waveform_scrubber">Tallenteen kohta. Hae vetämällä.</string>
     <string name="on_device_badge">Litteroitu tällä laitteella</string>
-    <string name="live_captions">Reaaliaikaiset tekstitykset</string>
-    <string name="live_captions_subtitle">Näytä teksti tallennuksen aikana. Kuluttaa enemmän akkua; tallennettu litterointi tehdään silti, kun lopetat.</string>
+    <string name="live_captions">Näytä reaaliaikaiset tekstitykset tallennuksen aikana</string>
+    <string name="live_captions_subtitle">Tallennettu litteraatti tehdään, kun lopetat.</string>
     <string name="no_speech_detected">Puhetta ei havaittu</string>
     <string name="no_speech_detected_hint">Voit silti toistaa tallenteen tai litteroida sen uudelleen suuremmalla mallilla.</string>
     <string name="upgrade_model_title">Saat tarkempia litterointeja</string>
@@ -380,18 +380,12 @@
         <item quantity="other">%1$d sanaa</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Litteroinnin tapa</string>
-    <string name="speed_mode_auto">Automaattinen (suositus)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Testaamme puhelimesi ja valitsemme sinulle parhaan vaihtoehdon.</string>
-    <string name="speed_mode_instant_desc">Tekstitykset voivat näkyä tallennuksen aikana. Litterointi jatkuu, vaikka akku olisi vähissä tai virransäästö päällä. Jos se ei pysy äänen tahdissa, se siirtyy itse tilaan ”Akkua säästävä”.</string>
-    <string name="speed_mode_background_desc">Ei tekstityksiä tallennuksen aikana. Keskeytyy, kun akku on vähissä tai virransäästö on päällä, ja jatkuu sitten. Ilmoitus näyttää edistymisen.</string>
-    <string name="speed_either_way">Kummassakin tapauksessa litterointi jatkuu, kun poistut sovelluksesta tai lukitset näytön, ja jatkuu keskeytyksen jälkeen siitä, mihin se jäi.</string>
-    <string name="speed_card_slow_title">10 minuutin ääni litteroidaan tällä puhelimella noin %1$d minuutissa, kumman tahansa valitset.</string>
-    <string name="speed_card_slow_body">Valitsimme sinulle tilan ”Akkua säästävä”. Valitse ”Reaaliaikaiset tekstitykset”, jos haluat tekstitykset tallennuksen aikana.</string>
-    <string name="speed_options_title">Tilan ”Akkua säästävä” muistiinpanojen asetukset</string>
-    <string name="speed_mode_instant">Reaaliaikaiset tekstitykset</string>
-    <string name="speed_mode_background">Akkua säästävä</string>
+    <string name="speed_title">Litteroinnin nopeus</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Poistimme reaaliaikaiset tekstitykset käytöstä, koska tämä puhelin ei pysy mukana; voit ottaa ne käyttöön.</string>
+    <string name="speed_slow_eta">10 minuutin ääni litteroidaan tällä puhelimella noin %1$d minuutissa.</string>
+    <string name="speed_turn_on">Ota käyttöön</string>
+    <string name="speed_options_title">Tilan ”Ilman reaaliaikaisia tekstityksiä” muistiinpanojen asetukset</string>
     <string name="speed_card_checking">Tarkistetaan, kuinka nopea tämä puhelin on…</string>
     <string name="speed_result">Viimeisin testi: %1$s sekuntia työtä jokaista äänisekuntia kohti (%2$s-malli)</string>
     <string name="speed_result_none">Nopeutta ei ole testattu vielä</string>
@@ -400,7 +394,7 @@
     <string name="speed_test_memory">Vapaata muistia ei ole tarpeeksi testiin juuri nyt.</string>
     <string name="speed_test_busy">Litterointi on käynnissä. Testaa uudelleen, kun se on valmis.</string>
     <string name="speed_only_charging">Vain laturiin kytkettynä</string>
-    <string name="speed_only_charging_sub">Tilan ”Akkua säästävä” muistiinpanot odottavat, kunnes puhelin on kytketty laturiin.</string>
+    <string name="speed_only_charging_sub">Tilan ”Ilman reaaliaikaisia tekstityksiä” muistiinpanot odottavat, kunnes puhelin on kytketty laturiin.</string>
     <string name="speed_retries">Yritä epäselvät kohdat uudelleen</string>
     <string name="speed_retries_sub">Hitaampi, mutta välttää pudonneet ja toistuvat sanat, lähinnä hindin kielessä. Poista käytöstä säästääksesi aikaa.</string>
     <string name="speed_short_chunks">Lyhyemmät osat (15 s)</string>
@@ -416,7 +410,7 @@
     <string name="notif_bg_paused_battery">Keskeytetty: akku on vähissä</string>
     <string name="notif_bg_paused_saver">Keskeytetty: virransäästö on päällä</string>
     <string name="notif_bg_paused_storage">Keskeytetty: tallennustila on loppumassa</string>
-    <string name="notif_bg_switched">Tämä puhelin ei pysy äänen tahdissa, joten tämä muistiinpano siirtyi tilaan ”Akkua säästävä”: se keskeytyy, kun akku on vähissä, ja jatkuu myöhemmin.</string>
+    <string name="notif_bg_switched">Tämä puhelin ei pysy äänen tahdissa, joten tämä muistiinpano keskeytyy nyt, kun akku on vähissä, ja jatkuu myöhemmin.</string>
     <string name="model_desc_tiny_hi">Pieni, vain hindin kielen malli puhelimille, joissa on vähän muistia</string>
     <string name="model_accuracy_hindi_only">Vain hindi</string>
     <string name="model_speed_tiny_hi">Noin 1x reaaliaika edullisella puhelimella</string>

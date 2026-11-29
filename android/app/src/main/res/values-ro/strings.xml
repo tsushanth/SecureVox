@@ -181,8 +181,8 @@
     <string name="lock_unlock">Deblochează</string>
     <string name="waveform_scrubber">Poziția înregistrării. Trage pentru a derula.</string>
     <string name="on_device_badge">Transcris pe acest dispozitiv</string>
-    <string name="live_captions">Subtitrări în timp real</string>
-    <string name="live_captions_subtitle">Afișează textul în timp ce înregistrezi. Consumă mai multă baterie; transcrierea salvată se face în continuare când oprești.</string>
+    <string name="live_captions">Afișează subtitrări în timp real în timpul înregistrării</string>
+    <string name="live_captions_subtitle">Transcrierea salvată se face când oprești.</string>
     <string name="no_speech_detected">Nu a fost detectată vorbire</string>
     <string name="no_speech_detected_hint">Poți totuși reda înregistrarea sau o poți transcrie din nou cu un model mai mare.</string>
     <string name="upgrade_model_title">Obține transcrieri mai precise</string>
@@ -381,18 +381,12 @@
         <item quantity="other">%1$d de cuvinte</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Cum se transcrie</string>
-    <string name="speed_mode_auto">Automat (recomandat)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Îți testăm telefonul și alegem cea mai bună opțiune pentru tine.</string>
-    <string name="speed_mode_instant_desc">În timpul înregistrării pot apărea subtitrări în timp real. Transcrierea continuă chiar și când bateria este slabă sau economisirea bateriei este activă. Dacă nu ține pasul cu sunetul, trece singură la „Economisire baterie”.</string>
-    <string name="speed_mode_background_desc">Fără subtitrări în timp real în timpul înregistrării. Se oprește când bateria este slabă sau economisirea bateriei este activă, apoi continuă. O notificare arată progresul.</string>
-    <string name="speed_either_way">În ambele cazuri, transcrierea continuă dacă ieși din aplicație sau blochezi ecranul și reia de unde a rămas dacă ceva o întrerupe.</string>
-    <string name="speed_card_slow_title">10 minute de audio durează aproximativ %1$d minute pe acest telefon, indiferent ce alegi.</string>
-    <string name="speed_card_slow_body">Am ales „Economisire baterie” pentru tine. Alege „Subtitrări în timp real” dacă vrei subtitrări în timpul înregistrării.</string>
-    <string name="speed_options_title">Opțiuni pentru notele „Economisire baterie”</string>
-    <string name="speed_mode_instant">Subtitrări în timp real</string>
-    <string name="speed_mode_background">Economisire baterie</string>
+    <string name="speed_title">Viteza de transcriere</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Am dezactivat subtitrările în timp real pentru că acest telefon nu ține pasul; le poți activa.</string>
+    <string name="speed_slow_eta">10 minute de audio durează aproximativ %1$d minute pe acest telefon.</string>
+    <string name="speed_turn_on">Activează</string>
+    <string name="speed_options_title">Opțiuni pentru notele „Fără subtitrări în timp real”</string>
     <string name="speed_card_checking">Se verifică cât de rapid este acest telefon…</string>
     <string name="speed_result">Ultimul test: %1$s secunde de lucru pentru fiecare secundă de audio (model %2$s)</string>
     <string name="speed_result_none">Viteza nu a fost testată încă</string>
@@ -401,7 +395,7 @@
     <string name="speed_test_memory">Nu este suficientă memorie liberă pentru a testa acum.</string>
     <string name="speed_test_busy">O transcriere este în curs. Testează din nou când se termină.</string>
     <string name="speed_only_charging">Doar în timpul încărcării</string>
-    <string name="speed_only_charging_sub">Notele „Economisire baterie” așteaptă până când telefonul este conectat la încărcător.</string>
+    <string name="speed_only_charging_sub">Notele „Fără subtitrări în timp real” așteaptă până când telefonul este conectat la încărcător.</string>
     <string name="speed_retries">Reîncearcă părțile neclare</string>
     <string name="speed_retries_sub">Mai lent, dar evita cuvintele omise si repetate, mai ales in hindi. Dezactiveaza pentru a economisi timp.</string>
     <string name="speed_short_chunks">Fragmente mai scurte (15 s)</string>
@@ -417,7 +411,7 @@
     <string name="notif_bg_paused_battery">În pauză: bateria este scăzută</string>
     <string name="notif_bg_paused_saver">În pauză: economisirea bateriei este activă</string>
     <string name="notif_bg_paused_storage">În pauză: spațiul de stocare este aproape plin</string>
-    <string name="notif_bg_switched">Acest telefon nu ține pasul cu sunetul, așa că această notă a trecut la „Economisire baterie”: se oprește când bateria este slabă și continuă mai târziu.</string>
+    <string name="notif_bg_switched">Acest telefon nu ține pasul cu sunetul, așa că această notă se va opri acum când bateria este slabă și va continua mai târziu.</string>
     <string name="model_desc_tiny_hi">Model mic doar pentru hindi, pentru telefoane cu memorie redusă</string>
     <string name="model_accuracy_hindi_only">Doar hindi</string>
     <string name="model_speed_tiny_hi">Circa 1x timp real pe un telefon accesibil</string>

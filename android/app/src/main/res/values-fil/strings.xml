@@ -200,8 +200,8 @@
     <string name="lock_unlock">I-unlock</string>
     <string name="waveform_scrubber">Posisyon ng recording. I-drag para mag-seek.</string>
     <string name="on_device_badge">Na-transcribe sa device na ito</string>
-    <string name="live_captions">Live caption</string>
-    <string name="live_captions_subtitle">Ipakita ang text habang nagre-record ka. Mas malakas sa baterya; ginagawa pa rin ang naka-save na transcript kapag huminto ka.</string>
+    <string name="live_captions">Ipakita ang live caption habang nagre-record</string>
+    <string name="live_captions_subtitle">Ginagawa ang naka-save na transcript kapag huminto ka.</string>
     <string name="no_speech_detected">Walang natukoy na pagsasalita</string>
     <string name="no_speech_detected_hint">Puwede mo pa ring i-play ang recording, o i-transcribe ito muli gamit ang mas malaking model.</string>
     <string name="upgrade_model_title">Kumuha ng mas tumpak na transcript</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d salita</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Paano mag-transcribe</string>
-    <string name="speed_mode_auto">Awtomatiko (inirerekomenda)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Susubukan namin ang telepono mo at pipiliin ang pinakamahusay na opsyon para sa iyo.</string>
-    <string name="speed_mode_instant_desc">Maaaring lumabas ang mga live caption habang nagre-record ka. Patuloy ang pag-transcribe kahit mahina ang baterya o naka-on ang battery saver. Kung hindi nito masabayan ang audio, kusa itong lilipat sa \"Magaan sa baterya\".</string>
-    <string name="speed_mode_background_desc">Walang live caption habang nagre-record. Humihinto kapag mahina ang baterya o naka-on ang battery saver, at itutuloy pagkatapos. Ipinapakita ng notification ang progreso.</string>
-    <string name="speed_either_way">Sa alinmang opsyon, magpapatuloy ang pag-transcribe kung aalis ka sa app o ila-lock ang screen, at itutuloy mula sa pinaghintuan kung maantala.</string>
-    <string name="speed_card_slow_title">Humigit-kumulang %1$d minuto ang kailangan ng teleponong ito para sa 10 minutong audio, alinman ang piliin mo.</string>
-    <string name="speed_card_slow_body">Pinili namin ang \"Magaan sa baterya\" para sa iyo. Piliin ang \"Live caption\" kung gusto mo ng caption habang nagre-record.</string>
-    <string name="speed_options_title">Mga opsyon para sa mga tala na \"Magaan sa baterya\"</string>
-    <string name="speed_mode_instant">Live caption</string>
-    <string name="speed_mode_background">Magaan sa baterya</string>
+    <string name="speed_title">Bilis ng transkripsyon</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Pinatay namin ang live caption dahil hindi ito masabayan ng teleponong ito; maaari mo itong i-on.</string>
+    <string name="speed_slow_eta">Humigit-kumulang %1$d minuto ang kailangan ng teleponong ito para sa 10 minutong audio.</string>
+    <string name="speed_turn_on">I-on</string>
+    <string name="speed_options_title">Mga opsyon para sa mga tala na \"Walang live caption\"</string>
     <string name="speed_card_checking">Sinusuri kung gaano kabilis ang teleponong ito…</string>
     <string name="speed_result">Huling pagsubok: %1$s segundong trabaho para sa bawat segundo ng audio (%2$s model)</string>
     <string name="speed_result_none">Hindi pa nasusubukan ang bilis</string>
@@ -424,7 +418,7 @@
     <string name="speed_test_memory">Hindi sapat ang libreng memory para subukan ngayon.</string>
     <string name="speed_test_busy">May nagsasagawang transkripsyon. Subukan ulit kapag tapos na.</string>
     <string name="speed_only_charging">Habang naka-charge lang</string>
-    <string name="speed_only_charging_sub">Maghihintay ang mga tala na \"Magaan sa baterya\" hanggang maisaksak ang telepono.</string>
+    <string name="speed_only_charging_sub">Maghihintay ang mga tala na \"Walang live caption\" hanggang maisaksak ang telepono.</string>
     <string name="speed_retries">Ulitin ang hindi malinaw na bahagi</string>
     <string name="speed_retries_sub">Mas mabagal, pero iniiwasan ang nawawala at inuulit na mga salita, lalo na sa Hindi. I-off para makatipid ng oras.</string>
     <string name="speed_short_chunks">Mas maikling bahagi (15 s)</string>
@@ -440,7 +434,7 @@
     <string name="notif_bg_paused_battery">Nakapause: mababa ang baterya</string>
     <string name="notif_bg_paused_saver">Nakapause: nakabukas ang battery saver</string>
     <string name="notif_bg_paused_storage">Nakapause: halos puno na ang storage</string>
-    <string name="notif_bg_switched">Hindi masabayan ng teleponong ito ang audio, kaya lumipat ang talang ito sa \"Magaan sa baterya\": hihinto ito kapag mahina ang baterya at itutuloy mamaya.</string>
+    <string name="notif_bg_switched">Hindi masabayan ng teleponong ito ang audio, kaya hihinto na ang talang ito kapag mahina ang baterya at itutuloy mamaya.</string>
     <string name="model_desc_tiny_hi">Maliit na modelong Hindi lang para sa teleponong may kaunting memory</string>
     <string name="model_accuracy_hindi_only">Hindi lang</string>
     <string name="model_speed_tiny_hi">Humigit-kumulang 1x real time sa murang telepono</string>

@@ -407,8 +407,8 @@ fun RecordingsScreen(
                 )
             }
 
-            // Speed of this phone for transcription: measured once in the background, then which way notes will run.
-            com.securevox.app.speed.SpeedModeCard(enabled = !isRecording && hasModel && !showModelUpgrade)
+            // Speed of this phone for transcription: measured once in the background; one line only if that turned live captions off.
+            com.securevox.app.speed.LiveCaptionsNote(enabled = !isRecording && hasModel && !showModelUpgrade)
 
             // One-time question about anonymous crash reports; not stacked on top of the model upgrade card.
             if (showReportsPrompt && !isRecording && !showModelUpgrade) {

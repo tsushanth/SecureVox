@@ -237,9 +237,9 @@ object LiveCaptionPolicy {
      * Captions re-run the model every couple of seconds, so they only make sense on a phone that keeps up with real time, and not
      * next to a running note's model.
      *  - a speech model is already loaded by a note or the probe: no
-     *  - the user chose "Runs in the background" (because the phone is slow): no. This was inverted before: only Automatic was gated.
-     *  - the user chose "Fast on this phone": yes, their call
-     *  - Automatic: the measurement decides; with no measurement (lost result, first run) captions stay on, as they always were
+     *  - the user switched live captions off ([ModeChoice.BACKGROUND]): no
+     *  - the user switched live captions on ([ModeChoice.INSTANT]): yes, their call
+     *  - Automatic: the measurement decides; with no measurement (lost result, first run, skipped test) captions stay on, as they always were
      */
     fun allowed(choice: ModeChoice, measuredRtf: Double?, isLowRamDevice: Boolean, modelHeld: Boolean): Boolean = when {
         modelHeld -> false
@@ -380,9 +380,17 @@ object ThreadPolicy {
 
 /** Decoder and chunk settings for a batch job, from Settings. Defaults are the speed-first ones. */
 data class DecodeSettings(
-    /** True: no retry at a higher temperature (about 4x faster for Hindi on a small phone; accuracy effect not yet measured). */
+    /**
+     * True: no retry at a higher temperature. Saves CPU time (retries cost Hindi 2.3x for the compact model and 1.6x for base, see
+     * [SpeedPolicy.HINDI_RETRY_COST_FACTOR]) but is measured less accurate on long audio: Hindi tiny 18.2 WER points worse, base 7.3,
+     * English unchanged (tools/lang-bench/background-decoding-results.md).
+     */
     val retriesOff: Boolean,
-    /** 15 s chunks instead of 30 s (about 20% faster for Hindi on a small phone; accuracy NOT measured, so off by default). */
+    /**
+     * 15 s chunks instead of 30 s. Off by default: measured 7 to 12 WER points worse for English on stitched audio; Hindi is not
+     * distinguishable (wide intervals). The speed gain (about 20% for Hindi on one phone's little cores) comes from a single device
+     * test, not from the accuracy measurements.
+     */
     val shortChunks: Boolean
 ) {
     val chunkSamples: Int get() = (if (shortChunks) SHORT_CHUNK_SECONDS else DEFAULT_CHUNK_SECONDS) * SAMPLE_RATE
