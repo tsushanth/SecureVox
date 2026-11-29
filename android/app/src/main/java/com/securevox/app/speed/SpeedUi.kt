@@ -102,7 +102,7 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
     }
 
     // A fast phone has no real trade-off to explain: Automatic keeps live captions on and nothing needs choosing. The choice is
-    // shown only where it matters (a phone whose speed test sent Automatic to Battery-friendly) and only while the setting is
+    // shown only where it matters (a phone whose speed test sent Automatic to "Without live captions") and only while the setting is
     // Automatic: someone who already picked in Settings is not told what "we chose". Both stay in Settings.
     if (!ChoiceCardPolicy.visible(choice, ui.record != null, ui.running, recommended)) return
 
@@ -114,7 +114,7 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
             return@Column
         }
         if (ui.record == null) {
-            // Could not measure now (hot, busy, little memory): say so once and keep Battery-friendly as the safe default.
+            // Could not measure now (hot, busy, little memory): say so once. Automatic with no result keeps the app's old behaviour (live captions on, see SpeedPolicy.autoMode) until a test succeeds.
             skipText(ui.skipped)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             TextButton(onClick = { SpeedPrefs.setCardDismissed(context, true); dismissed = true }) { Text(stringResource(R.string.not_now)) }
             return@Column
