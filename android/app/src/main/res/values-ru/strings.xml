@@ -406,23 +406,27 @@
         <item quantity="other">%1$d слова</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Скорость транскрибации</string>
+    <string name="speed_title">Как транскрибировать</string>
     <string name="speed_mode_auto">Автоматически (рекомендуется)</string>
-    <string name="speed_mode_instant">Быстро на этом телефоне</string>
-    <string name="speed_mode_background">Выполняется в фоне</string>
-    <string name="speed_mode_background_eta">Выполняется в фоне (около %1$d мин на 10 мин аудио)</string>
-    <string name="speed_card_title">Как этому телефону транскрибировать?</string>
+    <!-- Plain-language speed choice. Machine-written; needs native review. -->
+    <string name="speed_mode_auto_desc">Мы проверим ваш телефон и выберем лучший вариант.</string>
+    <string name="speed_mode_instant_desc">Во время записи могут появляться субтитры. Транскрибирование продолжается, даже если заряд низкий или включён режим энергосбережения. Если оно не успевает за звуком, то само переключается на «Экономия заряда».</string>
+    <string name="speed_mode_background_desc">Без субтитров во время записи. При низком заряде или включённом энергосбережении приостанавливается, а затем продолжается. Уведомление показывает ход выполнения.</string>
+    <string name="speed_either_way">В обоих случаях транскрибирование продолжается, если выйти из приложения или заблокировать экран, и после прерывания продолжается с того места, где остановилось.</string>
+    <string name="speed_card_slow_title">10 минут аудио обрабатываются на этом телефоне примерно %1$d мин, что бы вы ни выбрали.</string>
+    <string name="speed_card_slow_body">Мы выбрали для вас «Экономия заряда». Выберите «Субтитры в реальном времени», если хотите видеть субтитры во время записи.</string>
+    <string name="speed_options_title">Параметры для заметок в режиме «Экономия заряда»</string>
+    <string name="speed_mode_instant">Субтитры в реальном времени</string>
+    <string name="speed_mode_background">Экономия заряда</string>
     <string name="speed_card_checking">Проверяем, насколько быстр этот телефон…</string>
-    <string name="speed_card_fast">Этот телефон достаточно быстр, чтобы транскрибировать, пока вы ждёте.</string>
-    <string name="speed_card_background">Этот телефон работает медленнее реального времени. Заметки ставятся в очередь и завершаются в фоне, с уведомлением. Вы можете продолжать пользоваться телефоном.</string>
-    <string name="speed_result">Тест скорости: %1$s x реального времени (модель %2$s)</string>
+    <string name="speed_result">Последний тест: %1$s с работы на каждую секунду аудио (модель %2$s)</string>
     <string name="speed_result_none">Скорость ещё не проверена</string>
     <string name="speed_test_now">Проверить скорость сейчас</string>
     <string name="speed_test_hot">Телефон слишком горячий для проверки. Попробуйте снова через несколько минут.</string>
     <string name="speed_test_memory">Недостаточно свободной памяти для проверки сейчас.</string>
     <string name="speed_test_busy">Выполняется транскрибация. Проверьте скорость снова после её завершения.</string>
     <string name="speed_only_charging">Только при зарядке</string>
-    <string name="speed_only_charging_sub">Фоновые заметки ждут, пока телефон не подключат к зарядке.</string>
+    <string name="speed_only_charging_sub">Заметки в режиме «Экономия заряда» ждут, пока телефон не будет подключён к зарядке.</string>
     <string name="speed_retries">Повторять нечёткие фрагменты</string>
     <string name="speed_retries_sub">Медленнее, но без пропущенных и повторяющихся слов, в основном на хинди. Отключите, чтобы сэкономить время.</string>
     <string name="speed_short_chunks">Более короткие фрагменты (15 с)</string>
@@ -430,7 +434,7 @@
     <string name="speed_build_fast">Используется более быстрая сборка для процессора этого телефона.</string>
     <string name="speed_build_standard">Используется стандартная сборка.</string>
     <string name="speed_queued_eta">Выполняется в фоне, около %1$d мин</string>
-    <string name="notif_bg_title">Транскрибация в фоне</string>
+    <string name="notif_bg_title">Транскрибирование записи</string>
     <string name="notif_bg_text">%1$d%% готово, осталось около %2$d мин</string>
     <string name="notif_bg_text_nominutes">%1$d%% готово</string>
     <string name="notif_bg_cancel">Отмена</string>
@@ -438,7 +442,7 @@
     <string name="notif_bg_paused_battery">Пауза: низкий заряд батареи</string>
     <string name="notif_bg_paused_saver">Пауза: включён режим энергосбережения</string>
     <string name="notif_bg_paused_storage">Пауза: почти не осталось места в хранилище</string>
-    <string name="notif_bg_switched">На этом телефоне медленнее реального времени, поэтому заметка продолжает обрабатываться в фоне.</string>
+    <string name="notif_bg_switched">Этот телефон не успевает за звуком, поэтому эта заметка переключилась на «Экономия заряда»: при низком заряде она приостанавливается и продолжится позже.</string>
     <string name="model_desc_tiny_hi">Небольшая модель только для хинди для телефонов с малым объёмом памяти</string>
     <string name="model_accuracy_hindi_only">Только хинди</string>
     <string name="model_speed_tiny_hi">Около 1x реального времени на бюджетном телефоне</string>

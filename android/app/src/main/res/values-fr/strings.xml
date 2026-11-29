@@ -404,23 +404,27 @@
         <item quantity="other">%1$d mots</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Vitesse de transcription</string>
+    <string name="speed_title">Mode de transcription</string>
     <string name="speed_mode_auto">Automatique (recommandé)</string>
-    <string name="speed_mode_instant">Rapide sur ce téléphone</string>
-    <string name="speed_mode_background">S\'exécute en arrière-plan</string>
-    <string name="speed_mode_background_eta">S\'exécute en arrière-plan (environ %1$d min pour 10 min d\'audio)</string>
-    <string name="speed_card_title">Comment ce téléphone doit-il transcrire ?</string>
+    <!-- Plain-language speed choice. Machine-written; needs native review. -->
+    <string name="speed_mode_auto_desc">Nous testons votre téléphone et choisissons la meilleure option pour vous.</string>
+    <string name="speed_mode_instant_desc">Des sous-titres en direct peuvent apparaître pendant l\'enregistrement. La transcription continue même quand la batterie est faible ou que l\'économiseur de batterie est activé. Si elle ne suit pas le rythme de l\'audio, elle passe d\'elle-même à « Économe en batterie ».</string>
+    <string name="speed_mode_background_desc">Pas de sous-titres en direct pendant l\'enregistrement. Se met en pause quand la batterie est faible ou que l\'économiseur de batterie est activé, puis reprend. Une notification indique la progression.</string>
+    <string name="speed_either_way">Dans les deux cas, la transcription continue si vous quittez l\'appli ou verrouillez l\'écran, et reprend là où elle s\'est arrêtée en cas d\'interruption.</string>
+    <string name="speed_card_slow_title">10 minutes d\'audio prennent environ %1$d minutes sur ce téléphone, quel que soit votre choix.</string>
+    <string name="speed_card_slow_body">Nous avons choisi « Économe en batterie » pour vous. Choisissez « Sous-titres en direct » si vous voulez des sous-titres pendant l\'enregistrement.</string>
+    <string name="speed_options_title">Options des notes en mode « Économe en batterie »</string>
+    <string name="speed_mode_instant">Sous-titres en direct</string>
+    <string name="speed_mode_background">Économe en batterie</string>
     <string name="speed_card_checking">Vérification de la rapidité de ce téléphone…</string>
-    <string name="speed_card_fast">Ce téléphone est assez rapide pour transcrire pendant que vous attendez.</string>
-    <string name="speed_card_background">Ce téléphone est plus lent que le temps réel ici. Les notes sont mises en file d\'attente et se terminent en arrière-plan, avec une notification. Vous pouvez continuer à utiliser le téléphone.</string>
-    <string name="speed_result">Test de vitesse : %1$s x temps réel (modèle %2$s)</string>
+    <string name="speed_result">Dernier test : %1$s secondes de travail pour chaque seconde d\'audio (modèle %2$s)</string>
     <string name="speed_result_none">Vitesse non testée pour le moment</string>
     <string name="speed_test_now">Tester la vitesse maintenant</string>
     <string name="speed_test_hot">Le téléphone est trop chaud pour effectuer le test. Réessayez dans quelques minutes.</string>
     <string name="speed_test_memory">Pas assez de mémoire disponible pour tester maintenant.</string>
     <string name="speed_test_busy">Une transcription est en cours. Testez à nouveau une fois terminée.</string>
     <string name="speed_only_charging">Uniquement en charge</string>
-    <string name="speed_only_charging_sub">Les notes en arrière-plan attendent que le téléphone soit branché.</string>
+    <string name="speed_only_charging_sub">Les notes en mode « Économe en batterie » attendent que le téléphone soit branché.</string>
     <string name="speed_retries">Retenter les passages peu clairs</string>
     <string name="speed_retries_sub">Plus lent, mais évite les mots perdus ou répétés, surtout en hindi. Désactivez pour gagner du temps.</string>
     <string name="speed_short_chunks">Segments plus courts (15 s)</string>
@@ -428,7 +432,7 @@
     <string name="speed_build_fast">Utilisation de la version optimisée pour le processeur de ce téléphone.</string>
     <string name="speed_build_standard">Utilisation de la version standard.</string>
     <string name="speed_queued_eta">S\'exécute en arrière-plan, environ %1$d min</string>
-    <string name="notif_bg_title">Transcription en arrière-plan</string>
+    <string name="notif_bg_title">Transcription de l\u2019enregistrement</string>
     <string name="notif_bg_text">%1$d%% terminé, environ %2$d min restantes</string>
     <string name="notif_bg_text_nominutes">%1$d%% terminé</string>
     <string name="notif_bg_cancel">Annuler</string>
@@ -436,7 +440,7 @@
     <string name="notif_bg_paused_battery">En pause : batterie faible</string>
     <string name="notif_bg_paused_saver">En pause : économiseur de batterie activé</string>
     <string name="notif_bg_paused_storage">En pause : stockage presque plein</string>
-    <string name="notif_bg_switched">Plus lent que le temps réel sur ce téléphone, donc cette note continue en arrière-plan.</string>
+    <string name="notif_bg_switched">Ce téléphone ne suit pas le rythme de l\'audio, donc cette note est passée en « Économe en batterie » : elle se met en pause quand la batterie est faible et reprend plus tard.</string>
     <string name="model_desc_tiny_hi">Petit modèle réservé au hindi pour les téléphones ayant peu de mémoire</string>
     <string name="model_accuracy_hindi_only">Hindi uniquement</string>
     <string name="model_speed_tiny_hi">Environ 1x temps réel sur un téléphone d\'entrée de gamme</string>

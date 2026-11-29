@@ -1,0 +1,78 @@
+package com.securevox.app.speed
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/**
+ * The wording of the transcription choice (Settings > Transcription, the card on the recordings screen, the progress
+ * notification). Every locale carries the same keys with the same placeholders as English, nothing shown to the user uses
+ * the internal names, and the strings that were replaced are gone everywhere.
+ */
+class SpeedChoiceWordingTest {
+    private val changedKeys = listOf(
+        "speed_title", "speed_mode_instant", "speed_mode_background", "speed_mode_auto_desc", "speed_mode_instant_desc",
+        "speed_mode_background_desc", "speed_either_way", "speed_card_slow_title", "speed_card_slow_body", "speed_options_title",
+        "speed_result", "speed_only_charging_sub", "notif_bg_title", "notif_bg_switched"
+    )
+    private val removedKeys = listOf("speed_card_title", "speed_card_fast", "speed_card_background", "speed_mode_background_eta")
+
+    private fun res(): File = listOf(File("src/main/res"), File("app/src/main/res")).first { it.isDirectory }
+
+    private fun strings(file: File): Map<String, String> =
+        Regex("""<string name="([^"]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).findAll(file.readText())
+            .associate { it.groupValues[1] to it.groupValues[2] }
+
+    private fun placeholders(s: String): List<String> = Regex("""%\d\$[ds]""").findAll(s).map { it.value }.sorted().toList()
+
+    private fun locales(): List<File> =
+        res().listFiles { f -> f.isDirectory && f.name.startsWith("values-") && File(f, "strings.xml").exists() }!!.sortedBy { it.name }
+
+    @Test
+    fun everyLocaleHasTheChangedKeysWithTheEnglishPlaceholders() {
+        val english = strings(File(res(), "values/strings.xml"))
+        val folders = locales()
+        assertTrue("expected 29 locale folders, found ${folders.size}", folders.size >= 29)
+        for (dir in folders) {
+            val t = strings(File(dir, "strings.xml"))
+            for (key in changedKeys) {
+                val value = t[key]
+                assertTrue("${dir.name} is missing $key", !value.isNullOrBlank())
+                assertEquals("${dir.name} $key placeholders", placeholders(english.getValue(key)), placeholders(value!!))
+                // None of these goes through a percent-bearing format except as an argument: a stray or doubled % would show on screen.
+                assertFalse("${dir.name} $key carries a percent sign", value.contains('%') && placeholders(value).isEmpty())
+                assertFalse("${dir.name} $key has an unescaped apostrophe or quote", Regex("""(?<!\\)['"]""").containsMatchIn(value))
+                assertFalse("${dir.name} $key still holds an English template marker", value.contains("{B}") || value.contains("{L}"))
+            }
+            for (key in removedKeys) assertFalse("${dir.name} still has the replaced string $key", t.containsKey(key))
+        }
+    }
+
+    @Test
+    fun theCardTitleCarriesTheMinutesAndTheResultCarriesNumberAndModel() {
+        val en = strings(File(res(), "values/strings.xml"))
+        assertEquals(listOf("%1\$d"), placeholders(en.getValue("speed_card_slow_title")))
+        assertEquals(listOf("%1\$s", "%2\$s"), placeholders(en.getValue("speed_result")))
+        for (key in removedKeys) assertFalse("English still has $key", en.containsKey(key))
+    }
+
+    @Test
+    fun englishChoiceTextUsesNoInternalNamesOrJargon() {
+        val en = strings(File(res(), "values/strings.xml"))
+        val banned = Regex("""instant|probe|\brtf\b|real[ -]time|dot-?product|foreground|in the background""", RegexOption.IGNORE_CASE)
+        for (key in changedKeys) {
+            assertFalse("$key uses internal wording: ${en.getValue(key)}", banned.containsMatchIn(en.getValue(key)))
+        }
+    }
+
+    @Test
+    fun theTwoOptionsAreNamedForTheirConsequenceNotForSpeed() {
+        val en = strings(File(res(), "values/strings.xml"))
+        assertEquals("Live captions", en["speed_mode_instant"])
+        assertEquals("Battery-friendly", en["speed_mode_background"])
+        val labels = listOf("speed_mode_instant", "speed_mode_background", "speed_mode_auto").map { en.getValue(it).lowercase() }
+        for (l in labels) assertFalse("a label implies a speed advantage: $l", Regex("fast|quick|slow|instant").containsMatchIn(l))
+    }
+}

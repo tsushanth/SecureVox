@@ -6,13 +6,32 @@ and the foreground service type were already declared).
 
 ## What the user sees
 
-- After a model is installed, a card on the recordings screen says "Checking how fast this phone is" (a few seconds, in the
-  background, the list stays usable), then: **Fast on this phone** or **Runs in the background (about N min for 10 min of
-  audio)**, one tap to pick the other. The same choice, the last result ("Speed test: 1.1 x real time"), a **Test speed now**
-  button, **Only while charging**, **Retry unclear parts** and **Shorter pieces (15 s)** are under Settings > Transcription.
-- A note that runs in the background shows "Runs in the background, about N min" when it is queued, then an ongoing
-  notification with progress, time left and **Cancel**. Partial text is saved after every chunk and shows in the note while it
-  runs. When it finishes, the existing "Transcript ready" notification opens it.
+The two modes are named for what they change, not for speed, because a note takes the same time in both (same engine, same 30 s
+chunks, retries on, same thread count; `DecodeSettings.INSTANT == BACKGROUND_DEFAULT`). What differs, with the code that proves it:
+
+| | **Live captions** (code: Instant) | **Battery-friendly** (code: Background) | Evidence |
+|---|---|---|---|
+| Live captions while recording | can appear | none | `LiveCaptionPolicy.allowed` (`SpeedPolicy.kt`): Background choice, or Automatic resolving to Background, returns false |
+| Low battery (15% or less), battery saver, low storage | keeps transcribing | pauses between chunks, resumes later | `TranscriptionWorker`: pause checks run only `if (mode == BACKGROUND)`; `TranscriptionScheduler`: battery-not-low and storage-not-low constraints only on background requests |
+| "Only while charging" | not applicable | waits for the charger when switched on | `onlyWhileCharging = mode == BACKGROUND && ...` in `TranscriptionScheduler.enqueue` |
+| Retry unclear parts, Shorter pieces | not applicable | apply (both default to the same as Instant) | `SpeedPrefs.decodeFor` |
+| Cannot keep up with the audio | moves itself to Battery-friendly after two slow chunks | n/a | `PaceMonitor`, `SWITCH_CHUNKS` |
+| Leaving the app, locking the screen | keeps going | keeps going | both run `setForeground(...)` in `TranscriptionWorker` (dataSync foreground service, notification with Cancel) |
+| Interrupted (killed, update, system stop) | resumes from the last saved chunk | resumes from the last saved chunk | `commitChunk` after every chunk, `JobMachine.resumePoint`, `Result.retry()` |
+| Total time | same | same unless paused or the options below are changed | same engine, `DecodeSettings` |
+
+So **"Fast"/"Instant" and "runs in the background" were not honest labels**: both modes run in the background as far as Android is
+concerned, and neither is faster.
+
+- Settings > Transcription: Automatic (recommended: "We test your phone and choose the best option for you."), Live captions,
+  Battery-friendly, each with its plain-words consequence, one line saying what both do alike, the last test ("seconds of work for each
+  second of audio") and **Test speed now**. The three options that only matter to Battery-friendly notes (**Only while charging**,
+  **Retry unclear parts**, **Shorter pieces (15 s)**) sit under "Options for Battery-friendly notes".
+- The card on the recordings screen appears only when the speed test sent Automatic to Battery-friendly (a slow phone), led by the
+  consequence ("10 minutes of audio takes about N minutes on this phone, whichever you choose") with the two options and their
+  consequences side by side. On a phone that keeps up there is nothing to choose, so no card is shown.
+- A Battery-friendly note shows "Paused: ..." notices and a progress notification with the time left and **Cancel**. Partial text is saved after
+  every chunk and shows in the note while it runs. When it finishes, the existing "Transcript ready" notification opens it.
 - The language card from #33 is untouched.
 
 ## Pieces

@@ -403,23 +403,27 @@
         <item quantity="other">%1$d perkataan</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Kelajuan transkripsi</string>
+    <string name="speed_title">Cara mentranskripsi</string>
     <string name="speed_mode_auto">Automatik (disyorkan)</string>
-    <string name="speed_mode_instant">Pantas pada telefon ini</string>
-    <string name="speed_mode_background">Berjalan di latar belakang</string>
-    <string name="speed_mode_background_eta">Berjalan di latar belakang (sekitar %1$d minit untuk 10 minit audio)</string>
-    <string name="speed_card_title">Bagaimana telefon ini patut mentranskripsi?</string>
+    <!-- Plain-language speed choice. Machine-written; needs native review. -->
+    <string name="speed_mode_auto_desc">Kami menguji telefon anda dan memilih pilihan terbaik untuk anda.</string>
+    <string name="speed_mode_instant_desc">Sari kata langsung boleh muncul semasa anda merakam. Transkripsi diteruskan walaupun bateri rendah atau penjimat bateri dihidupkan. Jika tidak dapat menyaingi audio, ia bertukar sendiri kepada \"Jimat bateri\".</string>
+    <string name="speed_mode_background_desc">Tiada sari kata langsung semasa merakam. Berhenti seketika apabila bateri rendah atau penjimat bateri dihidupkan, kemudian disambung semula. Pemberitahuan menunjukkan kemajuan.</string>
+    <string name="speed_either_way">Dalam kedua-dua pilihan, transkripsi diteruskan jika anda keluar daripada apl atau mengunci skrin, dan disambung dari tempat ia berhenti jika terganggu.</string>
+    <string name="speed_card_slow_title">Audio 10 minit mengambil masa sekitar %1$d minit pada telefon ini, apa pun pilihan anda.</string>
+    <string name="speed_card_slow_body">Kami memilih \"Jimat bateri\" untuk anda. Pilih \"Sari kata langsung\" jika anda mahu sari kata semasa merakam.</string>
+    <string name="speed_options_title">Pilihan untuk nota \"Jimat bateri\"</string>
+    <string name="speed_mode_instant">Sari kata langsung</string>
+    <string name="speed_mode_background">Jimat bateri</string>
     <string name="speed_card_checking">Memeriksa kelajuan telefon ini…</string>
-    <string name="speed_card_fast">Telefon ini cukup pantas untuk mentranskripsi semasa anda menunggu.</string>
-    <string name="speed_card_background">Telefon ini lebih perlahan daripada masa sebenar di sini. Nota akan dibaris gilirkan dan disiapkan di latar belakang, dengan pemberitahuan. Anda masih boleh menggunakan telefon.</string>
-    <string name="speed_result">Ujian kelajuan: %1$s x masa sebenar (model %2$s)</string>
+    <string name="speed_result">Ujian terakhir: %1$s saat kerja bagi setiap saat audio (model %2$s)</string>
     <string name="speed_result_none">Kelajuan belum diuji</string>
     <string name="speed_test_now">Uji kelajuan sekarang</string>
     <string name="speed_test_hot">Telefon terlalu panas untuk diuji. Cuba lagi beberapa minit kemudian.</string>
     <string name="speed_test_memory">Memori bebas tidak mencukupi untuk diuji sekarang.</string>
     <string name="speed_test_busy">Transkripsi sedang berjalan. Uji semula apabila ia selesai.</string>
     <string name="speed_only_charging">Hanya semasa mengecas</string>
-    <string name="speed_only_charging_sub">Nota latar belakang menunggu sehingga telefon disambungkan ke pengecas.</string>
+    <string name="speed_only_charging_sub">Nota \"Jimat bateri\" menunggu sehingga telefon dipalamkan ke pengecas.</string>
     <string name="speed_retries">Ulang bahagian yang tidak jelas</string>
     <string name="speed_retries_sub">Lebih perlahan, tetapi mengelakkan perkataan tertinggal dan berulang, terutamanya dalam bahasa Hindi. Matikan untuk jimat masa.</string>
     <string name="speed_short_chunks">Bahagian lebih pendek (15 saat)</string>
@@ -427,7 +431,7 @@
     <string name="speed_build_fast">Menggunakan binaan yang lebih pantas untuk pemproses telefon ini.</string>
     <string name="speed_build_standard">Menggunakan binaan standard.</string>
     <string name="speed_queued_eta">Berjalan di latar belakang, sekitar %1$d minit</string>
-    <string name="notif_bg_title">Mentranskripsi di latar belakang</string>
+    <string name="notif_bg_title">Mentranskripsi rakaman</string>
     <string name="notif_bg_text">%1$d%% selesai, sekitar %2$d minit lagi</string>
     <string name="notif_bg_text_nominutes">%1$d%% selesai</string>
     <string name="notif_bg_cancel">Batal</string>
@@ -435,7 +439,7 @@
     <string name="notif_bg_paused_battery">Dijeda: bateri rendah</string>
     <string name="notif_bg_paused_saver">Dijeda: penjimat bateri dihidupkan</string>
     <string name="notif_bg_paused_storage">Dijeda: storan hampir penuh</string>
-    <string name="notif_bg_switched">Lebih perlahan daripada masa sebenar pada telefon ini, jadi nota ini diteruskan di latar belakang.</string>
+    <string name="notif_bg_switched">Telefon ini tidak dapat menyaingi audio, jadi nota ini bertukar kepada \"Jimat bateri\": berhenti seketika apabila bateri rendah dan disambung kemudian.</string>
     <string name="model_desc_tiny_hi">Model kecil khusus Hindi untuk telefon dengan memori terhad</string>
     <string name="model_accuracy_hindi_only">Hindi sahaja</string>
     <string name="model_speed_tiny_hi">Sekitar 1x masa sebenar pada telefon murah</string>

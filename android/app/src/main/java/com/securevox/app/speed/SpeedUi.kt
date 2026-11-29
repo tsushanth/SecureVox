@@ -31,15 +31,33 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.securevox.app.R
+import com.securevox.app.whisper.WhisperLanguage
 import java.util.Locale
 
 private const val TEN_MINUTES_MS = 10 * 60_000L
 
-/** "about N min for 10 min of audio" for the rtf the phone measured, or null before any measurement. */
+/**
+ * Minutes a 10 minute note takes on this phone, from the saved speed test, or null before any test. The same arithmetic as the
+ * estimate a queued note gets ([SpeedAdvisor.expectedRtf]): Hindi pays for retries when they are on, and [SpeedPolicy.etaMinutes]
+ * adds its usual margin.
+ */
+private fun tenMinuteEta(context: android.content.Context, rtf: Double?, language: WhisperLanguage?): Int? {
+    if (rtf == null) return null
+    val hindi = language == WhisperLanguage.HINDI || language == WhisperLanguage.HINGLISH
+    val retriesOff = SpeedPrefs.decodeFor(context, TranscriptionMode.BACKGROUND).retriesOff
+    return SpeedPolicy.etaMinutes(SpeedPolicy.withRetryCost(rtf, hindi, retriesOff), TEN_MINUTES_MS)
+}
+
+/** One side of the choice: a button named for what it does, and under it the plain-words consequence. */
 @Composable
-private fun backgroundLabel(rtf: Double?): String =
-    if (rtf != null) stringResource(R.string.speed_mode_background_eta, SpeedPolicy.etaMinutes(rtf, TEN_MINUTES_MS))
-    else stringResource(R.string.speed_mode_background)
+private fun ModeOption(label: String, description: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        if (selected) Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
+        else OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
+        Spacer(Modifier.height(4.dp))
+        Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
 
 @Composable
 private fun skipText(skip: ProbeSkip?): String? = when (skip) {
@@ -83,6 +101,10 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
         ModeChoice.BACKGROUND -> TranscriptionMode.BACKGROUND
     }
 
+    // A fast phone has no real trade-off to explain: Automatic keeps live captions on and nothing needs choosing. The choice is
+    // shown only where it matters, a phone whose speed test sent Automatic to Battery-friendly. Both stay in Settings.
+    if (ui.record != null && !ui.running && recommended == TranscriptionMode.INSTANT) return
+
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (ui.running || (ui.record == null && ui.skipped == null)) {
             Text(stringResource(R.string.speed_card_checking), style = MaterialTheme.typography.bodyMedium)
@@ -91,32 +113,31 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
             return@Column
         }
         if (ui.record == null) {
-            // Could not measure now (hot, busy, little memory): say so once and keep Background as the safe default.
+            // Could not measure now (hot, busy, little memory): say so once and keep Battery-friendly as the safe default.
             skipText(ui.skipped)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             TextButton(onClick = { SpeedPrefs.setCardDismissed(context, true); dismissed = true }) { Text(stringResource(R.string.not_now)) }
             return@Column
         }
-        Text(stringResource(R.string.speed_card_title), style = MaterialTheme.typography.titleMedium)
+        val minutes = tenMinuteEta(context, rtf, ui.language)
+        if (minutes != null) Text(stringResource(R.string.speed_card_slow_title, minutes), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
-        Text(
-            stringResource(if (recommended == TranscriptionMode.INSTANT) R.string.speed_card_fast else R.string.speed_card_background),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Text(stringResource(R.string.speed_card_slow_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            val modes = listOf(TranscriptionMode.INSTANT to stringResource(R.string.speed_mode_instant), TranscriptionMode.BACKGROUND to backgroundLabel(rtf))
-            for ((mode, label) in modes) {
-                val on = selected == mode
-                val onClick = {
+            val options = listOf(
+                Triple(TranscriptionMode.INSTANT, stringResource(R.string.speed_mode_instant), stringResource(R.string.speed_mode_instant_desc)),
+                Triple(TranscriptionMode.BACKGROUND, stringResource(R.string.speed_mode_background), stringResource(R.string.speed_mode_background_desc))
+            )
+            for ((mode, label, desc) in options) {
+                ModeOption(label, desc, selected == mode, {
                     val c = if (mode == TranscriptionMode.INSTANT) ModeChoice.INSTANT else ModeChoice.BACKGROUND
                     SpeedPrefs.setChoice(context, c); choice = c
                     SpeedPrefs.setCardDismissed(context, true); dismissed = true
-                }
-                if (on) Button(onClick = onClick, modifier = Modifier.weight(1f)) { Text(label) }
-                else OutlinedButton(onClick = onClick, modifier = Modifier.weight(1f)) { Text(label) }
+                }, Modifier.weight(1f))
             }
         }
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.speed_either_way), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { SpeedPrefs.setCardDismissed(context, true); dismissed = true }) { Text(stringResource(R.string.not_now)) }
     }
 }
@@ -138,11 +159,11 @@ fun SpeedSettingsSection(modifier: Modifier = Modifier) {
             Text(stringResource(R.string.speed_title), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
             val options = listOf(
-                ModeChoice.AUTO to stringResource(R.string.speed_mode_auto),
-                ModeChoice.INSTANT to stringResource(R.string.speed_mode_instant),
-                ModeChoice.BACKGROUND to backgroundLabel(rtf)
+                Triple(ModeChoice.AUTO, stringResource(R.string.speed_mode_auto), stringResource(R.string.speed_mode_auto_desc)),
+                Triple(ModeChoice.INSTANT, stringResource(R.string.speed_mode_instant), stringResource(R.string.speed_mode_instant_desc)),
+                Triple(ModeChoice.BACKGROUND, stringResource(R.string.speed_mode_background), stringResource(R.string.speed_mode_background_desc))
             )
-            for ((value, label) in options) {
+            for ((value, label, desc) in options) {
                 Row(
                     Modifier.fillMaxWidth().selectable(selected = choice == value, role = Role.RadioButton) {
                         choice = value; SpeedPrefs.setChoice(context, value)
@@ -150,9 +171,13 @@ fun SpeedSettingsSection(modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(selected = choice == value, onClick = null)
-                    Text(label, Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyLarge)
+                    Column(Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp)) {
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                        Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
+            Text(stringResource(R.string.speed_either_way), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             val resultText = when {
                 ui.running -> stringResource(R.string.speed_card_checking)
@@ -169,6 +194,7 @@ fun SpeedSettingsSection(modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.speed_test_now))
             }
             Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.speed_options_title), style = MaterialTheme.typography.titleSmall)
             ToggleRow(stringResource(R.string.speed_only_charging), stringResource(R.string.speed_only_charging_sub), onlyCharging) {
                 onlyCharging = it; SpeedPrefs.setOnlyWhileCharging(context, it)
             }
