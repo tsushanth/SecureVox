@@ -407,7 +407,7 @@
     <string name="speed_mode_auto">自动（推荐）</string>
     <!-- Plain-language speed choice. Machine-written; needs native review. -->
     <string name="speed_mode_auto_desc">我们会测试您的手机并为您选择：跟得上的手机有实时字幕，较慢的手机则没有。</string>
-    <string name="speed_mode_instant_desc">录音时可以显示实时字幕。即使电量偏低或开启不含实时字幕，也会继续转录。如果跟不上音频，会自动切换为“不含实时字幕”。</string>
+    <string name="speed_mode_instant_desc">录音时可以显示实时字幕。即使电量偏低或开启省电模式，也会继续转录。如果跟不上音频，会自动切换为“不含实时字幕”。</string>
     <string name="speed_mode_background_desc">录音时不显示实时字幕。电量偏低或开启省电模式时会暂停（充电时除外），之后再继续。通知会显示进度。</string>
     <string name="speed_either_way">无论选哪一种，离开应用或锁定屏幕后转录都会继续，被中断后也会从停止的地方接着做。</string>
     <string name="speed_card_slow_title">在这台手机上，10 分钟的音频约需 %1$d 分钟，无论您选哪一种。</string>

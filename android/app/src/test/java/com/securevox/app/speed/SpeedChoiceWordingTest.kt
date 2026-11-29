@@ -91,7 +91,7 @@ class SpeedChoiceWordingTest {
     fun theNoCaptionsOptionSaysItDoesNotPauseWhileCharging() {
         // JobMachine.pauseReason: low battery and battery saver pause only when the phone is not charging.
         val en = strings(File(res(), "values/strings.xml"))
-        assertTrue(en.getValue("speed_mode_background_desc").contains("unless the phone is charging"))
+        assertTrue(en.getValue("speed_mode_background_desc").contains("(not while the phone is charging)"))
     }
 
     @Test
@@ -101,5 +101,34 @@ class SpeedChoiceWordingTest {
         assertEquals("Without live captions", en["speed_mode_background"])
         val labels = listOf("speed_mode_instant", "speed_mode_background", "speed_mode_auto").map { en.getValue(it).lowercase() }
         for (l in labels) assertFalse("a label implies a speed advantage: $l", Regex("fast|quick|slow|instant").containsMatchIn(l))
+    }
+
+    @Test
+    fun theNewLabelAppearsOnlyAsTheSwitchTargetNeverInPlaceOfTheSystemsBatterySaver() {
+        // Renaming a mode whose old label was the same word as the system's battery saver (zh, th) also replaced the
+        // "battery saver is on" phrase: "...or you switch on \"Without live captions\"". The label may appear in the live-captions
+        // option text exactly once, as the option it switches to.
+        for (dir in locales()) {
+            val t = strings(File(dir, "strings.xml"))
+            val label = t.getValue("speed_mode_background").replace("\\'", "'")
+            val desc = t.getValue("speed_mode_instant_desc").replace("\\'", "'")
+            assertEquals("${dir.name} speed_mode_instant_desc names the other option once", 1, desc.windowed(label.length).count { it == label })
+        }
+    }
+
+    @Test
+    fun theBatterySaverTermStillAppearsInTheSentencesThatMentionIt() {
+        // The terms the system itself uses in this language, taken from the strings that were never renamed.
+        val terms = mapOf(
+            "values-zh-rCN" to "省电模式", "values-zh-rTW" to "省電模式", "values-zh-rHK" to "省電模式",
+            "values-b+zh+Hant" to "省電模式", "values-th" to "โหมดประหยัดแบตเตอรี่"
+        )
+        for ((folder, term) in terms) {
+            val t = strings(File(res(), "$folder/strings.xml"))
+            assertTrue("$folder test string lost its term", t.getValue("speed_test_saver").contains(term))
+            for (key in listOf("speed_mode_instant_desc", "speed_mode_background_desc")) {
+                assertTrue("$folder $key lost the battery saver term $term", t.getValue(key).contains(term))
+            }
+        }
     }
 }

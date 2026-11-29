@@ -417,7 +417,7 @@
     <!-- What each choice really does, in plain words (checked against the code; see docs/background-transcription.md). -->
     <string name="speed_mode_auto_desc">We test your phone and choose for you: live captions on a phone that keeps up, none on a slower one.</string>
     <string name="speed_mode_instant_desc">Live captions can appear while you record. Keeps transcribing even when the battery is low or battery saver is on. If it cannot keep up with the audio, it switches to “Without live captions” by itself.</string>
-    <string name="speed_mode_background_desc">No live captions while you record. Pauses when the battery is low or battery saver is on, unless the phone is charging, then carries on. A notification shows progress.</string>
+    <string name="speed_mode_background_desc">No live captions while you record. Pauses when the battery is low or battery saver is on (not while the phone is charging), then carries on. A notification shows progress.</string>
     <string name="speed_either_way">Either way, transcribing keeps going if you leave the app or lock the screen, and picks up where it stopped if something interrupts it.</string>
     <string name="speed_card_slow_title">10 minutes of audio takes about %1$d minutes on this phone, whichever you choose.</string>
     <string name="speed_card_slow_body">This phone is slow, so we chose “Without live captions” for you. Choose “With live captions” if you want captions while you record.</string>
