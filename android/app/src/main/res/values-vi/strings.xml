@@ -403,23 +403,27 @@
         <item quantity="other">%1$d từ</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Tốc độ phiên âm</string>
+    <string name="speed_title">Cách phiên âm</string>
     <string name="speed_mode_auto">Tự động (được đề xuất)</string>
-    <string name="speed_mode_instant">Nhanh trên điện thoại này</string>
-    <string name="speed_mode_background">Chạy trong nền</string>
-    <string name="speed_mode_background_eta">Chạy trong nền (khoảng %1$d phút cho 10 phút âm thanh)</string>
-    <string name="speed_card_title">Điện thoại này nên phiên âm thế nào?</string>
+    <!-- Plain-language speed choice. Machine-written; needs native review. -->
+    <string name="speed_mode_auto_desc">Chúng tôi kiểm tra điện thoại của bạn và chọn tùy chọn tốt nhất cho bạn.</string>
+    <string name="speed_mode_instant_desc">Phụ đề trực tiếp có thể hiện ra khi bạn ghi âm. Việc phiên âm vẫn tiếp tục dù pin yếu hoặc đang bật chế độ tiết kiệm pin. Nếu không theo kịp âm thanh, nó tự chuyển sang \"Tiết kiệm pin\".</string>
+    <string name="speed_mode_background_desc">Không có phụ đề trực tiếp khi ghi âm. Tạm dừng khi pin yếu hoặc đang bật chế độ tiết kiệm pin, rồi tiếp tục sau. Thông báo cho biết tiến độ.</string>
+    <string name="speed_either_way">Dù chọn cách nào, việc phiên âm vẫn tiếp tục nếu bạn thoát khỏi ứng dụng hoặc khóa màn hình, và tiếp tục từ chỗ đã dừng nếu bị gián đoạn.</string>
+    <string name="speed_card_slow_title">10 phút âm thanh mất khoảng %1$d phút trên điện thoại này, dù bạn chọn cách nào.</string>
+    <string name="speed_card_slow_body">Chúng tôi đã chọn \"Tiết kiệm pin\" cho bạn. Hãy chọn \"Phụ đề trực tiếp\" nếu bạn muốn có phụ đề khi ghi âm.</string>
+    <string name="speed_options_title">Tùy chọn cho ghi chú \"Tiết kiệm pin\"</string>
+    <string name="speed_mode_instant">Phụ đề trực tiếp</string>
+    <string name="speed_mode_background">Tiết kiệm pin</string>
     <string name="speed_card_checking">Đang kiểm tra tốc độ của điện thoại này…</string>
-    <string name="speed_card_fast">Điện thoại này đủ nhanh để phiên âm ngay trong khi bạn chờ.</string>
-    <string name="speed_card_background">Điện thoại này chậm hơn thời gian thực ở đây. Ghi chú sẽ được xếp hàng và hoàn tất trong nền, kèm thông báo. Bạn vẫn có thể dùng điện thoại bình thường.</string>
-    <string name="speed_result">Kiểm tra tốc độ: %1$s x thời gian thực (mô hình %2$s)</string>
+    <string name="speed_result">Lần kiểm tra gần nhất: %1$s giây xử lý cho mỗi giây âm thanh (mô hình %2$s)</string>
     <string name="speed_result_none">Chưa kiểm tra tốc độ</string>
     <string name="speed_test_now">Kiểm tra tốc độ ngay</string>
     <string name="speed_test_hot">Điện thoại đang quá nóng để kiểm tra. Hãy thử lại sau vài phút.</string>
     <string name="speed_test_memory">Không đủ bộ nhớ trống để kiểm tra lúc này.</string>
     <string name="speed_test_busy">Đang có một phiên âm đang chạy. Hãy kiểm tra lại khi nó hoàn tất.</string>
     <string name="speed_only_charging">Chỉ khi đang sạc</string>
-    <string name="speed_only_charging_sub">Ghi chú nền sẽ chờ đến khi điện thoại được cắm sạc.</string>
+    <string name="speed_only_charging_sub">Ghi chú \"Tiết kiệm pin\" chờ đến khi điện thoại được cắm sạc.</string>
     <string name="speed_retries">Thử lại các phần không rõ</string>
     <string name="speed_retries_sub">Chậm hơn, nhưng tránh mất chữ và lặp từ, chủ yếu ở tiếng Hindi. Tắt để tiết kiệm thời gian.</string>
     <string name="speed_short_chunks">Đoạn ngắn hơn (15 giây)</string>
@@ -427,7 +431,7 @@
     <string name="speed_build_fast">Đang dùng bản dựng nhanh hơn cho bộ xử lý của điện thoại này.</string>
     <string name="speed_build_standard">Đang dùng bản dựng tiêu chuẩn.</string>
     <string name="speed_queued_eta">Chạy trong nền, khoảng %1$d phút</string>
-    <string name="notif_bg_title">Đang phiên âm trong nền</string>
+    <string name="notif_bg_title">Đang chuyển đổi bản ghi</string>
     <string name="notif_bg_text">Hoàn thành %1$d%%, còn khoảng %2$d phút</string>
     <string name="notif_bg_text_nominutes">Hoàn thành %1$d%%</string>
     <string name="notif_bg_cancel">Hủy</string>
@@ -435,7 +439,7 @@
     <string name="notif_bg_paused_battery">Đã tạm dừng: pin yếu</string>
     <string name="notif_bg_paused_saver">Đã tạm dừng: đang bật chế độ tiết kiệm pin</string>
     <string name="notif_bg_paused_storage">Đã tạm dừng: bộ nhớ gần đầy</string>
-    <string name="notif_bg_switched">Điện thoại này chậm hơn thời gian thực, nên ghi chú này sẽ tiếp tục trong nền.</string>
+    <string name="notif_bg_switched">Điện thoại này không theo kịp âm thanh, nên ghi chú này đã chuyển sang \"Tiết kiệm pin\": tạm dừng khi pin yếu và tiếp tục sau.</string>
     <string name="model_desc_tiny_hi">Mô hình nhỏ chỉ dành cho tiếng Hindi, cho điện thoại ít bộ nhớ</string>
     <string name="model_accuracy_hindi_only">Chỉ tiếng Hindi</string>
     <string name="model_speed_tiny_hi">Khoảng 1x thời gian thực trên điện thoại phổ thông</string>

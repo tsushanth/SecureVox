@@ -380,23 +380,27 @@
         <item quantity="other">%1$d szó</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Átírás sebessége</string>
+    <string name="speed_title">Az átírás módja</string>
     <string name="speed_mode_auto">Automatikus (ajánlott)</string>
-    <string name="speed_mode_instant">Gyors ezen a telefonon</string>
-    <string name="speed_mode_background">Háttérben fut</string>
-    <string name="speed_mode_background_eta">Háttérben fut (kb. %1$d perc 10 perc hanganyaghoz)</string>
-    <string name="speed_card_title">Hogyan írja át a telefon?</string>
+    <!-- Plain-language speed choice. Machine-written; needs native review. -->
+    <string name="speed_mode_auto_desc">Letesztelzük a telefonodat, és kiválasztjuk a legjobb lehetőséget.</string>
+    <string name="speed_mode_instant_desc">Felvétel közben élő feliratok jelenhetnek meg. Az átírás akkor is folytatódik, ha az akkumulátor le van merülőben vagy az energiatakarékos mód be van kapcsolva. Ha nem tud lépést tartani a hanggal, magától átvált erre: „Akkumulátorbarát”.</string>
+    <string name="speed_mode_background_desc">Felvétel közben nincsenek élő feliratok. Szünetel, ha az akkumulátor le van merülőben vagy az energiatakarékos mód be van kapcsolva, majd folytatódik. Értesítés mutatja az előrehaladást.</string>
+    <string name="speed_either_way">Mindkét esetben az átírás folytatódik, ha kilépsz az alkalmazásból vagy zárolod a képernyőt, és megszakítás után ott folytatja, ahol abbahagyta.</string>
+    <string name="speed_card_slow_title">10 perc hanganyag átírása ezen a telefonon kb. %1$d percet vesz igénybe, bármelyiket választod.</string>
+    <string name="speed_card_slow_body">A következőt választottuk neked: „Akkumulátorbarát”. Válaszd a(z) „Élő feliratok” lehetőséget, ha feliratot szeretnél felvétel közben.</string>
+    <string name="speed_options_title">„Akkumulátorbarát” jegyzetek beállításai</string>
+    <string name="speed_mode_instant">Élő feliratok</string>
+    <string name="speed_mode_background">Akkumulátorbarát</string>
     <string name="speed_card_checking">Megnézzük, mennyire gyors ez a telefon…</string>
-    <string name="speed_card_fast">Ez a telefon elég gyors ahhoz, hogy átírjon, míg vársz.</string>
-    <string name="speed_card_background">Ez a telefon itt lassabb, mint a valós idő. A jegyzetek sorba kerülnek, és a háttérben készülnek el, értesítéssel. Közben tovább használhatod a telefont.</string>
-    <string name="speed_result">Sebességteszt: %1$s x valós idő (%2$s modell)</string>
+    <string name="speed_result">Utolsó teszt: %1$s másodpercnyi munka minden hanganyag-másodpercre (%2$s modell)</string>
     <string name="speed_result_none">A sebesség még nincs tesztelve</string>
     <string name="speed_test_now">Sebesség tesztelése most</string>
     <string name="speed_test_hot">A telefon túl meleg a teszteléshez. Próbáld újra néhány perc múlva.</string>
     <string name="speed_test_memory">Nincs elég szabad memória a teszteléshez most.</string>
     <string name="speed_test_busy">Egy átírás fut éppen. Próbáld újra, ha befejeződött.</string>
     <string name="speed_only_charging">Csak töltés közben</string>
-    <string name="speed_only_charging_sub">A háttérben futó jegyzetek megvárják, amíg a telefon töltőre kerül.</string>
+    <string name="speed_only_charging_sub">A „Akkumulátorbarát” jegyzetek megvárják, amíg a telefon töltőre kerül.</string>
     <string name="speed_retries">Nem tiszta részek újrapróbálása</string>
     <string name="speed_retries_sub">Lassabb, de elkerüli a kihagyott és ismételt szavakat, főleg hindi nyelven. Kapcsold ki az idő megspórolásáért.</string>
     <string name="speed_short_chunks">Rövidebb részek (15 s)</string>
@@ -404,7 +408,7 @@
     <string name="speed_build_fast">A gyorsabb build használata ennek a telefonnak a processzorához.</string>
     <string name="speed_build_standard">A szabványos build használata.</string>
     <string name="speed_queued_eta">Háttérben fut, kb. %1$d perc</string>
-    <string name="notif_bg_title">Átírás a háttérben</string>
+    <string name="notif_bg_title">Felvétel átírása</string>
     <string name="notif_bg_text">%1$d%% kész, kb. %2$d perc van hátra</string>
     <string name="notif_bg_text_nominutes">%1$d%% kész</string>
     <string name="notif_bg_cancel">Mégse</string>
@@ -412,7 +416,7 @@
     <string name="notif_bg_paused_battery">Szünet: alacsony akkumulátorszint</string>
     <string name="notif_bg_paused_saver">Szünet: akkumulátorkímélő mód aktív</string>
     <string name="notif_bg_paused_storage">Szünet: a tárhely majdnem betelt</string>
-    <string name="notif_bg_switched">Ez a telefon lassabb, mint a valós idő, így ez a jegyzet a háttérben folytatódik.</string>
+    <string name="notif_bg_switched">Ez a telefon nem tud lépést tartani a hanggal, ezért ez a jegyzet átváltott erre: „Akkumulátorbarát”: alacsony akkumulátornál szünetel, később folytatódik.</string>
     <string name="model_desc_tiny_hi">Kicsi, csak hindi nyelvű modell kevés memóriájú telefonokhoz</string>
     <string name="model_accuracy_hindi_only">Csak hindi</string>
     <string name="model_speed_tiny_hi">Kb. 1x valós idő egy belépő szintű telefonon</string>
