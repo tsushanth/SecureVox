@@ -231,27 +231,15 @@ data class ProbeMeasurement(
     val wallMs: Long
 )
 
-/** When the recordings-screen card that explains the choice is shown. Pure. */
-object ChoiceCardPolicy {
-    /**
-     * The card tells the user what Automatic chose, so it is only shown while the setting IS Automatic: a user who picked
-     * either option in Settings made the choice already and must not be told "we chose" something else. Even then it stays
-     * hidden on a phone whose speed test says it keeps up (nothing to decide); with no result yet it shows the checking or
-     * skipped text.
-     */
-    fun visible(choice: ModeChoice, hasResult: Boolean, testRunning: Boolean, recommended: TranscriptionMode): Boolean =
-        choice == ModeChoice.AUTO && !(hasResult && !testRunning && recommended == TranscriptionMode.INSTANT)
-}
-
 /** Whether live captions are worth starting for a recording. Pure; the app supplies what it knows. */
 object LiveCaptionPolicy {
     /**
      * Captions re-run the model every couple of seconds, so they only make sense on a phone that keeps up with real time, and not
      * next to a running note's model.
      *  - a speech model is already loaded by a note or the probe: no
-     *  - the user chose "Runs in the background" (because the phone is slow): no. This was inverted before: only Automatic was gated.
-     *  - the user chose "Fast on this phone": yes, their call
-     *  - Automatic: the measurement decides; with no measurement (lost result, first run) captions stay on, as they always were
+     *  - the user switched live captions off ([ModeChoice.BACKGROUND]): no
+     *  - the user switched live captions on ([ModeChoice.INSTANT]): yes, their call
+     *  - Automatic: the measurement decides; with no measurement (lost result, first run, skipped test) captions stay on, as they always were
      */
     fun allowed(choice: ModeChoice, measuredRtf: Double?, isLowRamDevice: Boolean, modelHeld: Boolean): Boolean = when {
         modelHeld -> false

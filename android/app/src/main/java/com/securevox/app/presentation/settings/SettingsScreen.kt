@@ -60,7 +60,6 @@ fun SettingsScreen(
     val themeMode by viewModel.themeMode.collectAsState()
 
     val appLockEnabled by viewModel.appLockEnabled.collectAsState()
-    val liveCaptionsEnabled by viewModel.liveCaptionsEnabled.collectAsState()
     val labelSpeakersEnabled by viewModel.labelSpeakersEnabled.collectAsState()
     val speakerModelProgress by viewModel.speakerModelProgress.collectAsState()
     val speakerModelError by viewModel.speakerModelError.collectAsState()
@@ -202,13 +201,18 @@ fun SettingsScreen(
             }
 
             item {
+                // The one captions switch. Automatic (the default) turns it off on a phone that cannot keep up, and says so here.
+                val captions = com.securevox.app.speed.rememberLiveCaptions()
                 SettingsToggleCard(
                     title = stringResource(R.string.live_captions),
                     subtitle = stringResource(R.string.live_captions_subtitle),
                     icon = Icons.Default.ClosedCaption,
-                    checked = liveCaptionsEnabled,
-                    onCheckedChange = { viewModel.setLiveCaptionsEnabled(it) }
+                    checked = captions.checked,
+                    onCheckedChange = captions.set
                 )
+                if (captions.showSlowNote) {
+                    com.securevox.app.speed.SlowPhoneNote(captions, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                }
             }
 
             // Data Management Section

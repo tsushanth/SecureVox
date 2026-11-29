@@ -200,8 +200,8 @@
     <string name="lock_unlock">Desbloquear</string>
     <string name="waveform_scrubber">Posição da gravação. Arraste para navegar.</string>
     <string name="on_device_badge">Transcrito neste dispositivo</string>
-    <string name="live_captions">Legendas ao vivo</string>
-    <string name="live_captions_subtitle">Mostra o texto enquanto você grava. Usa mais bateria; a transcrição salva ainda é feita quando você para.</string>
+    <string name="live_captions">Mostrar legendas ao vivo ao gravar</string>
+    <string name="live_captions_subtitle">Usa mais bateria em alguns celulares. A transcrição salva é feita quando você para.</string>
     <string name="no_speech_detected">Nenhuma fala detectada</string>
     <string name="no_speech_detected_hint">Você ainda pode reproduzir a gravação ou transcrevê-la novamente com um modelo maior.</string>
     <string name="upgrade_model_title">Obtenha transcrições mais precisas</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d palavras</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Como transcrever</string>
-    <string name="speed_mode_auto">Automático (recomendado)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Testamos seu celular e escolhemos por você: legendas ao vivo em um celular que acompanha, sem elas em um mais lento.</string>
-    <string name="speed_mode_instant_desc">Legendas ao vivo podem aparecer enquanto você grava. A transcrição continua mesmo com a bateria baixa ou a economia de bateria ativada. Se não conseguir acompanhar o áudio, muda sozinha para \"Sem legendas ao vivo\".</string>
-    <string name="speed_mode_background_desc">Sem legendas ao vivo enquanto você grava. Pausa quando a bateria está baixa ou a economia de bateria está ativada, a menos que o celular esteja carregando, e depois continua. Uma notificação mostra o progresso.</string>
-    <string name="speed_either_way">Nos dois casos, a transcrição continua se você sair do app ou bloquear a tela e retoma de onde parou se algo a interromper.</string>
-    <string name="speed_card_slow_title">10 minutos de áudio levam cerca de %1$d minutos neste celular, qualquer que seja sua escolha.</string>
-    <string name="speed_card_slow_body">Este celular é lento, então escolhemos \"Sem legendas ao vivo\" para você. Escolha \"Com legendas ao vivo\" se quiser legendas enquanto grava.</string>
+    <string name="speed_title">Velocidade de transcrição</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Desativamos as legendas ao vivo porque este celular não consegue acompanhar; você pode ativá-las.</string>
+    <string name="speed_slow_eta">10 minutos de áudio levam cerca de %1$d minutos neste celular.</string>
+    <string name="speed_turn_on">Ativar</string>
     <string name="speed_options_title">Opções para notas em \"Sem legendas ao vivo\"</string>
-    <string name="speed_mode_instant">Com legendas ao vivo</string>
-    <string name="speed_mode_background">Sem legendas ao vivo</string>
     <string name="speed_card_checking">Verificando a velocidade deste celular…</string>
     <string name="speed_result">Último teste: %1$s segundos de trabalho para cada segundo de áudio (modelo %2$s)</string>
     <string name="speed_result_none">Velocidade ainda não testada</string>

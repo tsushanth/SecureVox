@@ -200,8 +200,8 @@
     <string name="lock_unlock">ロック解除</string>
     <string name="waveform_scrubber">録音位置。ドラッグして移動します。</string>
     <string name="on_device_badge">このデバイス上で文字起こし済み</string>
-    <string name="live_captions">ライブキャプション</string>
-    <string name="live_captions_subtitle">録音中にテキストを表示します。電池の消費が増えます。保存される文字起こしは、停止したときに作成されます。</string>
+    <string name="live_captions">録音中にライブキャプションを表示</string>
+    <string name="live_captions_subtitle">一部の端末ではバッテリーの消費が増えます。保存される文字起こしは停止したときに作られます。</string>
     <string name="no_speech_detected">音声が検出されませんでした</string>
     <string name="no_speech_detected_hint">録音の再生や、より大きなモデルでの再文字起こしは引き続き可能です。</string>
     <string name="upgrade_model_title">より正確な文字起こしを</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d語</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">文字起こしの方法</string>
-    <string name="speed_mode_auto">自動（推奨）</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">端末をテストして自動で選びます。処理が追いつく端末ではライブキャプションあり、遅い端末ではなしです。</string>
-    <string name="speed_mode_instant_desc">録音中にライブキャプションが表示されることがあります。バッテリー残量が少なくても、バッテリーセーバーがオンでも文字起こしを続けます。音声に追いつけない場合は、自動で「ライブキャプションなし」に切り替わります。</string>
-    <string name="speed_mode_background_desc">録音中のライブキャプションはありません。バッテリー残量が少ないときやバッテリーセーバーがオンのときは（充電中を除き）一時停止し、あとで再開します。進行状況は通知に表示されます。</string>
-    <string name="speed_either_way">どちらを選んでも、アプリを閉じたり画面をロックしたりしても文字起こしは続き、中断されても止まったところから再開します。</string>
-    <string name="speed_card_slow_title">この端末では、10分の音声に約%1$d分かかります。どちらを選んでも同じです。</string>
-    <string name="speed_card_slow_body">この端末は処理が遅いため、「ライブキャプションなし」を選びました。録音中にキャプションが欲しい場合は「ライブキャプションあり」を選んでください。</string>
+    <string name="speed_title">文字起こしの速度</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">この端末では処理が追いつかないため、ライブキャプションをオフにしました。オンにすることもできます。</string>
+    <string name="speed_slow_eta">この端末では、10分の音声に約%1$d分かかります。</string>
+    <string name="speed_turn_on">オンにする</string>
     <string name="speed_options_title">「ライブキャプションなし」のノートのオプション</string>
-    <string name="speed_mode_instant">ライブキャプションあり</string>
-    <string name="speed_mode_background">ライブキャプションなし</string>
     <string name="speed_card_checking">この端末の速度を確認しています…</string>
     <string name="speed_result">前回のテスト：音声1秒あたり%1$s秒の処理（%2$sモデル）</string>
     <string name="speed_result_none">まだ速度を測定していません</string>

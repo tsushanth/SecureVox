@@ -200,8 +200,8 @@
     <string name="lock_unlock">Buka kunci</string>
     <string name="waveform_scrubber">Posisi rekaman. Geser untuk mencari.</string>
     <string name="on_device_badge">Ditranskrip di perangkat ini</string>
-    <string name="live_captions">Teks langsung</string>
-    <string name="live_captions_subtitle">Tampilkan teks saat Anda merekam. Lebih boros baterai; transkrip tersimpan tetap dibuat saat Anda berhenti.</string>
+    <string name="live_captions">Tampilkan teks langsung saat merekam</string>
+    <string name="live_captions_subtitle">Memakai lebih banyak baterai di beberapa ponsel. Transkrip yang disimpan dibuat saat Anda berhenti.</string>
     <string name="no_speech_detected">Tidak ada ucapan terdeteksi</string>
     <string name="no_speech_detected_hint">Anda tetap dapat memutar rekaman, atau mentranskripnya ulang dengan model yang lebih besar.</string>
     <string name="upgrade_model_title">Dapatkan transkrip yang lebih akurat</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d kata</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Cara mentranskripsi</string>
-    <string name="speed_mode_auto">Otomatis (disarankan)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Kami menguji ponsel Anda dan memilihkan: teks langsung di ponsel yang sanggup mengimbangi, tanpa teks langsung di ponsel yang lebih lambat.</string>
-    <string name="speed_mode_instant_desc">Teks langsung dapat muncul saat Anda merekam. Transkripsi tetap berjalan meski baterai lemah atau penghemat baterai aktif. Jika tidak bisa mengimbangi audio, transkripsi beralih sendiri ke \"Tanpa teks langsung\".</string>
-    <string name="speed_mode_background_desc">Tidak ada teks langsung saat merekam. Berhenti sementara saat baterai lemah atau penghemat baterai aktif, kecuali ponsel sedang diisi daya, lalu melanjutkan. Notifikasi menunjukkan kemajuan.</string>
-    <string name="speed_either_way">Dengan pilihan mana pun, transkripsi tetap berjalan jika Anda keluar dari aplikasi atau mengunci layar, dan melanjutkan dari tempat terakhir jika terhenti.</string>
-    <string name="speed_card_slow_title">Audio 10 menit memerlukan sekitar %1$d menit di ponsel ini, apa pun pilihan Anda.</string>
-    <string name="speed_card_slow_body">Ponsel ini lambat, jadi kami memilihkan \"Tanpa teks langsung\" untuk Anda. Pilih \"Dengan teks langsung\" jika Anda ingin teks saat merekam.</string>
+    <string name="speed_title">Kecepatan transkripsi</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Kami mematikan teks langsung karena ponsel ini tidak sanggup mengimbanginya; Anda bisa menyalakannya.</string>
+    <string name="speed_slow_eta">Audio 10 menit memerlukan sekitar %1$d menit di ponsel ini.</string>
+    <string name="speed_turn_on">Nyalakan</string>
     <string name="speed_options_title">Opsi untuk catatan \"Tanpa teks langsung\"</string>
-    <string name="speed_mode_instant">Dengan teks langsung</string>
-    <string name="speed_mode_background">Tanpa teks langsung</string>
     <string name="speed_card_checking">Memeriksa seberapa cepat ponsel ini…</string>
     <string name="speed_result">Uji terakhir: %1$s detik kerja untuk setiap detik audio (model %2$s)</string>
     <string name="speed_result_none">Kecepatan belum diuji</string>

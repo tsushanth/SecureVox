@@ -181,8 +181,8 @@
     <string name="lock_unlock">Ξεκλείδωμα</string>
     <string name="waveform_scrubber">Θέση εγγραφής. Σύρετε για μετακίνηση.</string>
     <string name="on_device_badge">Απομαγνητοφωνήθηκε σε αυτή τη συσκευή</string>
-    <string name="live_captions">Ζωντανοί υπότιτλοι</string>
-    <string name="live_captions_subtitle">Εμφάνιση κειμένου κατά την εγγραφή. Καταναλώνει περισσότερη μπαταρία· η αποθηκευμένη απομαγνητοφώνηση δημιουργείται πάλι όταν σταματήσετε.</string>
+    <string name="live_captions">Εμφάνιση ζωντανών υποτίτλων κατά την εγγραφή</string>
+    <string name="live_captions_subtitle">Καταναλώνει περισσότερη μπαταρία σε ορισμένα τηλέφωνα. Η αποθηκευμένη μεταγραφή δημιουργείται όταν σταματήσετε.</string>
     <string name="no_speech_detected">Δεν εντοπίστηκε ομιλία</string>
     <string name="no_speech_detected_hint">Μπορείτε ακόμη να αναπαράγετε την εγγραφή ή να την απομαγνητοφωνήσετε ξανά με μεγαλύτερο μοντέλο.</string>
     <string name="upgrade_model_title">Αποκτήστε πιο ακριβείς απομαγνητοφωνήσεις</string>
@@ -380,18 +380,12 @@
         <item quantity="other">%1$d λέξεις</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Πώς γίνεται η μεταγραφή</string>
-    <string name="speed_mode_auto">Αυτόματο (προτείνεται)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Δοκιμάζουμε το τηλέφωνό σας και επιλέγουμε για εσάς: ζωντανούς υπότιτλους σε τηλέφωνο που τα καταφέρνει, χωρίς σε πιο αργό.</string>
-    <string name="speed_mode_instant_desc">Κατά την εγγραφή μπορεί να εμφανίζονται ζωντανοί υπότιτλοι. Η μεταγραφή συνεχίζεται ακόμη και με χαμηλή μπαταρία ή ενεργή εξοικονόμηση ενέργειας. Αν δεν προλαβαίνει τον ήχο, περνά από μόνη της στην «Χωρίς ζωντανούς υπότιτλους».</string>
-    <string name="speed_mode_background_desc">Χωρίς ζωντανούς υποτίτλους κατά την εγγραφή. Κάνει παύση όταν η μπαταρία είναι χαμηλή ή η εξοικονόμηση ενέργειας είναι ενεργή, εκτός αν το τηλέφωνο φορτίζει, και μετά συνεχίζει. Μια ειδοποίηση δείχνει την πρόοδο.</string>
-    <string name="speed_either_way">Και στις δύο περιπτώσεις η μεταγραφή συνεχίζεται αν βγείτε από την εφαρμογή ή κλειδώσετε την οθόνη και ξαναρχίζει από όπου σταμάτησε αν διακοπεί.</string>
-    <string name="speed_card_slow_title">Τα 10 λεπτά ήχου χρειάζονται περίπου %1$d λεπτά σε αυτό το τηλέφωνο, όποια επιλογή κι αν κάνετε.</string>
-    <string name="speed_card_slow_body">Αυτό το τηλέφωνο είναι αργό, οπότε επιλέξαμε «Χωρίς ζωντανούς υπότιτλους» για εσάς. Διαλέξτε «Με ζωντανούς υπότιτλους» αν θέλετε υπότιτλους κατά την εγγραφή.</string>
+    <string name="speed_title">Ταχύτητα μεταγραφής</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Απενεργοποιήσαμε τους ζωντανούς υποτίτλους επειδή αυτό το τηλέφωνο δεν τα καταφέρνει· μπορείτε να τους ενεργοποιήσετε.</string>
+    <string name="speed_slow_eta">Τα 10 λεπτά ήχου χρειάζονται περίπου %1$d λεπτά σε αυτό το τηλέφωνο.</string>
+    <string name="speed_turn_on">Ενεργοποίηση</string>
     <string name="speed_options_title">Επιλογές για σημειώσεις «Χωρίς ζωντανούς υπότιτλους»</string>
-    <string name="speed_mode_instant">Με ζωντανούς υπότιτλους</string>
-    <string name="speed_mode_background">Χωρίς ζωντανούς υπότιτλους</string>
     <string name="speed_card_checking">Έλεγχος ταχύτητας αυτού του τηλεφώνου…</string>
     <string name="speed_result">Τελευταία δοκιμή: %1$s δευτερόλεπτα εργασίας για κάθε δευτερόλεπτο ήχου (μοντέλο %2$s)</string>
     <string name="speed_result_none">Η ταχύτητα δεν έχει δοκιμαστεί ακόμη</string>

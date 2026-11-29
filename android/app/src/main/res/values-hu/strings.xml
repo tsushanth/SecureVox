@@ -181,8 +181,8 @@
     <string name="lock_unlock">Feloldás</string>
     <string name="waveform_scrubber">Felvétel pozíciója. Húzza a tekeréshez.</string>
     <string name="on_device_badge">Ezen az eszközön átírva</string>
-    <string name="live_captions">Élő feliratok</string>
-    <string name="live_captions_subtitle">Szöveg megjelenítése felvétel közben. Több akkumulátort fogyaszt; a mentett átirat a leállításkor továbbra is elkészül.</string>
+    <string name="live_captions">Élő feliratok megjelenítése felvétel közben</string>
+    <string name="live_captions_subtitle">Egyes telefonokon több akkumulátort használ. A mentett átirat akkor készül el, amikor leállítod.</string>
     <string name="no_speech_detected">Nem észlelhető beszéd</string>
     <string name="no_speech_detected_hint">A felvételt továbbra is lejátszhatja, vagy újraírhatja egy nagyobb modellel.</string>
     <string name="upgrade_model_title">Pontosabb átiratok</string>
@@ -380,18 +380,12 @@
         <item quantity="other">%1$d szó</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Az átírás módja</string>
-    <string name="speed_mode_auto">Automatikus (ajánlott)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Letesztelzük a telefonodat, és helyetted választunk: élő feliratok a lépést tartó telefonon, a lassabbon nincsenek.</string>
-    <string name="speed_mode_instant_desc">Felvétel közben élő feliratok jelenhetnek meg. Az átírás akkor is folytatódik, ha az akkumulátor le van merülőben vagy az energiatakarékos mód be van kapcsolva. Ha nem tud lépést tartani a hanggal, magától átvált erre: „Élő feliratok nélkül”.</string>
-    <string name="speed_mode_background_desc">Felvétel közben nincsenek élő feliratok. Szünetel, ha az akkumulátor le van merülőben vagy az energiatakarékos mód be van kapcsolva, kivéve ha a telefon töltődik, majd folytatódik. Értesítés mutatja az előrehaladást.</string>
-    <string name="speed_either_way">Mindkét esetben az átírás folytatódik, ha kilépsz az alkalmazásból vagy zárolod a képernyőt, és megszakítás után ott folytatja, ahol abbahagyta.</string>
-    <string name="speed_card_slow_title">10 perc hanganyag átírása ezen a telefonon kb. %1$d percet vesz igénybe, bármelyiket választod.</string>
-    <string name="speed_card_slow_body">Ez a telefon lassú, ezért ezt választottuk neked: „Élő feliratok nélkül”. Válaszd a(z) „Élő feliratokkal” lehetőséget, ha feliratot szeretnél felvétel közben.</string>
+    <string name="speed_title">Átírás sebessége</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Kikapcsoltuk az élő feliratokat, mert ez a telefon nem tud lépést tartani; bekapcsolhatod őket.</string>
+    <string name="speed_slow_eta">10 perc hanganyag átírása ezen a telefonon kb. %1$d percet vesz igénybe.</string>
+    <string name="speed_turn_on">Bekapcsolás</string>
     <string name="speed_options_title">„Élő feliratok nélkül” jegyzetek beállításai</string>
-    <string name="speed_mode_instant">Élő feliratokkal</string>
-    <string name="speed_mode_background">Élő feliratok nélkül</string>
     <string name="speed_card_checking">Megnézzük, mennyire gyors ez a telefon…</string>
     <string name="speed_result">Utolsó teszt: %1$s másodpercnyi munka minden hanganyag-másodpercre (%2$s modell)</string>
     <string name="speed_result_none">A sebesség még nincs tesztelve</string>

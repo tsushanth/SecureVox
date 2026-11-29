@@ -84,17 +84,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 
-    val liveCaptionsEnabled: StateFlow<Boolean> = dataStore.data
-        .map { prefs -> prefs[LiveTranscriber.KEY_ENABLED] ?: true }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
-
-    fun setLiveCaptionsEnabled(enabled: Boolean) {
-        funnel().step(Step.SETTING_CHANGED, SettingWhich.LIVE_CAPTIONS, Buckets.toggle(enabled))
-        viewModelScope.launch {
-            dataStore.edit { prefs -> prefs[LiveTranscriber.KEY_ENABLED] = enabled }
-        }
-    }
-
     val labelSpeakersEnabled: StateFlow<Boolean> = dataStore.data
         .map { prefs -> prefs[SpeakerLabels.KEY_ENABLED] ?: false }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)

@@ -48,6 +48,8 @@ object TranscriptionScheduler {
         trigger: String = Trigger.AUTO.code
     ): Scheduled = withContext(Dispatchers.IO) {
         val app = context.applicationContext
+        // The mode below comes from the one captions switch: make sure an earlier install's settings have been folded into it.
+        LiveCaptionsSetting.ensureMigrated(app)
         val db = SecureVoxDatabase.getInstance(app)
         val recording = db.recordingDao().getRecordingById(recordingId)
         val model = WhisperModel.fromFileName(modelName) ?: WhisperModel.TINY

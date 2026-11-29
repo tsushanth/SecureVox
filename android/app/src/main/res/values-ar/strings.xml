@@ -200,8 +200,8 @@
     <string name="lock_unlock">فتح القفل</string>
     <string name="waveform_scrubber">موضع التسجيل. اسحب للانتقال.</string>
     <string name="on_device_badge">تم النسخ على هذا الجهاز</string>
-    <string name="live_captions">التسميات التوضيحية المباشرة</string>
-    <string name="live_captions_subtitle">عرض النص أثناء التسجيل. يستهلك مزيدًا من البطارية؛ ويُنشأ النص المحفوظ عند الإيقاف كالمعتاد.</string>
+    <string name="live_captions">عرض التسميات التوضيحية المباشرة أثناء التسجيل</string>
+    <string name="live_captions_subtitle">يستهلك المزيد من البطارية على بعض الهواتف. يُنشأ النص المحفوظ عند الإيقاف.</string>
     <string name="no_speech_detected">لم يتم اكتشاف كلام</string>
     <string name="no_speech_detected_hint">لا يزال بإمكانك تشغيل التسجيل أو إعادة نسخه بنموذج أكبر.</string>
     <string name="upgrade_model_title">احصل على نصوص أدق</string>
@@ -408,18 +408,12 @@
         <item quantity="other">%1$d كلمة</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">كيفية النسخ</string>
-    <string name="speed_mode_auto">تلقائي (موصى به)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">نختبر هاتفك ونختار لك: تسميات توضيحية مباشرة على الهاتف الذي يواكب الصوت، وبدونها على الهاتف الأبطأ.</string>
-    <string name="speed_mode_instant_desc">قد تظهر التسميات التوضيحية المباشرة أثناء التسجيل. يستمر النسخ حتى عندما تكون البطارية منخفضة أو يكون موفّر الطاقة مفعّلًا. وإذا لم يستطع مواكبة الصوت ينتقل تلقائيًا إلى «بدون التسميات التوضيحية المباشرة».</string>
-    <string name="speed_mode_background_desc">لا توجد تسميات توضيحية مباشرة أثناء التسجيل. يتوقف مؤقتًا عندما تكون البطارية منخفضة أو يكون موفّر الطاقة مفعّلًا، إلا إذا كان الهاتف يشحن، ثم يتابع. يعرض إشعار التقدّم.</string>
-    <string name="speed_either_way">في الحالتين يستمر النسخ إذا غادرت التطبيق أو قفلت الشاشة، ويتابع من حيث توقف إذا قاطعه شيء.</string>
-    <string name="speed_card_slow_title">تستغرق 10 دقائق من الصوت حوالي %1$d دقيقة على هذا الهاتف، أيًّا كان اختيارك.</string>
-    <string name="speed_card_slow_body">هذا الهاتف بطيء، لذلك اخترنا لك «بدون التسميات التوضيحية المباشرة». اختر «مع التسميات التوضيحية المباشرة» إذا أردت تسميات توضيحية أثناء التسجيل.</string>
+    <string name="speed_title">سرعة تحويل الصوت إلى نص</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">أوقفنا التسميات التوضيحية المباشرة لأن هذا الهاتف لا يستطيع مواكبتها؛ يمكنك تشغيلها.</string>
+    <string name="speed_slow_eta">10 دقائق من الصوت تستغرق حوالي %1$d دقيقة على هذا الهاتف.</string>
+    <string name="speed_turn_on">تشغيل</string>
     <string name="speed_options_title">خيارات ملاحظات «بدون التسميات التوضيحية المباشرة»</string>
-    <string name="speed_mode_instant">مع التسميات التوضيحية المباشرة</string>
-    <string name="speed_mode_background">بدون التسميات التوضيحية المباشرة</string>
     <string name="speed_card_checking">جارٍ التحقق من سرعة هذا الهاتف…</string>
     <string name="speed_result">آخر اختبار: %1$s ثانية من العمل لكل ثانية من الصوت (نموذج %2$s)</string>
     <string name="speed_result_none">لم يتم اختبار السرعة بعد</string>

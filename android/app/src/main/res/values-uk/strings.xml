@@ -181,8 +181,8 @@
     <string name="lock_unlock">Розблокувати</string>
     <string name="waveform_scrubber">Позиція запису. Перетягніть, щоб перемотати.</string>
     <string name="on_device_badge">Транскрибовано на цьому пристрої</string>
-    <string name="live_captions">Живі субтитри</string>
-    <string name="live_captions_subtitle">Показувати текст під час запису. Використовує більше заряду; збережена транскрипція все одно створюється після зупинки.</string>
+    <string name="live_captions">Показувати субтитри під час запису</string>
+    <string name="live_captions_subtitle">На деяких телефонах витрачає більше заряду. Збережена розшифровка створюється, коли ви зупиняєте запис.</string>
     <string name="no_speech_detected">Мовлення не виявлено</string>
     <string name="no_speech_detected_hint">Ви все ще можете відтворити запис або транскрибувати його знову більшою моделлю.</string>
     <string name="upgrade_model_title">Отримайте точніші транскрипції</string>
@@ -382,18 +382,12 @@
         <item quantity="other">%1$d слова</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Як транскрибувати</string>
-    <string name="speed_mode_auto">Автоматично (рекомендовано)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Ми перевіримо ваш телефон і виберемо за вас: живі субтитри на телефоні, який встигає, і без них на повільнішому.</string>
-    <string name="speed_mode_instant_desc">Під час запису можуть з’являтися живі субтитри. Транскрибування триває, навіть якщо заряд низький або ввімкнено режим енергозбереження. Якщо воно не встигає за звуком, то саме перемикається на «Без живих субтитрів».</string>
-    <string name="speed_mode_background_desc">Без живих субтитрів під час запису. Призупиняється, коли заряд низький або ввімкнено енергозбереження, якщо телефон не заряджається, а потім продовжується. Сповіщення показує перебіг.</string>
-    <string name="speed_either_way">В обох випадках транскрибування триває, якщо вийти із застосунку або заблокувати екран, а після переривання продовжується з того місця, де зупинилося.</string>
-    <string name="speed_card_slow_title">10 хвилин аудіо обробляються на цьому телефоні приблизно %1$d хв, що б ви не обрали.</string>
-    <string name="speed_card_slow_body">Цей телефон повільний, тому ми обрали для вас «Без живих субтитрів». Виберіть «Із живими субтитрами», якщо хочете бачити субтитри під час запису.</string>
+    <string name="speed_title">Швидкість транскрибування</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Ми вимкнули субтитри, бо цей телефон не встигає; ви можете їх увімкнути.</string>
+    <string name="speed_slow_eta">10 хвилин аудіо обробляються на цьому телефоні приблизно %1$d хв.</string>
+    <string name="speed_turn_on">Увімкнути</string>
     <string name="speed_options_title">Параметри для нотаток у режимі «Без живих субтитрів»</string>
-    <string name="speed_mode_instant">Із живими субтитрами</string>
-    <string name="speed_mode_background">Без живих субтитрів</string>
     <string name="speed_card_checking">Перевіряємо швидкість цього телефону…</string>
     <string name="speed_result">Останній тест: %1$s с роботи на кожну секунду аудіо (модель %2$s)</string>
     <string name="speed_result_none">Швидкість ще не перевірено</string>

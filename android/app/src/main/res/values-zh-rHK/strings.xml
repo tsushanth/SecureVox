@@ -200,8 +200,8 @@
     <string name="lock_unlock">解鎖</string>
     <string name="waveform_scrubber">錄音位置。拖動可跳轉。</string>
     <string name="on_device_badge">已在此設備上轉錄</string>
-    <string name="live_captions">實時字幕</string>
-    <string name="live_captions_subtitle">錄音時顯示文字。會更耗電；停止後仍會生成保存的轉錄文本。</string>
+    <string name="live_captions">錄音時顯示實時字幕</string>
+    <string name="live_captions_subtitle">在部分手機上會更耗電。儲存的逐字稿會在您停止後產生。</string>
     <string name="no_speech_detected">未檢測到語音</string>
     <string name="no_speech_detected_hint">您仍可播放錄音，或使用更大的模型重新轉錄。</string>
     <string name="upgrade_model_title">獲得更準確的轉錄</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d 個詞</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">轉錄方式</string>
-    <string name="speed_mode_auto">自動（建議使用）</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">我們會測試您的手機並為您選擇：跟得上的手機有實時字幕，較慢的手機則沒有。</string>
-    <string name="speed_mode_instant_desc">錄音時可以顯示實時字幕。即使電量偏低或開啟省電模式，也會繼續轉錄。如果追不上音訊，會自動切換為「不含實時字幕」。</string>
-    <string name="speed_mode_background_desc">錄音時不顯示實時字幕。電量偏低或開啟省電模式時會暫停（充電中除外），之後再繼續。通知會顯示進度。</string>
-    <string name="speed_either_way">無論選哪一種，離開應用程式或鎖定螢幕後轉錄都會繼續，被中斷後也會從停止的地方接着做。</string>
-    <string name="speed_card_slow_title">在這部手機上，10 分鐘的音訊約需 %1$d 分鐘，不論您選哪一種。</string>
-    <string name="speed_card_slow_body">這部手機較慢，因此我們為您選擇「不含實時字幕」。如果想在錄音時看到字幕，請選「含實時字幕」。</string>
+    <string name="speed_title">轉錄速度</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">我們已關閉實時字幕，因為這部手機追不上；您可以重新開啟。</string>
+    <string name="speed_slow_eta">在這部手機上，10 分鐘的音訊約需 %1$d 分鐘。</string>
+    <string name="speed_turn_on">開啟</string>
     <string name="speed_options_title">「不含實時字幕」筆記的選項</string>
-    <string name="speed_mode_instant">含實時字幕</string>
-    <string name="speed_mode_background">不含實時字幕</string>
     <string name="speed_card_checking">正在檢測此手機的速度……</string>
     <string name="speed_result">上次測試：每 1 秒音訊需處理 %1$s 秒（%2$s 模型）</string>
     <string name="speed_result_none">尚未測試速度</string>

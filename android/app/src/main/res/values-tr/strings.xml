@@ -200,8 +200,8 @@
     <string name="lock_unlock">Kilidi aç</string>
     <string name="waveform_scrubber">Kayıt konumu. Aramak için sürükleyin.</string>
     <string name="on_device_badge">Bu cihazda yazıya döküldü</string>
-    <string name="live_captions">Canlı altyazı</string>
-    <string name="live_captions_subtitle">Kayıt sırasında metni gösterir. Daha fazla pil harcar; kaydedilen metin yine de durdurduğunuzda oluşturulur.</string>
+    <string name="live_captions">Kayıt sırasında canlı altyazıyı göster</string>
+    <string name="live_captions_subtitle">Bazı telefonlarda daha fazla pil kullanır. Kaydedilen yazıya dökme, durdurduğunuzda yapılır.</string>
     <string name="no_speech_detected">Konuşma algılanmadı</string>
     <string name="no_speech_detected_hint">Kaydı yine de oynatabilir veya daha büyük bir modelle yeniden yazıya dökebilirsiniz.</string>
     <string name="upgrade_model_title">Daha doğru metinler alın</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d kelime</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Yazıya dökme şekli</string>
-    <string name="speed_mode_auto">Otomatik (önerilen)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Telefonunuzu test edip sizin için seçiyoruz: yetişebilen telefonda canlı altyazı, daha yavaş olanda altyazısız.</string>
-    <string name="speed_mode_instant_desc">Kayıt sırasında canlı altyazı görünebilir. Pil azken veya pil tasarrufu açıkken de yazıya dökmeye devam eder. Sese yetişemezse kendiliğinden \"Canlı altyazısız\" seçeneğine geçer.</string>
-    <string name="speed_mode_background_desc">Kayıt sırasında canlı altyazı yoktur. Telefon şarj olmuyorsa, pil azken veya pil tasarrufu açıkken duraklar, sonra devam eder. Bir bildirim ilerlemeyi gösterir.</string>
-    <string name="speed_either_way">Hangisini seçerseniz seçin, uygulamadan çıksanız veya ekranı kilitleseniz de yazıya dökme sürer; bir şey kesintiye uğratırsa kaldığı yerden devam eder.</string>
-    <string name="speed_card_slow_title">10 dakikalık ses bu telefonda yaklaşık %1$d dakika sürer, hangisini seçerseniz seçin.</string>
-    <string name="speed_card_slow_body">Bu telefon yavaş, bu yüzden sizin için \"Canlı altyazısız\" seçeneğini seçtik. Kayıt sırasında altyazı istiyorsanız \"Canlı altyazılı\" seçeneğini seçin.</string>
+    <string name="speed_title">Transkripsiyon hızı</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Bu telefon yetişemediği için canlı altyazıyı kapattık; açabilirsiniz.</string>
+    <string name="speed_slow_eta">10 dakikalık ses bu telefonda yaklaşık %1$d dakika sürer.</string>
+    <string name="speed_turn_on">Aç</string>
     <string name="speed_options_title">\"Canlı altyazısız\" notları için seçenekler</string>
-    <string name="speed_mode_instant">Canlı altyazılı</string>
-    <string name="speed_mode_background">Canlı altyazısız</string>
     <string name="speed_card_checking">Bu telefonun hızı kontrol ediliyor…</string>
     <string name="speed_result">Son test: her ses saniyesi için %1$s saniyelik iş (%2$s modeli)</string>
     <string name="speed_result_none">Hız henüz test edilmedi</string>

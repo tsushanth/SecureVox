@@ -40,9 +40,9 @@ enum class SpeedBucket(override val code: String, override val plain: String) : 
     }
 }
 
-/** Which way notes will be transcribed. */
+/** What the speed test decided for live captions (codes kept as saved on earlier installs). */
 enum class ModeDim(override val code: String, override val plain: String) : Dim {
-    INSTANT("instant", "instant"), BACKGROUND("background", "in the background");
+    INSTANT("instant", "live captions on"), BACKGROUND("background", "live captions off");
 
     override val group get() = "mode"
 }

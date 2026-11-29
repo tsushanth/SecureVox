@@ -200,8 +200,8 @@
     <string name="lock_unlock">Ontgrendelen</string>
     <string name="waveform_scrubber">Opnamepositie. Sleep om te zoeken.</string>
     <string name="on_device_badge">Getranscribeerd op dit apparaat</string>
-    <string name="live_captions">Live ondertitels</string>
-    <string name="live_captions_subtitle">Toon tekst terwijl je opneemt. Gebruikt meer batterij; het opgeslagen transcript wordt nog steeds gemaakt wanneer je stopt.</string>
+    <string name="live_captions">Live ondertitels tonen tijdens het opnemen</string>
+    <string name="live_captions_subtitle">Gebruikt op sommige telefoons meer batterij. Het opgeslagen transcript wordt gemaakt als je stopt.</string>
     <string name="no_speech_detected">Geen spraak gedetecteerd</string>
     <string name="no_speech_detected_hint">Je kunt de opname nog steeds afspelen of opnieuw transcriberen met een groter model.</string>
     <string name="upgrade_model_title">Krijg nauwkeurigere transcripten</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d woorden</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Hoe transcriberen</string>
-    <string name="speed_mode_auto">Automatisch (aanbevolen)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">We testen je telefoon en kiezen voor je: live ondertitels op een telefoon die het bijhoudt, geen op een tragere.</string>
-    <string name="speed_mode_instant_desc">Tijdens het opnemen kunnen live ondertitels verschijnen. Het transcriberen gaat door, ook als de batterij bijna leeg is of de batterijbesparing aanstaat. Kan het het geluid niet bijhouden, dan schakelt het zelf over naar \"Zonder live ondertitels\".</string>
-    <string name="speed_mode_background_desc">Geen live ondertitels tijdens het opnemen. Pauzeert als de batterij bijna leeg is of de batterijbesparing aanstaat, tenzij de telefoon oplaadt, en gaat daarna verder. Een melding toont de voortgang.</string>
-    <string name="speed_either_way">In beide gevallen gaat het transcriberen door als je de app verlaat of het scherm vergrendelt, en pakt het na een onderbreking op waar het gebleven was.</string>
-    <string name="speed_card_slow_title">10 minuten audio duurt op deze telefoon ongeveer %1$d minuten, wat je ook kiest.</string>
-    <string name="speed_card_slow_body">Deze telefoon is traag, dus we hebben \"Zonder live ondertitels\" voor je gekozen. Kies \"Met live ondertitels\" als je ondertitels wilt tijdens het opnemen.</string>
+    <string name="speed_title">Transcriptiesnelheid</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">We hebben de live ondertitels uitgezet omdat deze telefoon het niet bijhoudt; je kunt ze aanzetten.</string>
+    <string name="speed_slow_eta">10 minuten audio duurt op deze telefoon ongeveer %1$d minuten.</string>
+    <string name="speed_turn_on">Aanzetten</string>
     <string name="speed_options_title">Opties voor notities in \"Zonder live ondertitels\"</string>
-    <string name="speed_mode_instant">Met live ondertitels</string>
-    <string name="speed_mode_background">Zonder live ondertitels</string>
     <string name="speed_card_checking">Controleren hoe snel deze telefoon is…</string>
     <string name="speed_result">Laatste test: %1$s seconden werk voor elke seconde audio (%2$s model)</string>
     <string name="speed_result_none">Snelheid nog niet getest</string>

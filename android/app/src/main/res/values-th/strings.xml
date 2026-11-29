@@ -200,8 +200,8 @@
     <string name="lock_unlock">ปลดล็อก</string>
     <string name="waveform_scrubber">ตำแหน่งการบันทึก ลากเพื่อเลื่อน</string>
     <string name="on_device_badge">ถอดเสียงบนอุปกรณ์นี้</string>
-    <string name="live_captions">คำบรรยายสด</string>
-    <string name="live_captions_subtitle">แสดงข้อความขณะบันทึก ใช้แบตเตอรี่มากขึ้น ข้อความถอดเสียงที่บันทึกไว้ยังคงสร้างเมื่อคุณหยุด</string>
+    <string name="live_captions">แสดงคำบรรยายสดขณะบันทึกเสียง</string>
+    <string name="live_captions_subtitle">ใช้แบตเตอรี่มากขึ้นในบางเครื่อง ข้อความที่บันทึกไว้จะสร้างเมื่อคุณหยุด</string>
     <string name="no_speech_detected">ไม่พบเสียงพูด</string>
     <string name="no_speech_detected_hint">คุณยังเล่นการบันทึกได้ หรือถอดเสียงใหม่ด้วยโมเดลที่ใหญ่กว่า</string>
     <string name="upgrade_model_title">รับข้อความถอดเสียงที่แม่นยำขึ้น</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d คำ</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">วิธีถอดเสียง</string>
-    <string name="speed_mode_auto">อัตโนมัติ (แนะนำ)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">เราจะทดสอบโทรศัพท์ของคุณและเลือกให้: โทรศัพท์ที่ตามทันจะมีคำบรรยายสด โทรศัพท์ที่ช้ากว่าจะไม่มี</string>
-    <string name="speed_mode_instant_desc">คำบรรยายสดอาจแสดงขึ้นขณะที่คุณบันทึกเสียง การถอดเสียงจะทำต่อแม้แบตเตอรี่เหลือน้อยหรือเปิดโหมดประหยัดแบตเตอรี่ หากตามความเร็วของเสียงไม่ทัน ระบบจะเปลี่ยนเป็น \"ไม่มีคำบรรยายสด\" เอง</string>
-    <string name="speed_mode_background_desc">ไม่มีคำบรรยายสดขณะบันทึกเสียง จะหยุดชั่วคราวเมื่อแบตเตอรี่เหลือน้อยหรือเปิดโหมดประหยัดแบตเตอรี่ เว้นแต่กำลังชาร์จ แล้วทำต่อภายหลัง การแจ้งเตือนจะแสดงความคืบหน้า</string>
-    <string name="speed_either_way">ไม่ว่าจะเลือกแบบไหน การถอดเสียงจะทำต่อเมื่อคุณออกจากแอปหรือล็อกหน้าจอ และจะเริ่มต่อจากจุดที่หยุดไว้หากมีอะไรมาขัดจังหวะ</string>
-    <string name="speed_card_slow_title">เสียง 10 นาทีใช้เวลาประมาณ %1$d นาทีบนโทรศัพท์เครื่องนี้ ไม่ว่าคุณจะเลือกแบบไหน</string>
-    <string name="speed_card_slow_body">โทรศัพท์เครื่องนี้ช้า เราจึงเลือก \"ไม่มีคำบรรยายสด\" ให้คุณ เลือก \"มีคำบรรยายสด\" หากต้องการคำบรรยายขณะบันทึกเสียง</string>
+    <string name="speed_title">ความเร็วในการถอดเสียง</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">เราปิดคำบรรยายสดเพราะโทรศัพท์เครื่องนี้ตามไม่ทัน คุณสามารถเปิดได้</string>
+    <string name="speed_slow_eta">เสียง 10 นาทีใช้เวลาประมาณ %1$d นาทีบนโทรศัพท์เครื่องนี้</string>
+    <string name="speed_turn_on">เปิด</string>
     <string name="speed_options_title">ตัวเลือกสำหรับโน้ตแบบ \"ไม่มีคำบรรยายสด\"</string>
-    <string name="speed_mode_instant">มีคำบรรยายสด</string>
-    <string name="speed_mode_background">ไม่มีคำบรรยายสด</string>
     <string name="speed_card_checking">กำลังตรวจสอบความเร็วของโทรศัพท์เครื่องนี้…</string>
     <string name="speed_result">ทดสอบล่าสุด: ทำงาน %1$s วินาทีต่อเสียง 1 วินาที (โมเดล %2$s)</string>
     <string name="speed_result_none">ยังไม่ได้ทดสอบความเร็ว</string>

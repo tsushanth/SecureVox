@@ -200,8 +200,8 @@
     <string name="lock_unlock">Buka kunci</string>
     <string name="waveform_scrubber">Kedudukan rakaman. Seret untuk mencari.</string>
     <string name="on_device_badge">Ditranskripsi pada peranti ini</string>
-    <string name="live_captions">Sari kata langsung</string>
-    <string name="live_captions_subtitle">Tunjukkan teks semasa anda merakam. Menggunakan lebih banyak bateri; transkrip yang disimpan tetap dibuat apabila anda berhenti.</string>
+    <string name="live_captions">Tunjukkan sari kata langsung semasa merakam</string>
+    <string name="live_captions_subtitle">Menggunakan lebih banyak bateri pada sesetengah telefon. Transkrip yang disimpan dibuat apabila anda berhenti.</string>
     <string name="no_speech_detected">Tiada pertuturan dikesan</string>
     <string name="no_speech_detected_hint">Anda masih boleh memainkan rakaman, atau mentranskripsi semula dengan model yang lebih besar.</string>
     <string name="upgrade_model_title">Dapatkan transkrip yang lebih tepat</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d perkataan</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Cara mentranskripsi</string>
-    <string name="speed_mode_auto">Automatik (disyorkan)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Kami menguji telefon anda dan memilih untuk anda: sari kata langsung pada telefon yang dapat menyaingi, tiada pada telefon yang lebih perlahan.</string>
-    <string name="speed_mode_instant_desc">Sari kata langsung boleh muncul semasa anda merakam. Transkripsi diteruskan walaupun bateri rendah atau penjimat bateri dihidupkan. Jika tidak dapat menyaingi audio, ia bertukar sendiri kepada \"Tanpa sari kata langsung\".</string>
-    <string name="speed_mode_background_desc">Tiada sari kata langsung semasa merakam. Berhenti seketika apabila bateri rendah atau penjimat bateri dihidupkan, kecuali telefon sedang dicas, kemudian disambung semula. Pemberitahuan menunjukkan kemajuan.</string>
-    <string name="speed_either_way">Dalam kedua-dua pilihan, transkripsi diteruskan jika anda keluar daripada apl atau mengunci skrin, dan disambung dari tempat ia berhenti jika terganggu.</string>
-    <string name="speed_card_slow_title">Audio 10 minit mengambil masa sekitar %1$d minit pada telefon ini, apa pun pilihan anda.</string>
-    <string name="speed_card_slow_body">Telefon ini perlahan, jadi kami memilih \"Tanpa sari kata langsung\" untuk anda. Pilih \"Dengan sari kata langsung\" jika anda mahu sari kata semasa merakam.</string>
+    <string name="speed_title">Kelajuan transkripsi</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Kami mematikan sari kata langsung kerana telefon ini tidak dapat menyaingi; anda boleh menghidupkannya.</string>
+    <string name="speed_slow_eta">Audio 10 minit mengambil masa sekitar %1$d minit pada telefon ini.</string>
+    <string name="speed_turn_on">Hidupkan</string>
     <string name="speed_options_title">Pilihan untuk nota \"Tanpa sari kata langsung\"</string>
-    <string name="speed_mode_instant">Dengan sari kata langsung</string>
-    <string name="speed_mode_background">Tanpa sari kata langsung</string>
     <string name="speed_card_checking">Memeriksa kelajuan telefon ini…</string>
     <string name="speed_result">Ujian terakhir: %1$s saat kerja bagi setiap saat audio (model %2$s)</string>
     <string name="speed_result_none">Kelajuan belum diuji</string>

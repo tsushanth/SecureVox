@@ -200,8 +200,8 @@
     <string name="lock_unlock">Sblocca</string>
     <string name="waveform_scrubber">Posizione della registrazione. Trascina per spostarti.</string>
     <string name="on_device_badge">Trascritto su questo dispositivo</string>
-    <string name="live_captions">Sottotitoli in tempo reale</string>
-    <string name="live_captions_subtitle">Mostra il testo mentre registri. Usa più batteria; la trascrizione salvata viene comunque creata quando interrompi.</string>
+    <string name="live_captions">Mostra i sottotitoli in tempo reale durante la registrazione</string>
+    <string name="live_captions_subtitle">Consuma più batteria su alcuni telefoni. La trascrizione salvata viene creata quando ti fermi.</string>
     <string name="no_speech_detected">Nessun parlato rilevato</string>
     <string name="no_speech_detected_hint">Puoi comunque riprodurre la registrazione o ritrascriverla con un modello più grande.</string>
     <string name="upgrade_model_title">Ottieni trascrizioni più accurate</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d parole</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Come trascrivere</string>
-    <string name="speed_mode_auto">Automatica (consigliata)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Testiamo il tuo telefono e scegliamo per te: sottotitoli in tempo reale su un telefono che regge il ritmo, nessuno su uno più lento.</string>
-    <string name="speed_mode_instant_desc">Durante la registrazione possono comparire i sottotitoli in tempo reale. La trascrizione continua anche con la batteria scarica o il risparmio energetico attivo. Se non riesce a stare al passo con l\'audio, passa da sola a «Senza sottotitoli in tempo reale».</string>
-    <string name="speed_mode_background_desc">Nessun sottotitolo in tempo reale durante la registrazione. Si mette in pausa quando la batteria è scarica o il risparmio energetico è attivo, a meno che il telefono sia in carica, poi riprende. Una notifica mostra l\'avanzamento.</string>
-    <string name="speed_either_way">In entrambi i casi la trascrizione continua se esci dall\'app o blocchi lo schermo, e riprende da dove si era fermata se qualcosa la interrompe.</string>
-    <string name="speed_card_slow_title">10 minuti di audio richiedono circa %1$d minuti su questo telefono, qualunque opzione scegli.</string>
-    <string name="speed_card_slow_body">Questo telefono è lento, quindi abbiamo scelto «Senza sottotitoli in tempo reale» per te. Scegli «Con sottotitoli in tempo reale» se vuoi i sottotitoli durante la registrazione.</string>
+    <string name="speed_title">Velocità di trascrizione</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Abbiamo disattivato i sottotitoli in tempo reale perché questo telefono non riesce a stare al passo; puoi attivarli.</string>
+    <string name="speed_slow_eta">10 minuti di audio richiedono circa %1$d minuti su questo telefono.</string>
+    <string name="speed_turn_on">Attiva</string>
     <string name="speed_options_title">Opzioni per le note «Senza sottotitoli in tempo reale»</string>
-    <string name="speed_mode_instant">Con sottotitoli in tempo reale</string>
-    <string name="speed_mode_background">Senza sottotitoli in tempo reale</string>
     <string name="speed_card_checking">Verifica della velocità di questo telefono…</string>
     <string name="speed_result">Ultimo test: %1$s secondi di lavoro per ogni secondo di audio (modello %2$s)</string>
     <string name="speed_result_none">Velocità non ancora testata</string>

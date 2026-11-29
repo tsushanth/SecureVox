@@ -200,8 +200,8 @@
     <string name="lock_unlock">Mở khóa</string>
     <string name="waveform_scrubber">Vị trí bản ghi âm. Kéo để tua.</string>
     <string name="on_device_badge">Chuyển đổi trên thiết bị này</string>
-    <string name="live_captions">Phụ đề trực tiếp</string>
-    <string name="live_captions_subtitle">Hiện văn bản khi bạn ghi âm. Tốn pin hơn; bản ghi đã lưu vẫn được tạo khi bạn dừng.</string>
+    <string name="live_captions">Hiện phụ đề trực tiếp khi ghi âm</string>
+    <string name="live_captions_subtitle">Tốn nhiều pin hơn trên một số điện thoại. Bản chép lời đã lưu được tạo khi bạn dừng.</string>
     <string name="no_speech_detected">Không phát hiện giọng nói</string>
     <string name="no_speech_detected_hint">Bạn vẫn có thể phát bản ghi âm, hoặc chuyển đổi lại bằng mô hình lớn hơn.</string>
     <string name="upgrade_model_title">Nhận bản ghi chính xác hơn</string>
@@ -403,18 +403,12 @@
         <item quantity="other">%1$d từ</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Cách phiên âm</string>
-    <string name="speed_mode_auto">Tự động (được đề xuất)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Chúng tôi kiểm tra điện thoại của bạn và chọn giúp: có phụ đề trực tiếp trên điện thoại theo kịp, không có trên điện thoại chậm hơn.</string>
-    <string name="speed_mode_instant_desc">Phụ đề trực tiếp có thể hiện ra khi bạn ghi âm. Việc phiên âm vẫn tiếp tục dù pin yếu hoặc đang bật chế độ tiết kiệm pin. Nếu không theo kịp âm thanh, nó tự chuyển sang \"Không có phụ đề trực tiếp\".</string>
-    <string name="speed_mode_background_desc">Không có phụ đề trực tiếp khi ghi âm. Tạm dừng khi pin yếu hoặc đang bật chế độ tiết kiệm pin, trừ khi đang sạc, rồi tiếp tục sau. Thông báo cho biết tiến độ.</string>
-    <string name="speed_either_way">Dù chọn cách nào, việc phiên âm vẫn tiếp tục nếu bạn thoát khỏi ứng dụng hoặc khóa màn hình, và tiếp tục từ chỗ đã dừng nếu bị gián đoạn.</string>
-    <string name="speed_card_slow_title">10 phút âm thanh mất khoảng %1$d phút trên điện thoại này, dù bạn chọn cách nào.</string>
-    <string name="speed_card_slow_body">Điện thoại này chậm, nên chúng tôi đã chọn \"Không có phụ đề trực tiếp\" cho bạn. Hãy chọn \"Có phụ đề trực tiếp\" nếu bạn muốn có phụ đề khi ghi âm.</string>
+    <string name="speed_title">Tốc độ phiên âm</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Chúng tôi đã tắt phụ đề trực tiếp vì điện thoại này không theo kịp; bạn có thể bật lại.</string>
+    <string name="speed_slow_eta">10 phút âm thanh mất khoảng %1$d phút trên điện thoại này.</string>
+    <string name="speed_turn_on">Bật</string>
     <string name="speed_options_title">Tùy chọn cho ghi chú \"Không có phụ đề trực tiếp\"</string>
-    <string name="speed_mode_instant">Có phụ đề trực tiếp</string>
-    <string name="speed_mode_background">Không có phụ đề trực tiếp</string>
     <string name="speed_card_checking">Đang kiểm tra tốc độ của điện thoại này…</string>
     <string name="speed_result">Lần kiểm tra gần nhất: %1$s giây xử lý cho mỗi giây âm thanh (mô hình %2$s)</string>
     <string name="speed_result_none">Chưa kiểm tra tốc độ</string>

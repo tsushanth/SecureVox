@@ -181,8 +181,8 @@
     <string name="lock_unlock">Avaa lukitus</string>
     <string name="waveform_scrubber">Tallenteen kohta. Hae vetämällä.</string>
     <string name="on_device_badge">Litteroitu tällä laitteella</string>
-    <string name="live_captions">Reaaliaikaiset tekstitykset</string>
-    <string name="live_captions_subtitle">Näytä teksti tallennuksen aikana. Kuluttaa enemmän akkua; tallennettu litterointi tehdään silti, kun lopetat.</string>
+    <string name="live_captions">Näytä reaaliaikaiset tekstitykset tallennuksen aikana</string>
+    <string name="live_captions_subtitle">Kuluttaa akkua enemmän joillakin puhelimilla. Tallennettu litteraatti tehdään, kun lopetat.</string>
     <string name="no_speech_detected">Puhetta ei havaittu</string>
     <string name="no_speech_detected_hint">Voit silti toistaa tallenteen tai litteroida sen uudelleen suuremmalla mallilla.</string>
     <string name="upgrade_model_title">Saat tarkempia litterointeja</string>
@@ -380,18 +380,12 @@
         <item quantity="other">%1$d sanaa</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">Litteroinnin tapa</string>
-    <string name="speed_mode_auto">Automaattinen (suositus)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Testaamme puhelimesi ja valitsemme puolestasi: reaaliaikaiset tekstitykset puhelimelle, joka pysyy mukana, ei hitaammalle.</string>
-    <string name="speed_mode_instant_desc">Tekstitykset voivat näkyä tallennuksen aikana. Litterointi jatkuu, vaikka akku olisi vähissä tai virransäästö päällä. Jos se ei pysy äänen tahdissa, se siirtyy itse tilaan ”Ilman reaaliaikaisia tekstityksiä”.</string>
-    <string name="speed_mode_background_desc">Ei tekstityksiä tallennuksen aikana. Keskeytyy, kun akku on vähissä tai virransäästö on päällä, ellei puhelin lataudu, ja jatkuu sitten. Ilmoitus näyttää edistymisen.</string>
-    <string name="speed_either_way">Kummassakin tapauksessa litterointi jatkuu, kun poistut sovelluksesta tai lukitset näytön, ja jatkuu keskeytyksen jälkeen siitä, mihin se jäi.</string>
-    <string name="speed_card_slow_title">10 minuutin ääni litteroidaan tällä puhelimella noin %1$d minuutissa, kumman tahansa valitset.</string>
-    <string name="speed_card_slow_body">Tämä puhelin on hidas, joten valitsimme sinulle ”Ilman reaaliaikaisia tekstityksiä”. Valitse ”Reaaliaikaisten tekstitysten kanssa”, jos haluat tekstitykset tallennuksen aikana.</string>
+    <string name="speed_title">Litteroinnin nopeus</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Poistimme reaaliaikaiset tekstitykset käytöstä, koska tämä puhelin ei pysy mukana; voit ottaa ne käyttöön.</string>
+    <string name="speed_slow_eta">10 minuutin ääni litteroidaan tällä puhelimella noin %1$d minuutissa.</string>
+    <string name="speed_turn_on">Ota käyttöön</string>
     <string name="speed_options_title">Tilan ”Ilman reaaliaikaisia tekstityksiä” muistiinpanojen asetukset</string>
-    <string name="speed_mode_instant">Reaaliaikaisten tekstitysten kanssa</string>
-    <string name="speed_mode_background">Ilman reaaliaikaisia tekstityksiä</string>
     <string name="speed_card_checking">Tarkistetaan, kuinka nopea tämä puhelin on…</string>
     <string name="speed_result">Viimeisin testi: %1$s sekuntia työtä jokaista äänisekuntia kohti (%2$s-malli)</string>
     <string name="speed_result_none">Nopeutta ei ole testattu vielä</string>

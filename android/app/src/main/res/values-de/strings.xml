@@ -200,8 +200,8 @@
     <string name="lock_unlock">Entsperren</string>
     <string name="waveform_scrubber">Aufnahmeposition. Zum Springen ziehen.</string>
     <string name="on_device_badge">Auf diesem Gerät transkribiert</string>
-    <string name="live_captions">Live-Untertitel</string>
-    <string name="live_captions_subtitle">Text während der Aufnahme anzeigen. Verbraucht mehr Akku; das gespeicherte Transkript wird weiterhin beim Stoppen erstellt.</string>
+    <string name="live_captions">Live-Untertitel während der Aufnahme anzeigen</string>
+    <string name="live_captions_subtitle">Verbraucht auf manchen Geräten mehr Akku. Das gespeicherte Transkript entsteht, wenn Sie stoppen.</string>
     <string name="no_speech_detected">Keine Sprache erkannt</string>
     <string name="no_speech_detected_hint">Sie können die Aufnahme trotzdem abspielen oder mit einem größeren Modell erneut transkribieren.</string>
     <string name="upgrade_model_title">Genauere Transkripte erhalten</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d Wörter</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">So wird transkribiert</string>
-    <string name="speed_mode_auto">Automatisch (empfohlen)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">Wir testen Ihr Gerät und wählen für Sie: Live-Untertitel auf einem Gerät, das mithält, keine auf einem langsameren.</string>
-    <string name="speed_mode_instant_desc">Während der Aufnahme können Live-Untertitel erscheinen. Die Transkription läuft auch bei niedrigem Akkustand oder aktivem Energiesparmodus weiter. Kommt sie mit dem Audio nicht mit, wechselt sie von selbst zu „Ohne Live-Untertitel“.</string>
-    <string name="speed_mode_background_desc">Keine Live-Untertitel während der Aufnahme. Pausiert bei niedrigem Akkustand oder aktivem Energiesparmodus, außer das Gerät lädt, und macht danach weiter. Eine Benachrichtigung zeigt den Fortschritt.</string>
-    <string name="speed_either_way">In beiden Fällen läuft die Transkription weiter, wenn Sie die App verlassen oder den Bildschirm sperren, und macht nach einer Unterbrechung dort weiter, wo sie stehen geblieben ist.</string>
-    <string name="speed_card_slow_title">10 Minuten Audio brauchen auf diesem Gerät etwa %1$d Minuten, egal was Sie wählen.</string>
-    <string name="speed_card_slow_body">Dieses Gerät ist langsam, daher haben wir „Ohne Live-Untertitel“ für Sie gewählt. Wählen Sie „Mit Live-Untertiteln“, wenn Sie während der Aufnahme Untertitel möchten.</string>
+    <string name="speed_title">Transkriptionsgeschwindigkeit</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">Wir haben die Live-Untertitel ausgeschaltet, weil dieses Gerät nicht mithalten kann; Sie können sie einschalten.</string>
+    <string name="speed_slow_eta">10 Minuten Audio brauchen auf diesem Gerät etwa %1$d Minuten.</string>
+    <string name="speed_turn_on">Einschalten</string>
     <string name="speed_options_title">Optionen für Notizen im Modus „Ohne Live-Untertitel“</string>
-    <string name="speed_mode_instant">Mit Live-Untertiteln</string>
-    <string name="speed_mode_background">Ohne Live-Untertitel</string>
     <string name="speed_card_checking">Es wird geprüft, wie schnell dieses Gerät ist…</string>
     <string name="speed_result">Letzter Test: %1$s Sekunden Arbeit pro Sekunde Audio (Modell %2$s)</string>
     <string name="speed_result_none">Geschwindigkeit noch nicht getestet</string>

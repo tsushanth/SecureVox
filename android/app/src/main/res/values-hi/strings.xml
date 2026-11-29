@@ -200,8 +200,8 @@
     <string name="lock_unlock">अनलॉक करें</string>
     <string name="waveform_scrubber">रिकॉर्डिंग की स्थिति। आगे-पीछे जाने के लिए खींचें।</string>
     <string name="on_device_badge">इसी डिवाइस पर ट्रांसक्राइब किया गया</string>
-    <string name="live_captions">लाइव कैप्शन</string>
-    <string name="live_captions_subtitle">रिकॉर्ड करते समय टेक्स्ट दिखाएँ। बैटरी ज़्यादा खर्च होती है; रोकने पर सेव किया जाने वाला ट्रांसक्रिप्ट फिर भी बनता है।</string>
+    <string name="live_captions">रिकॉर्डिंग के दौरान लाइव कैप्शन दिखाएँ</string>
+    <string name="live_captions_subtitle">कुछ फ़ोन पर ज़्यादा बैटरी लगती है। सहेजा गया ट्रांसक्रिप्ट आपके रोकने पर बनता है।</string>
     <string name="no_speech_detected">कोई आवाज़ नहीं मिली</string>
     <string name="no_speech_detected_hint">आप रिकॉर्डिंग फिर भी चला सकते हैं, या बड़े मॉडल से दोबारा ट्रांसक्राइब कर सकते हैं।</string>
     <string name="upgrade_model_title">ज़्यादा सटीक ट्रांसक्रिप्ट पाएँ</string>
@@ -404,18 +404,12 @@
         <item quantity="other">%1$d शब्द</item>
     </plurals>
     <!-- Background transcription and speed test. Machine-written; needs native review. -->
-    <string name="speed_title">ट्रांसक्राइब कैसे करें</string>
-    <string name="speed_mode_auto">ऑटोमैटिक (सुझाया गया)</string>
-    <!-- Plain-language speed choice. Machine-written; needs native review. -->
-    <string name="speed_mode_auto_desc">हम आपके फ़ोन को टेस्ट करके आपके लिए चुनते हैं: जो फ़ोन साथ चल पाता है उस पर लाइव कैप्शन, धीमे फ़ोन पर नहीं।</string>
-    <string name="speed_mode_instant_desc">रिकॉर्डिंग के दौरान लाइव कैप्शन दिख सकते हैं। बैटरी कम होने या बैटरी सेवर ऑन होने पर भी ट्रांसक्रिप्शन चलता रहता है। अगर यह ऑडियो की रफ़्तार के साथ नहीं चल पाता, तो अपने-आप \"लाइव कैप्शन के बिना\" पर चला जाता है।</string>
-    <string name="speed_mode_background_desc">रिकॉर्डिंग के दौरान लाइव कैप्शन नहीं दिखते। बैटरी कम होने या बैटरी सेवर ऑन होने पर रुक जाता है (फ़ोन चार्ज हो रहा हो तो नहीं), फिर आगे बढ़ता है। नोटिफ़िकेशन में प्रगति दिखती है।</string>
-    <string name="speed_either_way">दोनों तरीकों में, ऐप छोड़ने या स्क्रीन लॉक करने पर भी ट्रांसक्रिप्शन चलता रहता है, और कुछ बाधा आने पर जहाँ रुका था वहीं से आगे बढ़ता है।</string>
-    <string name="speed_card_slow_title">इस फ़ोन पर 10 मिनट के ऑडियो में लगभग %1$d मिनट लगते हैं, आप जो भी चुनें।</string>
-    <string name="speed_card_slow_body">यह फ़ोन धीमा है, इसलिए हमने आपके लिए \"लाइव कैप्शन के बिना\" चुना है। अगर आप रिकॉर्डिंग के दौरान कैप्शन चाहते हैं, तो \"लाइव कैप्शन के साथ\" चुनें।</string>
+    <string name="speed_title">ट्रांसक्रिप्शन की गति</string>
+    <!-- The one live captions switch and the line shown when Automatic turned it off. Machine-written; needs native review. -->
+    <string name="speed_slow_note">हमने लाइव कैप्शन बंद कर दिए हैं क्योंकि यह फ़ोन उनके साथ नहीं चल पाता; आप उन्हें चालू कर सकते हैं।</string>
+    <string name="speed_slow_eta">इस फ़ोन पर 10 मिनट के ऑडियो में लगभग %1$d मिनट लगते हैं।</string>
+    <string name="speed_turn_on">चालू करें</string>
     <string name="speed_options_title">\"लाइव कैप्शन के बिना\" नोट्स के विकल्प</string>
-    <string name="speed_mode_instant">लाइव कैप्शन के साथ</string>
-    <string name="speed_mode_background">लाइव कैप्शन के बिना</string>
     <string name="speed_card_checking">यह फ़ोन कितना तेज़ है, जाँच की जा रही है…</string>
     <string name="speed_result">पिछला टेस्ट: ऑडियो के हर सेकंड के लिए %1$s सेकंड का काम (%2$s मॉडल)</string>
     <string name="speed_result_none">अभी तक स्पीड टेस्ट नहीं हुआ</string>
