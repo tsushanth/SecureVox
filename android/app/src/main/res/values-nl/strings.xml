@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Opnamepositie. Sleep om te zoeken.</string>
     <string name="on_device_badge">Getranscribeerd op dit apparaat</string>
     <string name="live_captions">Live ondertitels tonen tijdens het opnemen</string>
-    <string name="live_captions_subtitle">Gebruikt op sommige telefoons meer batterij. Het opgeslagen transcript wordt gemaakt als je stopt.</string>
+    <string name="live_captions_subtitle">Het opgeslagen transcript wordt gemaakt als je stopt.</string>
     <string name="no_speech_detected">Geen spraak gedetecteerd</string>
     <string name="no_speech_detected_hint">Je kunt de opname nog steeds afspelen of opnieuw transcriberen met een groter model.</string>
     <string name="upgrade_model_title">Krijg nauwkeurigere transcripten</string>

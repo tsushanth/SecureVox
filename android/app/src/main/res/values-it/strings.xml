@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Posizione della registrazione. Trascina per spostarti.</string>
     <string name="on_device_badge">Trascritto su questo dispositivo</string>
     <string name="live_captions">Mostra i sottotitoli in tempo reale durante la registrazione</string>
-    <string name="live_captions_subtitle">Consuma più batteria su alcuni telefoni. La trascrizione salvata viene creata quando ti fermi.</string>
+    <string name="live_captions_subtitle">La trascrizione salvata viene creata quando ti fermi.</string>
     <string name="no_speech_detected">Nessun parlato rilevato</string>
     <string name="no_speech_detected_hint">Puoi comunque riprodurre la registrazione o ritrascriverla con un modello più grande.</string>
     <string name="upgrade_model_title">Ottieni trascrizioni più accurate</string>

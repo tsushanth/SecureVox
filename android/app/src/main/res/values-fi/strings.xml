@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Tallenteen kohta. Hae vetämällä.</string>
     <string name="on_device_badge">Litteroitu tällä laitteella</string>
     <string name="live_captions">Näytä reaaliaikaiset tekstitykset tallennuksen aikana</string>
-    <string name="live_captions_subtitle">Kuluttaa akkua enemmän joillakin puhelimilla. Tallennettu litteraatti tehdään, kun lopetat.</string>
+    <string name="live_captions_subtitle">Tallennettu litteraatti tehdään, kun lopetat.</string>
     <string name="no_speech_detected">Puhetta ei havaittu</string>
     <string name="no_speech_detected_hint">Voit silti toistaa tallenteen tai litteroida sen uudelleen suuremmalla mallilla.</string>
     <string name="upgrade_model_title">Saat tarkempia litterointeja</string>

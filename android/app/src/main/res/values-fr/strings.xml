@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Position de l\'enregistrement. Faites glisser pour naviguer.</string>
     <string name="on_device_badge">Transcrit sur cet appareil</string>
     <string name="live_captions">Afficher les sous-titres en direct pendant l\'enregistrement</string>
-    <string name="live_captions_subtitle">Consomme plus de batterie sur certains téléphones. La transcription enregistrée est faite quand vous arrêtez.</string>
+    <string name="live_captions_subtitle">La transcription enregistrée est faite quand vous arrêtez.</string>
     <string name="no_speech_detected">Aucune parole détectée</string>
     <string name="no_speech_detected_hint">Vous pouvez quand même lire l\'enregistrement ou le retranscrire avec un modèle plus grand.</string>
     <string name="upgrade_model_title">Obtenez des transcriptions plus précises</string>

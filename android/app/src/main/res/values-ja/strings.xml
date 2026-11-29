@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">録音位置。ドラッグして移動します。</string>
     <string name="on_device_badge">このデバイス上で文字起こし済み</string>
     <string name="live_captions">録音中にライブキャプションを表示</string>
-    <string name="live_captions_subtitle">一部の端末ではバッテリーの消費が増えます。保存される文字起こしは停止したときに作られます。</string>
+    <string name="live_captions_subtitle">保存される文字起こしは停止したときに作られます。</string>
     <string name="no_speech_detected">音声が検出されませんでした</string>
     <string name="no_speech_detected_hint">録音の再生や、より大きなモデルでの再文字起こしは引き続き可能です。</string>
     <string name="upgrade_model_title">より正確な文字起こしを</string>

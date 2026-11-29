@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Pozycja nagrania. Przeciągnij, aby przewinąć.</string>
     <string name="on_device_badge">Zatranskrybowano na tym urządzeniu</string>
     <string name="live_captions">Pokazuj napisy na żywo podczas nagrywania</string>
-    <string name="live_captions_subtitle">Na niektórych telefonach zużywa więcej baterii. Zapisana transkrypcja powstaje po zatrzymaniu.</string>
+    <string name="live_captions_subtitle">Zapisana transkrypcja powstaje po zatrzymaniu.</string>
     <string name="no_speech_detected">Nie wykryto mowy</string>
     <string name="no_speech_detected_hint">Nadal możesz odtworzyć nagranie lub ponownie je zatranskrybować większym modelem.</string>
     <string name="upgrade_model_title">Uzyskaj dokładniejsze transkrypty</string>

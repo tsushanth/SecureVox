@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Posição da gravação. Arraste para navegar.</string>
     <string name="on_device_badge">Transcrito neste dispositivo</string>
     <string name="live_captions">Mostrar legendas ao vivo ao gravar</string>
-    <string name="live_captions_subtitle">Usa mais bateria em alguns celulares. A transcrição salva é feita quando você para.</string>
+    <string name="live_captions_subtitle">A transcrição salva é feita quando você para.</string>
     <string name="no_speech_detected">Nenhuma fala detectada</string>
     <string name="no_speech_detected_hint">Você ainda pode reproduzir a gravação ou transcrevê-la novamente com um modelo maior.</string>
     <string name="upgrade_model_title">Obtenha transcrições mais precisas</string>

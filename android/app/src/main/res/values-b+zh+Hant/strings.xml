@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">錄音位置。拖動可跳轉。</string>
     <string name="on_device_badge">已在此裝置上轉錄</string>
     <string name="live_captions">錄音時顯示實時字幕</string>
-    <string name="live_captions_subtitle">在部分手機上會更耗電。儲存的逐字稿會在您停止後產生。</string>
+    <string name="live_captions_subtitle">儲存的逐字稿會在您停止後產生。</string>
     <string name="no_speech_detected">未檢測到語音</string>
     <string name="no_speech_detected_hint">您仍可播放錄音，或使用更大的模型重新轉錄。</string>
     <string name="upgrade_model_title">獲得更準確的轉錄</string>

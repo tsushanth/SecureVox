@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Poziția înregistrării. Trage pentru a derula.</string>
     <string name="on_device_badge">Transcris pe acest dispozitiv</string>
     <string name="live_captions">Afișează subtitrări în timp real în timpul înregistrării</string>
-    <string name="live_captions_subtitle">Consumă mai multă baterie pe unele telefoane. Transcrierea salvată se face când oprești.</string>
+    <string name="live_captions_subtitle">Transcrierea salvată se face când oprești.</string>
     <string name="no_speech_detected">Nu a fost detectată vorbire</string>
     <string name="no_speech_detected_hint">Poți totuși reda înregistrarea sau o poți transcrie din nou cu un model mai mare.</string>
     <string name="upgrade_model_title">Obține transcrieri mai precise</string>

@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Kedudukan rakaman. Seret untuk mencari.</string>
     <string name="on_device_badge">Ditranskripsi pada peranti ini</string>
     <string name="live_captions">Tunjukkan sari kata langsung semasa merakam</string>
-    <string name="live_captions_subtitle">Menggunakan lebih banyak bateri pada sesetengah telefon. Transkrip yang disimpan dibuat apabila anda berhenti.</string>
+    <string name="live_captions_subtitle">Transkrip yang disimpan dibuat apabila anda berhenti.</string>
     <string name="no_speech_detected">Tiada pertuturan dikesan</string>
     <string name="no_speech_detected_hint">Anda masih boleh memainkan rakaman, atau mentranskripsi semula dengan model yang lebih besar.</string>
     <string name="upgrade_model_title">Dapatkan transkrip yang lebih tepat</string>

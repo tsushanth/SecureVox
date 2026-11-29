@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Pozice nahrávky. Přetažením přejdete na jiné místo.</string>
     <string name="on_device_badge">Přepsáno v tomto zařízení</string>
     <string name="live_captions">Zobrazovat živé titulky při nahrávání</string>
-    <string name="live_captions_subtitle">Na některých telefonech více vybíjí baterii. Uložený přepis vznikne po zastavení.</string>
+    <string name="live_captions_subtitle">Uložený přepis vznikne po zastavení.</string>
     <string name="no_speech_detected">Nebyla zjištěna řeč</string>
     <string name="no_speech_detected_hint">Nahrávku můžete stále přehrát nebo ji přepsat znovu větším modelem.</string>
     <string name="upgrade_model_title">Získejte přesnější přepisy</string>

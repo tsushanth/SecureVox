@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">ตำแหน่งการบันทึก ลากเพื่อเลื่อน</string>
     <string name="on_device_badge">ถอดเสียงบนอุปกรณ์นี้</string>
     <string name="live_captions">แสดงคำบรรยายสดขณะบันทึกเสียง</string>
-    <string name="live_captions_subtitle">ใช้แบตเตอรี่มากขึ้นในบางเครื่อง ข้อความที่บันทึกไว้จะสร้างเมื่อคุณหยุด</string>
+    <string name="live_captions_subtitle">ข้อความที่บันทึกไว้จะสร้างเมื่อคุณหยุด</string>
     <string name="no_speech_detected">ไม่พบเสียงพูด</string>
     <string name="no_speech_detected_hint">คุณยังเล่นการบันทึกได้ หรือถอดเสียงใหม่ด้วยโมเดลที่ใหญ่กว่า</string>
     <string name="upgrade_model_title">รับข้อความถอดเสียงที่แม่นยำขึ้น</string>

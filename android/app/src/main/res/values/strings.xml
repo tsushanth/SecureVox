@@ -204,7 +204,7 @@
     <string name="waveform_scrubber">Recording position. Drag to seek.</string>
     <string name="on_device_badge">Transcribed on this device</string>
     <string name="live_captions">Show live captions while recording</string>
-    <string name="live_captions_subtitle">Uses more battery on some phones. The saved transcript is made when you stop.</string>
+    <string name="live_captions_subtitle">The saved transcript is made when you stop.</string>
     <string name="no_speech_detected">No speech detected</string>
     <string name="no_speech_detected_hint">You can still play the recording, or re-transcribe it with a larger model.</string>
     <string name="upgrade_model_title">Get more accurate transcripts</string>

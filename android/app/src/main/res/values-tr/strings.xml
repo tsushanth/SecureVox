@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Kayıt konumu. Aramak için sürükleyin.</string>
     <string name="on_device_badge">Bu cihazda yazıya döküldü</string>
     <string name="live_captions">Kayıt sırasında canlı altyazıyı göster</string>
-    <string name="live_captions_subtitle">Bazı telefonlarda daha fazla pil kullanır. Kaydedilen yazıya dökme, durdurduğunuzda yapılır.</string>
+    <string name="live_captions_subtitle">Kaydedilen yazıya dökme, durdurduğunuzda yapılır.</string>
     <string name="no_speech_detected">Konuşma algılanmadı</string>
     <string name="no_speech_detected_hint">Kaydı yine de oynatabilir veya daha büyük bir modelle yeniden yazıya dökebilirsiniz.</string>
     <string name="upgrade_model_title">Daha doğru metinler alın</string>

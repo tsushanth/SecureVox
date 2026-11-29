@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Aufnahmeposition. Zum Springen ziehen.</string>
     <string name="on_device_badge">Auf diesem Gerät transkribiert</string>
     <string name="live_captions">Live-Untertitel während der Aufnahme anzeigen</string>
-    <string name="live_captions_subtitle">Verbraucht auf manchen Geräten mehr Akku. Das gespeicherte Transkript entsteht, wenn Sie stoppen.</string>
+    <string name="live_captions_subtitle">Das gespeicherte Transkript entsteht, wenn Sie stoppen.</string>
     <string name="no_speech_detected">Keine Sprache erkannt</string>
     <string name="no_speech_detected_hint">Sie können die Aufnahme trotzdem abspielen oder mit einem größeren Modell erneut transkribieren.</string>
     <string name="upgrade_model_title">Genauere Transkripte erhalten</string>

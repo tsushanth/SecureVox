@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Posisi rekaman. Geser untuk mencari.</string>
     <string name="on_device_badge">Ditranskrip di perangkat ini</string>
     <string name="live_captions">Tampilkan teks langsung saat merekam</string>
-    <string name="live_captions_subtitle">Memakai lebih banyak baterai di beberapa ponsel. Transkrip yang disimpan dibuat saat Anda berhenti.</string>
+    <string name="live_captions_subtitle">Transkrip yang disimpan dibuat saat Anda berhenti.</string>
     <string name="no_speech_detected">Tidak ada ucapan terdeteksi</string>
     <string name="no_speech_detected_hint">Anda tetap dapat memutar rekaman, atau mentranskripnya ulang dengan model yang lebih besar.</string>
     <string name="upgrade_model_title">Dapatkan transkrip yang lebih akurat</string>

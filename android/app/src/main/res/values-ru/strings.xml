@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Позиция записи. Перетащите для перемотки.</string>
     <string name="on_device_badge">Транскрибировано на устройстве</string>
     <string name="live_captions">Показывать субтитры во время записи</string>
-    <string name="live_captions_subtitle">На некоторых телефонах расходует больше заряда. Сохранённая расшифровка создаётся, когда вы останавливаете запись.</string>
+    <string name="live_captions_subtitle">Сохранённая расшифровка создаётся, когда вы останавливаете запись.</string>
     <string name="no_speech_detected">Речь не обнаружена</string>
     <string name="no_speech_detected_hint">Запись всё равно можно воспроизвести или транскрибировать заново более крупной моделью.</string>
     <string name="upgrade_model_title">Более точные транскрипты</string>

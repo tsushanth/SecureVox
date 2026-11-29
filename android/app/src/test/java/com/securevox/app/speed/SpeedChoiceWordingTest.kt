@@ -55,10 +55,21 @@ class SpeedChoiceWordingTest {
     fun theSwitchTheNoteAndTheLineSayWhatTheyAreMeantToSay() {
         val e = en
         assertEquals("Show live captions while recording", e["live_captions"])
-        assertEquals("Uses more battery on some phones. The saved transcript is made when you stop.", e["live_captions_subtitle"])
+        assertEquals("The saved transcript is made when you stop.", e["live_captions_subtitle"])
         assertEquals("We turned live captions off because this phone cannot keep up; you can turn them on.", e["speed_slow_note"])
         assertEquals("10 minutes of audio takes about %1\$d minutes on this phone.", e["speed_slow_eta"])
         assertEquals(listOf("%1\$d"), placeholders(e.getValue("speed_slow_eta")))
+    }
+
+    @Test
+    fun noLocaleClaimsBatteryUseThatWasNeverMeasured() {
+        // The switch note keeps only what the code proves (LiveTranscriber: the saved transcript comes from the full pass when recording stops).
+        val english = en.getValue("live_captions_subtitle")
+        assertFalse(english.contains("battery", ignoreCase = true))
+        for (dir in locales()) {
+            val t = strings(File(dir, "strings.xml")).getValue("live_captions_subtitle")
+            assertTrue("${dir.name} should be one sentence like English", t.count { it in ".。।" } <= 1)
+        }
     }
 
     @Test

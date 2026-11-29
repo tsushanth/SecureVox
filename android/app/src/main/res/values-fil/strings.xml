@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Posisyon ng recording. I-drag para mag-seek.</string>
     <string name="on_device_badge">Na-transcribe sa device na ito</string>
     <string name="live_captions">Ipakita ang live caption habang nagre-record</string>
-    <string name="live_captions_subtitle">Mas malakas kumain ng baterya sa ilang telepono. Ginagawa ang naka-save na transcript kapag huminto ka.</string>
+    <string name="live_captions_subtitle">Ginagawa ang naka-save na transcript kapag huminto ka.</string>
     <string name="no_speech_detected">Walang natukoy na pagsasalita</string>
     <string name="no_speech_detected_hint">Puwede mo pa ring i-play ang recording, o i-transcribe ito muli gamit ang mas malaking model.</string>
     <string name="upgrade_model_title">Kumuha ng mas tumpak na transcript</string>

@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">Vị trí bản ghi âm. Kéo để tua.</string>
     <string name="on_device_badge">Chuyển đổi trên thiết bị này</string>
     <string name="live_captions">Hiện phụ đề trực tiếp khi ghi âm</string>
-    <string name="live_captions_subtitle">Tốn nhiều pin hơn trên một số điện thoại. Bản chép lời đã lưu được tạo khi bạn dừng.</string>
+    <string name="live_captions_subtitle">Bản chép lời đã lưu được tạo khi bạn dừng.</string>
     <string name="no_speech_detected">Không phát hiện giọng nói</string>
     <string name="no_speech_detected_hint">Bạn vẫn có thể phát bản ghi âm, hoặc chuyển đổi lại bằng mô hình lớn hơn.</string>
     <string name="upgrade_model_title">Nhận bản ghi chính xác hơn</string>

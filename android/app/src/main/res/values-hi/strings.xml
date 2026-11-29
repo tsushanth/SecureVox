@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">रिकॉर्डिंग की स्थिति। आगे-पीछे जाने के लिए खींचें।</string>
     <string name="on_device_badge">इसी डिवाइस पर ट्रांसक्राइब किया गया</string>
     <string name="live_captions">रिकॉर्डिंग के दौरान लाइव कैप्शन दिखाएँ</string>
-    <string name="live_captions_subtitle">कुछ फ़ोन पर ज़्यादा बैटरी लगती है। सहेजा गया ट्रांसक्रिप्ट आपके रोकने पर बनता है।</string>
+    <string name="live_captions_subtitle">सहेजा गया ट्रांसक्रिप्ट आपके रोकने पर बनता है।</string>
     <string name="no_speech_detected">कोई आवाज़ नहीं मिली</string>
     <string name="no_speech_detected_hint">आप रिकॉर्डिंग फिर भी चला सकते हैं, या बड़े मॉडल से दोबारा ट्रांसक्राइब कर सकते हैं।</string>
     <string name="upgrade_model_title">ज़्यादा सटीक ट्रांसक्रिप्ट पाएँ</string>

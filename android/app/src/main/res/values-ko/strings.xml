@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">녹음 위치. 드래그하여 이동합니다.</string>
     <string name="on_device_badge">이 기기에서 텍스트 변환됨</string>
     <string name="live_captions">녹음 중 실시간 자막 표시</string>
-    <string name="live_captions_subtitle">일부 휴대폰에서는 배터리를 더 많이 사용합니다. 저장되는 텍스트 변환은 중지할 때 만들어집니다.</string>
+    <string name="live_captions_subtitle">저장되는 텍스트 변환은 중지할 때 만들어집니다.</string>
     <string name="no_speech_detected">음성이 감지되지 않았습니다</string>
     <string name="no_speech_detected_hint">녹음을 재생하거나 더 큰 모델로 다시 텍스트 변환할 수 있습니다.</string>
     <string name="upgrade_model_title">더 정확한 텍스트 변환</string>

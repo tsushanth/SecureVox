@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">录音位置。拖动可跳转。</string>
     <string name="on_device_badge">已在此设备上转录</string>
     <string name="live_captions">录音时显示实时字幕</string>
-    <string name="live_captions_subtitle">在部分手机上更耗电。保存的转录文本会在您停止后生成。</string>
+    <string name="live_captions_subtitle">保存的转录文本会在您停止后生成。</string>
     <string name="no_speech_detected">未检测到语音</string>
     <string name="no_speech_detected_hint">您仍可播放录音，或使用更大的模型重新转录。</string>
     <string name="upgrade_model_title">获得更准确的转录</string>

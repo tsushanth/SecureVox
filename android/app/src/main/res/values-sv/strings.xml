@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Position i inspelningen. Dra för att söka.</string>
     <string name="on_device_badge">Transkriberad på den här enheten</string>
     <string name="live_captions">Visa liveundertexter under inspelning</string>
-    <string name="live_captions_subtitle">Använder mer batteri på vissa telefoner. Det sparade transkriptet skapas när du stoppar.</string>
+    <string name="live_captions_subtitle">Det sparade transkriptet skapas när du stoppar.</string>
     <string name="no_speech_detected">Inget tal upptäcktes</string>
     <string name="no_speech_detected_hint">Du kan fortfarande spela upp inspelningen eller transkribera den igen med en större modell.</string>
     <string name="upgrade_model_title">Få mer exakta transkriptioner</string>

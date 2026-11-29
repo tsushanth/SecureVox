@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Позиція запису. Перетягніть, щоб перемотати.</string>
     <string name="on_device_badge">Транскрибовано на цьому пристрої</string>
     <string name="live_captions">Показувати субтитри під час запису</string>
-    <string name="live_captions_subtitle">На деяких телефонах витрачає більше заряду. Збережена розшифровка створюється, коли ви зупиняєте запис.</string>
+    <string name="live_captions_subtitle">Збережена розшифровка створюється, коли ви зупиняєте запис.</string>
     <string name="no_speech_detected">Мовлення не виявлено</string>
     <string name="no_speech_detected_hint">Ви все ще можете відтворити запис або транскрибувати його знову більшою моделлю.</string>
     <string name="upgrade_model_title">Отримайте точніші транскрипції</string>

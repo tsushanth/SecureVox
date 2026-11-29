@@ -201,7 +201,7 @@
     <string name="waveform_scrubber">موضع التسجيل. اسحب للانتقال.</string>
     <string name="on_device_badge">تم النسخ على هذا الجهاز</string>
     <string name="live_captions">عرض التسميات التوضيحية المباشرة أثناء التسجيل</string>
-    <string name="live_captions_subtitle">يستهلك المزيد من البطارية على بعض الهواتف. يُنشأ النص المحفوظ عند الإيقاف.</string>
+    <string name="live_captions_subtitle">يُنشأ النص المحفوظ عند الإيقاف.</string>
     <string name="no_speech_detected">لم يتم اكتشاف كلام</string>
     <string name="no_speech_detected_hint">لا يزال بإمكانك تشغيل التسجيل أو إعادة نسخه بنموذج أكبر.</string>
     <string name="upgrade_model_title">احصل على نصوص أدق</string>

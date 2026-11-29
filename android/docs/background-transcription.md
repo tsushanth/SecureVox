@@ -6,8 +6,7 @@ and the foreground service type were already declared).
 
 ## What the user sees
 
-One switch, in Settings: **Show live captions while recording** ("Uses more battery on some phones. The saved transcript is made when you
-stop."). There is no mode to pick. The default is Automatic, which the user never sees as a word: captions are on when the speed test
+One switch, in Settings: **Show live captions while recording** ("The saved transcript is made when you stop."). There is no mode to pick. The default is Automatic, which the user never sees as a word: captions are on when the speed test
 says the phone keeps up (or when there is no result yet) and off when it does not. Only when Automatic turned them off for a slow phone
 does one plain line appear under the switch, and once on the recordings screen with a one-tap **Turn on**: "We turned live captions off
 because this phone cannot keep up; you can turn them on." and "10 minutes of audio takes about N minutes on this phone." A tap on the switch

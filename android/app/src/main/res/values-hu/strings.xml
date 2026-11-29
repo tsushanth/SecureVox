@@ -182,7 +182,7 @@
     <string name="waveform_scrubber">Felvétel pozíciója. Húzza a tekeréshez.</string>
     <string name="on_device_badge">Ezen az eszközön átírva</string>
     <string name="live_captions">Élő feliratok megjelenítése felvétel közben</string>
-    <string name="live_captions_subtitle">Egyes telefonokon több akkumulátort használ. A mentett átirat akkor készül el, amikor leállítod.</string>
+    <string name="live_captions_subtitle">A mentett átirat akkor készül el, amikor leállítod.</string>
     <string name="no_speech_detected">Nem észlelhető beszéd</string>
     <string name="no_speech_detected_hint">A felvételt továbbra is lejátszhatja, vagy újraírhatja egy nagyobb modellel.</string>
     <string name="upgrade_model_title">Pontosabb átiratok</string>
