@@ -102,8 +102,9 @@ fun SpeedModeCard(enabled: Boolean, modifier: Modifier = Modifier) {
     }
 
     // A fast phone has no real trade-off to explain: Automatic keeps live captions on and nothing needs choosing. The choice is
-    // shown only where it matters, a phone whose speed test sent Automatic to Battery-friendly. Both stay in Settings.
-    if (ui.record != null && !ui.running && recommended == TranscriptionMode.INSTANT) return
+    // shown only where it matters (a phone whose speed test sent Automatic to Battery-friendly) and only while the setting is
+    // Automatic: someone who already picked in Settings is not told what "we chose". Both stay in Settings.
+    if (!ChoiceCardPolicy.visible(choice, ui.record != null, ui.running, recommended)) return
 
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (ui.running || (ui.record == null && ui.skipped == null)) {

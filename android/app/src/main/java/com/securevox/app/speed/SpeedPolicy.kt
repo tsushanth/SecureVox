@@ -231,6 +231,18 @@ data class ProbeMeasurement(
     val wallMs: Long
 )
 
+/** When the recordings-screen card that explains the choice is shown. Pure. */
+object ChoiceCardPolicy {
+    /**
+     * The card tells the user what Automatic chose, so it is only shown while the setting IS Automatic: a user who picked
+     * either option in Settings made the choice already and must not be told "we chose" something else. Even then it stays
+     * hidden on a phone whose speed test says it keeps up (nothing to decide); with no result yet it shows the checking or
+     * skipped text.
+     */
+    fun visible(choice: ModeChoice, hasResult: Boolean, testRunning: Boolean, recommended: TranscriptionMode): Boolean =
+        choice == ModeChoice.AUTO && !(hasResult && !testRunning && recommended == TranscriptionMode.INSTANT)
+}
+
 /** Whether live captions are worth starting for a recording. Pure; the app supplies what it knows. */
 object LiveCaptionPolicy {
     /**
