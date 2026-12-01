@@ -2,7 +2,6 @@ package com.securevox.app.speed
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
-import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.securevox.app.data.local.SecureVoxDatabase
 import com.securevox.app.data.model.TranscriptionJob
@@ -53,11 +52,8 @@ class RoomMigrationRobolectricTest {
     @After
     fun cleanup() { context.deleteDatabase(name) }
 
-    private fun open(): SecureVoxDatabase = Room.databaseBuilder(context, SecureVoxDatabase::class.java, name)
-        .addMigrations(
-            SecureVoxDatabase.MIGRATION_2_3, SecureVoxDatabase.MIGRATION_3_4, SecureVoxDatabase.MIGRATION_4_5, SecureVoxDatabase.MIGRATION_5_6
-        )
-        .allowMainThreadQueries().build()   // no destructive fallback: a failed migration must fail the test
+    // The production builder (all migrations, no destructive fallback): a failed migration must fail the test.
+    private fun open(): SecureVoxDatabase = SecureVoxDatabase.databaseBuilder(context, name).allowMainThreadQueries().build()
 
     @Test
     fun existingRecordingsAndTranscriptsSurviveAndTheJobsTableWorks() = runBlocking {

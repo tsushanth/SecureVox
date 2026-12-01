@@ -155,7 +155,18 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric (tests only): real SQLite for the job table, its race guards and the Room migration.
         unitTests.isIncludeAndroidResources = true
+        // Lets the JVM schema-safety test (RoomSafetyNetTest) find app/schemas and the frozen baselines.
+        unitTests.all { it.systemProperty("securevox.projectDir", projectDir.path) }
     }
+
+    // Room schema JSON (committed in app/schemas) is also served to instrumented migration tests as assets.
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
+}
+
+// Export Room schemas into the repo so every released version has a committed JSON baseline
+// (needed by MigrationTestHelper and by the JVM guard in RoomSafetyNetTest). See docs/room-migrations.md.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
@@ -211,6 +222,7 @@ dependencies {
     testImplementation("androidx.test:core:1.6.1")
     // Real SQLite on the JVM, to reproduce the segment foreign-key failure (RecordingGoneTest).
     testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2023.10.01"))
