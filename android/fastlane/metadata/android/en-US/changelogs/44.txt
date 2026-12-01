@@ -1,0 +1,6 @@
+• Transcribe Hindi and Hinglish (Hindi in Roman letters), plus 18 more languages
+• Transcription starts in your phone's language, with a language card at setup
+• Transcribing continues when you leave the app, with a progress notification and Cancel button, and picks up where it stopped if interrupted
+• One switch for live captions while recording; it turns itself off on a phone that cannot keep up
+• Fixed audio not loading for a recording in progress
+• Better Traditional Chinese wording
