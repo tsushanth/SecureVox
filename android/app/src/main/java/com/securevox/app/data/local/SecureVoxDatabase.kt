@@ -13,7 +13,7 @@ import com.securevox.app.data.model.TranscriptionJob
 @Database(
     entities = [Recording::class, TranscriptSegment::class, TranscriptionJob::class],
     version = 6,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class SecureVoxDatabase : RoomDatabase() {
 
@@ -22,7 +22,15 @@ abstract class SecureVoxDatabase : RoomDatabase() {
     abstract fun transcriptionJobDao(): TranscriptionJobDao
 
     companion object {
-        private const val DATABASE_NAME = "securevox.db"
+        const val DATABASE_NAME = "securevox.db"
+
+        /**
+         * Oldest schema version a user can still have on a phone and that has a registered migration path to
+         * the current version. Versions 3, 4 and 5 shipped and chain forward; version 2 shipped (versionCode 2 to 32)
+         * and chains via [MIGRATION_2_3]. Version 1 (versionCode 1, 1.0.0) has NO migration and no committed schema;
+         * see docs/room-migrations.md.
+         */
+        const val OLDEST_SUPPORTED_VERSION = 2
 
         /** Adds the per-segment speaker label. Keeps every existing recording and transcript. */
         val MIGRATION_2_3 = object : Migration(2, 3) {
@@ -38,8 +46,7 @@ abstract class SecureVoxDatabase : RoomDatabase() {
         /**
          * Adds the per-segment word timings. Keeps every existing recording and transcript; old
          * rows get '' (no words) and keep working at segment level.
-         * Must stay registered in [buildDatabase]: without it fallbackToDestructiveMigration
-         * would wipe every user's recordings on update.
+         * Must stay in [ALL_MIGRATIONS]: without it Room refuses to open the database (and the guard tests fail).
          */
         val MIGRATION_3_4 = object : Migration(3, 4) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -54,8 +61,7 @@ abstract class SecureVoxDatabase : RoomDatabase() {
         /**
          * Adds the "split by speaker" marker used to re-label a recording. Existing rows get 0 (an
          * original Whisper segment), which is correct: nothing was split before this column existed
-         * in any released build. Must stay registered in [buildDatabase] or
-         * fallbackToDestructiveMigration would wipe every user's recordings on update.
+         * in any released build. Must stay in [ALL_MIGRATIONS] or Room refuses to open the database.
          */
         val MIGRATION_4_5 = object : Migration(4, 5) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -79,14 +85,22 @@ abstract class SecureVoxDatabase : RoomDatabase() {
 
         /**
          * Adds the background-transcription queue (one row per unfinished job, doubling as its checkpoint). Only a new
-         * table: no existing recording or transcript is touched. Must stay registered in [buildDatabase] or
-         * fallbackToDestructiveMigration would wipe every user's recordings on update.
+         * table: no existing recording or transcript is touched. Must stay in [ALL_MIGRATIONS] or Room refuses to open
+         * the database.
          */
         val MIGRATION_5_6 = object : Migration(5, 6) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 CREATE_JOBS_TABLE_SQL.forEach { db.execSQL(it) }
             }
         }
+
+        /**
+         * Every migration, one per version step. Any change to an entity, column, index or [Database.version] must add
+         * the next MIGRATION_N_N+1 here, the committed schema JSON and a migration test in the same change
+         * (docs/room-migrations.md). There is deliberately NO destructive fallback of any kind: a missing migration
+         * makes Room throw on open and leaves the user's file untouched instead of deleting their recordings.
+         */
+        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
 
         @Volatile
         private var INSTANCE: SecureVoxDatabase? = null
@@ -97,15 +111,11 @@ abstract class SecureVoxDatabase : RoomDatabase() {
             }
         }
 
-        private fun buildDatabase(context: Context): SecureVoxDatabase {
-            return Room.databaseBuilder(
-                context.applicationContext,
-                SecureVoxDatabase::class.java,
-                DATABASE_NAME
-            )
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
-                .fallbackToDestructiveMigration()
-                .build()
-        }
+        /** The one production way to configure the database. Tests that exercise migrations use this too. */
+        fun databaseBuilder(context: Context, name: String = DATABASE_NAME): RoomDatabase.Builder<SecureVoxDatabase> =
+            Room.databaseBuilder(context.applicationContext, SecureVoxDatabase::class.java, name)
+                .addMigrations(*ALL_MIGRATIONS)
+
+        private fun buildDatabase(context: Context): SecureVoxDatabase = databaseBuilder(context).build()
     }
 }
