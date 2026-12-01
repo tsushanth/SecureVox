@@ -27,10 +27,25 @@ abstract class SecureVoxDatabase : RoomDatabase() {
         /**
          * Oldest schema version a user can still have on a phone and that has a registered migration path to
          * the current version. Versions 3, 4 and 5 shipped and chain forward; version 2 shipped (versionCode 2 to 32)
-         * and chains via [MIGRATION_2_3]. Version 1 (versionCode 1, 1.0.0) has NO migration and no committed schema;
-         * see docs/room-migrations.md.
+         * and chains via [MIGRATION_2_3]; version 1 (versionCode 1, 1.0.0) chains via [MIGRATION_1_2].
+         * See docs/room-migrations.md.
          */
-        const val OLDEST_SUPPORTED_VERSION = 2
+        const val OLDEST_SUPPORTED_VERSION = 1
+
+        /** SQL of [MIGRATION_1_2], exposed so a unit test can pin it. Matches `recordings.isFavorite` in schema 2. */
+        const val ADD_IS_FAVORITE_COLUMN_SQL =
+            "ALTER TABLE recordings ADD COLUMN isFavorite INTEGER NOT NULL DEFAULT 0"
+
+        /**
+         * Adds the per-recording favourite flag (version 1, 1.0.0, is the only schema without it; the committed
+         * 1.json and 2.json differ by exactly this column). Existing recordings become not-favourite. Keeps every
+         * recording and transcript. Must stay in [ALL_MIGRATIONS] or Room refuses to open a version 1 file.
+         */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(ADD_IS_FAVORITE_COLUMN_SQL)
+            }
+        }
 
         /** Adds the per-segment speaker label. Keeps every existing recording and transcript. */
         val MIGRATION_2_3 = object : Migration(2, 3) {
@@ -100,7 +115,7 @@ abstract class SecureVoxDatabase : RoomDatabase() {
          * (docs/room-migrations.md). There is deliberately NO destructive fallback of any kind: a missing migration
          * makes Room throw on open and leaves the user's file untouched instead of deleting their recordings.
          */
-        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
 
         @Volatile
         private var INSTANCE: SecureVoxDatabase? = null

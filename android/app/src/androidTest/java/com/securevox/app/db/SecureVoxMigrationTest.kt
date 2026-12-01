@@ -41,12 +41,14 @@ class SecureVoxMigrationTest {
      */
     private fun migrateFromVersion(version: Int) {
         helper.createDatabase(testDb, version).use { seed(it) }
+        // Schema 1 has no isFavorite column, so its recordings come out not-favourite (the migration's DEFAULT 0).
+        val expectedFavourite = if (version >= 2) 1 else 0
 
-        helper.runMigrationsAndValidate(testDb, CURRENT_VERSION, true, *SecureVoxDatabase.ALL_MIGRATIONS).use { assertSeeded(it) }
+        helper.runMigrationsAndValidate(testDb, CURRENT_VERSION, true, *SecureVoxDatabase.ALL_MIGRATIONS).use { assertSeeded(it, expectedFavourite) }
 
         val room = SecureVoxDatabase.databaseBuilder(ApplicationProvider.getApplicationContext(), testDb).build()
         try {
-            assertSeeded(room.openHelper.writableDatabase)
+            assertSeeded(room.openHelper.writableDatabase, expectedFavourite)
         } finally {
             room.close()
         }
@@ -92,13 +94,13 @@ class SecureVoxMigrationTest {
         }
     }
 
-    private fun assertSeeded(db: SupportSQLiteDatabase) {
+    private fun assertSeeded(db: SupportSQLiteDatabase, expectedFavourite: Int) {
         assertEquals("recordings lost in migration", 3, count(db, "recordings"))
         assertEquals("transcript_segments lost in migration", 5, count(db, "transcript_segments"))
         db.query("SELECT title, isFavorite, transcriptionStatus, fileSize FROM recordings WHERE id = 'rec-2'").use { c ->
             c.moveToFirst()
             assertEquals("会議メモ – café", c.getString(0))
-            assertEquals(1, c.getInt(1))
+            assertEquals(expectedFavourite, c.getInt(1))
             assertEquals("FAILED", c.getString(2))
             assertEquals(345_678_901L, c.getLong(3))
         }
@@ -123,6 +125,8 @@ class SecureVoxMigrationTest {
         db.query("SELECT COUNT(*) FROM $table").use { c -> c.moveToFirst(); c.getInt(0) }
 
     private data class Quad(val id: String, val title: String, val status: String, val favorite: Long)
+
+    @Test fun version1OpensAtCurrentVersionWithoutDataLoss() = migrateFromVersion(1)
 
     @Test fun version2OpensAtCurrentVersionWithoutDataLoss() = migrateFromVersion(2)
 

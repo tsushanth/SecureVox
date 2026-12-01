@@ -31,10 +31,10 @@ class RoomSafetyNetTest {
 
     /**
      * Schema versions that reached users or are about to (current): each needs a committed JSON and a frozen baseline.
-     * 2 = versionCode 2..32, 3 = 33..34, 5 = 35..43. Version 4 never left a development build (1.4.1 (34) was 3,
-     * 1.5.0 (35) was 5) and version 1 (versionCode 1) predates every registered migration: see docs/room-migrations.md.
+     * 1 = versionCode 1, 2 = versionCode 2..32, 3 = 33..34, 5 = 35..43. Version 4 never left a development build
+     * (1.4.1 (34) was 3, 1.5.0 (35) was 5): see docs/room-migrations.md.
      */
-    private val shippedVersions = listOf(2, 3, 5)
+    private val shippedVersions = listOf(1, 2, 3, 5)
 
     private fun versionsIn(dir: File): List<Int> =
         dir.listFiles { f -> f.isFile && Regex("""\d+\.json""").matches(f.name) }
@@ -112,6 +112,30 @@ class RoomSafetyNetTest {
             "OLDEST_SUPPORTED_VERSION must not be above the oldest shipped version with data to keep",
             SecureVoxDatabase.OLDEST_SUPPORTED_VERSION <= shippedVersions.min()
         )
+    }
+
+    @Test
+    fun oldestSupportedVersionIsTheOldestShippedVersion() {
+        assertEquals(
+            "Every shipped schema has a migration path, so the oldest supported version is the oldest shipped one",
+            shippedVersions.min(), SecureVoxDatabase.OLDEST_SUPPORTED_VERSION
+        )
+    }
+
+    @Test
+    fun versionOneToTwoMigrationAddsExactlyTheFavouriteColumnSchemaTwoHas() {
+        assertEquals(1, SecureVoxDatabase.MIGRATION_1_2.startVersion)
+        assertEquals(2, SecureVoxDatabase.MIGRATION_1_2.endVersion)
+        assertEquals(
+            "ALTER TABLE recordings ADD COLUMN isFavorite INTEGER NOT NULL DEFAULT 0",
+            SecureVoxDatabase.ADD_IS_FAVORITE_COLUMN_SQL
+        )
+        // The only difference between the committed schema 1 and 2 is that one column (so no other change is unmigrated).
+        val v1 = File(schemaDir, "1.json").readText()
+        val v2 = File(schemaDir, "2.json").readText()
+        assertTrue("schema 2 must have isFavorite", v2.contains("\"columnName\": \"isFavorite\""))
+        assertTrue("schema 1 must not have isFavorite", !v1.contains("isFavorite"))
+        assertTrue("1 -> 2 must be registered", SecureVoxDatabase.ALL_MIGRATIONS.any { it.startVersion == 1 && it.endVersion == 2 })
     }
 
     @Test

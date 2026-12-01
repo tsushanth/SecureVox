@@ -2,6 +2,7 @@ package com.securevox.app.data.local
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import androidx.room.Room
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import com.securevox.app.data.model.TranscriptionStatus
@@ -143,6 +144,10 @@ class RoomMigrationFromSchemaTest {
     private fun migrateFrom(version: Int) = runBlocking {
         val oldColumns = createAtVersion(version)
         val oldSegmentColumns = oldColumns.getValue("transcript_segments")
+        // Schema 1 has no isFavorite column: every recording comes out not-favourite (the migration's DEFAULT 0).
+        val expectedRecordings = recordingRows().map { row ->
+            if ("isFavorite" in oldColumns.getValue("recordings")) row else row + ("isFavorite" to "0")
+        }
 
         val db = open()
         try {
@@ -151,7 +156,7 @@ class RoomMigrationFromSchemaTest {
 
             // Every original row, every original column, byte for byte; newer columns hold their defaults.
             val recordings = readAll(raw, "recordings")
-            assertEquals("recordings lost or changed in the $version -> current migration", recordingRows(), recordings)
+            assertEquals("recordings lost or changed in the $version -> current migration", expectedRecordings, recordings)
             val expectedSegments = segmentRows().map { row ->
                 row.filterKeys { it in oldSegmentColumns } +
                     addedColumnDefaults.filterKeys { it !in oldSegmentColumns }
@@ -167,7 +172,7 @@ class RoomMigrationFromSchemaTest {
             assertNotNull(rec)
             assertEquals("会議メモ – café ☕", rec!!.title)
             assertEquals(TranscriptionStatus.FAILED, rec.transcriptionStatus)
-            assertTrue(rec.isFavorite)
+            assertEquals("isFavorite after $version -> current", version >= 2, rec.isFavorite)
             assertEquals(
                 listOf("line 0", "line 1", "line 2", "line 3", "line 4"),
                 db.transcriptSegmentDao().getSegmentsForRecordingSync("rec-1").map { it.text.substringBefore(" of the sync") }
@@ -194,6 +199,8 @@ class RoomMigrationFromSchemaTest {
     private fun count(db: SupportSQLiteDatabase, table: String): Int =
         db.query("SELECT COUNT(*) FROM $table").use { c -> c.moveToFirst(); c.getInt(0) }
 
+    @Test fun version1ShippedAsVersionCode1SurvivesTheWholeChainWithFavouriteDefaultedOff() = migrateFrom(1)
+
     @Test fun version2WithRecordingsAndTranscriptsSurvivesTheWholeChain() = migrateFrom(2)
 
     @Test fun version3WithSpeakerLabelsSurvives() = migrateFrom(3)
@@ -202,14 +209,12 @@ class RoomMigrationFromSchemaTest {
 
     @Test
     fun aVersionWithNoMigrationPathThrowsOnOpenAndLeavesTheFileIntact() {
-        val file = context.getDatabasePath(name).also { it.parentFile?.mkdirs() }
-        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
-            // Shape of a version 1 file (no isFavorite): there is no Migration 1 -> 2, so there is no path to the current version.
-            db.execSQL("CREATE TABLE recordings (id TEXT NOT NULL PRIMARY KEY, title TEXT NOT NULL)")
-            db.execSQL("INSERT INTO recordings VALUES ('keep-me', 'Precious')")
-            db.version = 1
-        }
-        val room = open()
+        createAtVersion(3)
+        val file = context.getDatabasePath(name)
+        // The production list with one step removed (3 -> 4): no path from a version 3 file to the current version.
+        val gappedList = SecureVoxDatabase.ALL_MIGRATIONS.filterNot { it.startVersion == 3 }.toTypedArray()
+        val room = Room.databaseBuilder(context, SecureVoxDatabase::class.java, name)
+            .addMigrations(*gappedList).allowMainThreadQueries().build()
         try {
             room.openHelper.writableDatabase
             fail("Room must refuse to open a database with no migration path instead of deleting it")
@@ -218,7 +223,7 @@ class RoomMigrationFromSchemaTest {
         } finally {
             room.close()
         }
-        assertUntouched(file, version = 1)
+        assertUntouched(file, version = 3)
     }
 
     @Test
