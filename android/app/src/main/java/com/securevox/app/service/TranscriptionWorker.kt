@@ -520,8 +520,11 @@ class TranscriptionWorker(
             // Finish only our own job: if a newer request replaced it while the last chunk was being saved, this run's result
             // is not the one the user asked for, and the recording belongs to the newer request.
             if (generation != Generations.NONE && !jobStore.finish(recordingId, generation)) return@withContext Result.success()
-            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)
             val producedText = segmentIndex > 0
+            // Rating moment, counted where the work finishes so it is not lost when no screen is up (or the app is dead).
+            // Nothing asks here: a screen that shows the result does (AskForRatingWhenSettled).
+            if (producedText) com.kreativekoala.ratingkit.RatingKit.recordSuccess(applicationContext)
+            repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)
             Log.i(TAG, "Transcription completed: $segmentIndex total segments")
             FunnelHooks.onTranscriptionCompleted(
                 funnel(), whisperModel, activeMs, totalAudioMs, noSpeech = !producedText

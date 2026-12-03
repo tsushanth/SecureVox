@@ -1,7 +1,9 @@
 package com.securevox.app.util.funnel
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import com.kreativekoala.ratingkit.RatingEvent
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.ZoneId
 
@@ -37,7 +39,19 @@ class RatingSeamTest {
     }
 
     @Test
-    fun nothingInTheAppFeedsTheSeamYet() {
-        assertFalse(ledger.has(Step.RATING_ELIGIBLE))
+    fun libraryEventsMapToTheClosedSet() {
+        val action = RatingEvent.Source.TRACK_ACTION
+        assertNull(RatingEvent.MomentRecorded(action, 1).toFunnelEvent())
+        assertEquals(RatingFunnelEvent.Eligible, RatingEvent.Eligible(action).toFunnelEvent())
+        assertEquals(RatingFunnelEvent.AskAttempted, RatingEvent.AskAttempted(action, 1).toFunnelEvent())
+        assertEquals(RatingFunnelEvent.FlowRequestFailed, RatingEvent.FlowRequestFailed(action).toFunnelEvent())
+        assertEquals(RatingFunnelEvent.FlowResult(true), RatingEvent.FlowResult(action, 2000, true).toFunnelEvent())
+        RatingEvent.BlockReason.entries.forEach {
+            assertTrue(RatingEvent.Blocked(action, it).toFunnelEvent() is RatingFunnelEvent.Blocked)
+        }
+        assertEquals(
+            RatingFunnelEvent.Blocked(RatingReason.OTHER),
+            RatingEvent.Blocked(action, RatingEvent.BlockReason.PENDING_EXPIRED).toFunnelEvent(),
+        )
     }
 }

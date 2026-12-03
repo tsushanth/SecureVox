@@ -62,7 +62,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.kreativekoala.ratingkit.RatingKit
+import com.securevox.app.presentation.components.AskForRatingWhenSettled
 import com.securevox.app.R
 import com.securevox.app.data.model.Recording
 import com.securevox.app.data.model.TranscriptionStatus
@@ -106,12 +106,6 @@ fun RecordingsScreen(
     }
 
     val context = LocalContext.current
-    LaunchedEffect(Unit) {
-        viewModel.triggerReview.collect {
-            val activity = context as? Activity ?: return@collect
-            RatingKit.trackAction(activity)
-        }
-    }
 
     // Microphone permission is asked for when the user taps Record, with a reason first, and a way to the
     // system Settings page once Android will no longer show its own prompt.
@@ -132,6 +126,14 @@ fun RecordingsScreen(
     // Notification permission (Android 13+): offered once, when the first transcription starts, with the reason first.
     // Declining never blocks anything; the transcript is simply not announced.
     var showNotifRationale by remember { mutableStateOf(false) }
+
+    // The rating ask, for a transcription that finished: only on the quiet list, with no question or dialog up.
+    val finishedCount by viewModel.finishedCount.collectAsState()
+    AskForRatingWhenSettled(
+        successes = finishedCount,
+        ready = !isRecording && !isImporting && !showReportsPrompt && !showBackDuringRecordingDialog &&
+            !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale,
+    )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         funnel().step(Step.NOTIF_PERMISSION, FunnelHooks.notifResultFromDialog(granted))
     }
