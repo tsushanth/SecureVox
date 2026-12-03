@@ -2,6 +2,7 @@
 
 | Date | Version | versionCode | Track state | main SHA | AAB sha256 |
 |---|---|---|---|---|---|
+| 2026-12-03 | 1.7.1 | 46 | internal track only (completed; replaces 45); production stays 1.7.0 / 44 completed | b7098a1 (tag play/1.7.1-46) | 535e636c91c52d52480e715d44d62ac89eab18bfdd2c31a068dbce5b1ab7f73c |
 | 2026-12-03 | 1.7.1 | 45 | internal track only (completed); production stays 1.7.0 / 44 completed | 27baf9e (tag play/1.7.1-45) | 94b0c02dfa083cf4897957de7c012753a9ff28b2a237b3d51e529ad73acc4b0e |
 | 2026-12-01 | 1.7.0 | 44 | production completed 100% (raised from 20% on 2026-12-02; 1.6.1 / 43 replaced) | 9e55835 (tag play/1.7.0-44) | c3eea9b4e57cfedf44681b947ff9d0bc4d28d9decfbabd09e5d549774891b0a8 |
 | 2026-11-23 | 1.6.1 | 43 | production inProgress 20% (1.6.0 / 42 stays completed) | 99baa20 (tag play/1.6.1-43) | c2450789433d6aae7d5239b44284dc99ee3825e8c3b48749548967bbd399ecde |
@@ -25,4 +26,6 @@ Not tested: the Play-signed build (a debug-key sideload was used), a first run o
 The Room version 6 migration is irreversible: a database written by 1.7.0 cannot be opened by 1.6.1, so rolling back by halting does not return a user to 1.6.1; prefer a fixed 1.7.1. Rollback is still: re-upload versionCode 43 as a higher versionCode.
 
 2026-12-03 1.7.1 (45), internal track only: the review ask is no longer lost when the recording is open or the app is dead (#44): `TranscriptionWorker` records the success, the transcript screen or the quiet list asks about 1.5 s later; RatingKit events feed the on-phone ledger. Thresholds unchanged. Needs RatingKit-Android c7509a0. Built from main 27baf9e with `:app:bundleRelease` (`android/` tree equals origin/main), upload-key signature, minify off, no mapping file; manifest (apart from the version) and native library list identical to the 1.7.0 (44) bundle. `:app:testDebugUnitTest` 580 tests, 0 failures. Not verified: any emulator or phone run of this build. Rollback: production is untouched.
+
+2026-12-03 1.7.1 (46), internal: 45 plus one fix found on the phone check of 45 (#46): the list's review ask was blocked by the crash-report question even while that card was hidden behind the model offer. Built with `:app:bundleRelease` from the tree merged as b7098a1 (`android/` identical), upload-key signature, minify off. `:app:testDebugUnitTest` 581 tests, 0 failures. Phone check of 45 (Pixel 9 Pro, debug-signed, in place over 44): cold start, tabs, Settings, import of a synthetic clip, transcription completed, 0 crash or ANR; opening that recording logged the waiting success being evaluated (`no ask (pending): too_early`).
 
