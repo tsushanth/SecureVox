@@ -127,11 +127,12 @@ fun RecordingsScreen(
     // Declining never blocks anything; the transcript is simply not announced.
     var showNotifRationale by remember { mutableStateOf(false) }
 
-    // The rating ask, for a transcription that finished: only on the quiet list, with no question or dialog up.
+    // The rating ask, for a transcription that finished: only on the quiet list, with no question or dialog up. The
+    // crash-report question counts only while its card is really on screen (it stays hidden behind the model offer).
     val finishedCount by viewModel.finishedCount.collectAsState()
     AskForRatingWhenSettled(
         successes = finishedCount,
-        ready = !isRecording && !isImporting && !showReportsPrompt && !showBackDuringRecordingDialog &&
+        ready = !isRecording && !isImporting && !(showReportsPrompt && !showModelUpgrade) && !showBackDuringRecordingDialog &&
             !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale,
     )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

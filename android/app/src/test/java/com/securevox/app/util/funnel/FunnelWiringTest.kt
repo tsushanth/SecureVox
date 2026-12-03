@@ -44,6 +44,12 @@ class FunnelWiringTest {
     }
 
     @Test
+    fun theListAskIsNotBlockedByAQuestionCardThatIsHidden() {
+        val list = allSource.first { it.first.endsWith("RecordingsScreen.kt") }.second
+        assertTrue(list.contains("!(showReportsPrompt && !showModelUpgrade)"))
+    }
+
+    @Test
     fun theRatingMomentIsRecordedWhereTranscriptionFinishes() {
         assertTrue(allSource.first { it.first.endsWith("TranscriptionWorker.kt") }.second.contains("RatingKit.recordSuccess"))
         assertTrue(allSource.first { it.first.endsWith("RecordingDetailScreen.kt") }.second.contains("AskForRatingWhenSettled("))
