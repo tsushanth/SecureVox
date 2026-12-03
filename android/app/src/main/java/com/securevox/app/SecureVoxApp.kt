@@ -2,6 +2,10 @@ package com.securevox.app
 
 import android.app.Application
 import com.kreativekoala.ratingkit.RatingKit
+import com.securevox.app.util.funnel.RatingFunnelAdapter
+import com.securevox.app.util.funnel.toFunnelEvent
+import com.securevox.app.util.funnel.funnel
+import java.time.ZoneId
 import com.securevox.app.data.DurationRepair
 import com.securevox.app.data.LegacySettings
 import com.securevox.app.data.local.SecureVoxDatabase
@@ -54,7 +58,9 @@ class SecureVoxApp : Application() {
         // Problem. Chains to the previous default handler so normal OS crash behavior continues.
         CrashLogger.install(this)
         RatingKit.init(this, appId = "securevox")
-        // Rating seam: when RatingKit's event listener lands, adapt it to RatingFunnelAdapter here (see RatingSeam.kt).
+        // Whether the review ask is ever reached, counted in the on-phone ledger (see RatingSeam.kt).
+        val ratingSeam = RatingFunnelAdapter(funnel(), System::currentTimeMillis, ZoneId.systemDefault())
+        RatingKit.setEventListener { event -> event.toFunnelEvent()?.let(ratingSeam::onEvent) }
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }

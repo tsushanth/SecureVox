@@ -57,6 +57,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import com.securevox.app.data.model.TranscriptionStatus
+import com.securevox.app.presentation.components.AskForRatingWhenSettled
 import com.securevox.app.service.ExportFormat
 import com.securevox.app.data.RecordingSearch
 import com.securevox.app.notify.TranscriptNotifier
@@ -118,6 +119,13 @@ fun RecordingDetailScreen(
     LaunchedEffect(finishedTranscriptShown) {
         if (finishedTranscriptShown) funnel().step(Step.TRANSCRIPT_VIEWED)
     }
+
+    // The rating ask: the finished transcript is on screen and nothing is playing or covering it.
+    AskForRatingWhenSettled(
+        successes = if (finishedTranscriptShown) 1 else 0,
+        ready = finishedTranscriptShown && !isPlaying && !showReadAloud && !showMenu && !showExportMenu &&
+            !showRetranscribeDialog && !showDeleteDialog && !showRenameDialog && !showSpeakerDialog,
+    )
 
     // Auto-scroll to active segment
     LaunchedEffect(activeSegment) {

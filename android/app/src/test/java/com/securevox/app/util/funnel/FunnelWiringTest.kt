@@ -38,8 +38,15 @@ class FunnelWiringTest {
     }
 
     @Test
-    fun noRatingKitListenerIsReferencedYet() {
-        // The seam must not depend on the unmerged RatingKit change.
-        assertTrue(allSource.none { (_, text) -> text.contains("setEventListener") && !text.contains("RatingSeam") && !text.contains("RatingFunnelAdapter") })
+    fun theRatingListenerFeedsTheLedgerSeam() {
+        val app = allSource.first { it.first.endsWith("SecureVoxApp.kt") }.second
+        assertTrue(app.contains("RatingKit.setEventListener") && app.contains("RatingFunnelAdapter"))
+    }
+
+    @Test
+    fun theRatingMomentIsRecordedWhereTranscriptionFinishes() {
+        assertTrue(allSource.first { it.first.endsWith("TranscriptionWorker.kt") }.second.contains("RatingKit.recordSuccess"))
+        assertTrue(allSource.first { it.first.endsWith("RecordingDetailScreen.kt") }.second.contains("AskForRatingWhenSettled("))
+        assertTrue(allSource.first { it.first.endsWith("RecordingsScreen.kt") }.second.contains("AskForRatingWhenSettled("))
     }
 }
