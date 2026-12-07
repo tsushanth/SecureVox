@@ -291,6 +291,18 @@ class RecordingDetailViewModel(
         return com.securevox.app.whisper.joinWords(segments.value.map { it.text })
     }
 
+    /**
+     * What Copy transcript puts on the clipboard: the same text as the TXT export
+     * (dictionary corrections, "Speaker N:" lines) when speakers are labelled,
+     * otherwise one corrected paragraph as before.
+     */
+    fun getTranscriptForCopy(): String {
+        val segs = segments.value
+        val corrector = dictionaryCorrector
+        return if (segs.any { it.speaker >= 0 }) exportService.generateContent(segs, ExportFormat.TXT, corrector)
+        else com.securevox.app.whisper.joinWords(segs.map { corrector.correct(it.text) })
+    }
+
     fun exportTranscript(format: ExportFormat): Intent? {
         val rec = recording.value ?: return null
         val segs = segments.value
