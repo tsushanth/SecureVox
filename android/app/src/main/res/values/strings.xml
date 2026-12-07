@@ -352,6 +352,7 @@
     <string name="export_format_txt">Plain text (.txt)</string>
     <string name="export_format_srt">SubRip subtitles (.srt)</string>
     <string name="export_format_vtt">WebVTT subtitles (.vtt)</string>
+    <string name="export_format_md" translatable="false">Markdown (.md)</string>
     <string name="language_auto_detect">Auto-detect</string>
     <string name="language_hinglish">Hinglish (Hindi in Roman letters)</string>
     <string name="setup_language_title">Language you will speak</string>

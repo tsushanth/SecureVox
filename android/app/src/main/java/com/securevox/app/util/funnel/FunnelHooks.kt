@@ -169,6 +169,7 @@ object FunnelHooks {
         "txt" -> ValueKind.EXPORT_TXT
         "srt" -> ValueKind.EXPORT_SRT
         "vtt" -> ValueKind.EXPORT_VTT
+        "md" -> ValueKind.EXPORT_MD
         else -> null
     }
 }

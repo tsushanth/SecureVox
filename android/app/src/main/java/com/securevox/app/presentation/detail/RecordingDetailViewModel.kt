@@ -295,7 +295,8 @@ class RecordingDetailViewModel(
         val rec = recording.value ?: return null
         val segs = segments.value
         if (segs.isEmpty()) return null
-        val intent = exportService.exportToFile(segs, format, rec.title, dictionaryCorrector)
+        val meta = com.securevox.app.service.RecordingMeta(rec.title, rec.createdAt, rec.duration)
+        val intent = exportService.exportToFile(segs, format, rec.title, dictionaryCorrector, meta)
         if (intent != null) FunnelHooks.valueKindForExport(format.extension)?.let { funnel().step(Step.VALUE_ACTION, it) }
         return intent
     }

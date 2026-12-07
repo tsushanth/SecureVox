@@ -260,6 +260,7 @@ enum class ValueKind(override val code: String, override val plain: String) : Di
     EXPORT_TXT("export_txt", "export .txt"),
     EXPORT_SRT("export_srt", "export .srt"),
     EXPORT_VTT("export_vtt", "export .vtt"),
+    EXPORT_MD("export_md", "export .md"),
     SHARE_AUDIO("share_audio", "share audio"),
     RENAME("rename", "rename");
 
