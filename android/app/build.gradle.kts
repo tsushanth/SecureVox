@@ -41,8 +41,8 @@ android {
         applicationId = "com.securevox.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 46
-        versionName = "1.7.1"
+        versionCode = 47
+        versionName = "1.7.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
