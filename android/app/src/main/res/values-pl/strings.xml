@@ -449,4 +449,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Nie udało się teraz przeprowadzić testu szybkości. Spróbuje ponownie później.</string>
     <string name="speed_test_saver">Oszczędzanie baterii jest włączone, więc test szybkości czeka.</string>
+    <string name="update_ready">Aktualizacja gotowa</string>
+    <string name="update_restart">Uruchom ponownie</string>
 </resources>

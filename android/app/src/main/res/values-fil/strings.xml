@@ -447,4 +447,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hindi ma-run ang speed test ngayon. Susubukan ulit mamaya.</string>
     <string name="speed_test_saver">Naka-on ang battery saver, kaya naghihintay ang speed test.</string>
+    <string name="update_ready">Handa na ang update</string>
+    <string name="update_restart">I-restart</string>
 </resources>

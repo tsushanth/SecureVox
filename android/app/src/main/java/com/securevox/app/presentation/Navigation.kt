@@ -85,6 +85,11 @@ fun SecureVoxNavHost() {
         startDestination = startDestination
     ) {
         composable(Screen.Setup.route) {
+            // Setup is on screen: the in-app update prompt waits.
+            DisposableEffect(Unit) {
+                com.securevox.app.update.ActiveWork.setupOnScreen = true
+                onDispose { com.securevox.app.update.ActiveWork.setupOnScreen = false }
+            }
             SetupScreen(
                 modelManager = modelManager,
                 entry = setupEntry,

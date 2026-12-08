@@ -423,4 +423,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Η δοκιμή ταχύτητας δεν μπόρεσε να εκτελεστεί τώρα. Θα ξαναδοκιμάσει αργότερα.</string>
     <string name="speed_test_saver">Η εξοικονόμηση μπαταρίας είναι ενεργή, γι\' αυτό η δοκιμή ταχύτητας βρίσκεται σε αναμονή.</string>
+    <string name="update_ready">Η ενημέρωση είναι έτοιμη</string>
+    <string name="update_restart">Επανεκκίνηση</string>
 </resources>

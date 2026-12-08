@@ -446,4 +446,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Không thể chạy kiểm tra tốc độ ngay lúc này. Ứng dụng sẽ thử lại sau.</string>
     <string name="speed_test_saver">Chế độ tiết kiệm pin đang bật, nên kiểm tra tốc độ phải chờ.</string>
+    <string name="update_ready">Bản cập nhật đã sẵn sàng</string>
+    <string name="update_restart">Khởi động lại</string>
 </resources>

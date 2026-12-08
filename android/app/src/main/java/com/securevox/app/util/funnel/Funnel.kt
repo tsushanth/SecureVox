@@ -45,6 +45,12 @@ enum class Step(val code: String, val plain: String) {
     MODE_SWITCHED("mode_switched", "A note could not keep up with the audio and now pauses when the battery is low"),
     REPORT_PROBLEM_OPENED("report_problem_opened", "Report a Problem opened"),
 
+    // Google Play in-app update (see update/InAppUpdater.kt). No dims: only that the step happened.
+    UPDATE_PROMPT_SHOWN("update_prompt_shown", "Google Play update offered"),
+    UPDATE_ACCEPTED("update_accepted", "Google Play update accepted"),
+    UPDATE_DOWNLOADED("update_downloaded", "Google Play update downloaded"),
+    UPDATE_COMPLETED("update_completed", "Google Play update installed (seen after restart)"),
+
     // Rating seam: fed from RatingKit's listener through RatingFunnelAdapter (see RatingSeam.kt).
     RATING_ELIGIBLE("rating_eligible", "Rating prompt became eligible"),
     RATING_BLOCKED("rating_blocked", "Rating prompt held back"),

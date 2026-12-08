@@ -446,4 +446,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">지금은 속도 테스트를 실행할 수 없습니다. 나중에 다시 시도합니다.</string>
     <string name="speed_test_saver">배터리 절약 모드가 켜져 있어 속도 테스트가 대기 중입니다.</string>
+    <string name="update_ready">업데이트 준비됨</string>
+    <string name="update_restart">다시 시작</string>
 </resources>

@@ -423,4 +423,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Nopeustestiä ei voitu suorittaa juuri nyt. Se yritetään uudelleen myöhemmin.</string>
     <string name="speed_test_saver">Virransäästö on päällä, joten nopeustesti odottaa.</string>
+    <string name="update_ready">Päivitys valmis</string>
+    <string name="update_restart">Käynnistä uudelleen</string>
 </resources>
