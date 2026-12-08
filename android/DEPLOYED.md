@@ -2,6 +2,7 @@
 
 | Date | Version | versionCode | Track state | main SHA | AAB sha256 |
 |---|---|---|---|---|---|
+| 2026-12-07 | 1.7.2 | 47 | internal track only (inProgress 0.99 beside 1.7.1 / 46 completed); production stays 1.7.1 / 46 inProgress 20% and 1.7.0 / 44 completed. Changes since 46: #58 (Copy transcript applies dictionary corrections and speaker labels like the TXT export), bump #60. No manifest, dependency or network change; `:app:testDebugUnitTest` 583 tests, 0 failures; upload-key signature, minify off, no `READ_MEDIA_*`. Queued in the release engine (SecureVox is manual-only, so the owner promotes). Not verified: the app on a device | 0eaf37c (tag play/1.7.2-47) | c4a2bf50069b870306d3ccdb513c6020e1c356568ac488087d6cf83a1cc84b99 |
 | 2026-12-03 | 1.7.1 | 46 | production inProgress 20% (1.7.0 / 44 stays completed) | b7098a1 (tag play/1.7.1-46) | 535e636c91c52d52480e715d44d62ac89eab18bfdd2c31a068dbce5b1ab7f73c |
 | 2026-12-03 | 1.7.1 | 46 | internal track only (completed; replaces 45); production stays 1.7.0 / 44 completed | b7098a1 (tag play/1.7.1-46) | 535e636c91c52d52480e715d44d62ac89eab18bfdd2c31a068dbce5b1ab7f73c |
 | 2026-12-03 | 1.7.1 | 45 | internal track only (completed); production stays 1.7.0 / 44 completed | 27baf9e (tag play/1.7.1-45) | 94b0c02dfa083cf4897957de7c012753a9ff28b2a237b3d51e529ad73acc4b0e |
