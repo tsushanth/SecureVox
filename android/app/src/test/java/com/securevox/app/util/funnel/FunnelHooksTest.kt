@@ -243,6 +243,7 @@ class FunnelHooksTest {
         assertEquals(ValueKind.EXPORT_TXT, FunnelHooks.valueKindForExport("txt"))
         assertEquals(ValueKind.EXPORT_SRT, FunnelHooks.valueKindForExport("SRT"))
         assertEquals(ValueKind.EXPORT_VTT, FunnelHooks.valueKindForExport("vtt"))
+        assertEquals(ValueKind.EXPORT_MD, FunnelHooks.valueKindForExport("md"))
         assertNull(FunnelHooks.valueKindForExport("docx"))
     }
 
