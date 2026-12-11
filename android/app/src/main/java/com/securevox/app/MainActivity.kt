@@ -6,6 +6,17 @@ import android.os.SystemClock
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import com.securevox.app.update.ActiveWork
+import com.securevox.app.update.InAppUpdater
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -39,12 +50,31 @@ import com.securevox.app.util.funnel.FunnelHooks
 import com.securevox.app.util.funnel.OpenSource
 import com.securevox.app.util.funnel.funnel
 import java.time.ZoneId
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 
 class MainActivity : AppCompatActivity() {
 
     private var unlocked by mutableStateOf(false)
     private var stoppedAt = 0L
+
+    // Google Play in-app update (flexible). The launcher must be registered before the activity starts.
+    private val updateReady = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    @Volatile private var lockScreenShowing = true
+    private var lockStateKnown = false
+    private var updateCheckWaitingForLockState = false
+    private val updateLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        updater.onFlowResult(result.resultCode)
+    }
+    private val updater: InAppUpdater by lazy {
+        InAppUpdater(
+            activity = this,
+            launcher = updateLauncher,
+            canInterrupt = { ActiveWork.canInterrupt(lockScreenShowing) },
+            onDownloaded = { updateReady.tryEmit(Unit) },
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,6 +100,33 @@ class MainActivity : AppCompatActivity() {
                 .map { prefs -> prefs[AppLock.KEY_ENABLED] ?: false }
                 .collectAsState(initial = null)
 
+            // Unknown (null) counts as locked, so no update prompt appears before the lock state is known.
+            SideEffect {
+                lockScreenShowing = lockEnabled == null || (lockEnabled == true && !unlocked)
+                lockStateKnown = lockEnabled != null
+                // The first resume of a cold start comes before DataStore answers; check as soon as the lock state is known.
+                if (lockStateKnown && updateCheckWaitingForLockState) {
+                    updateCheckWaitingForLockState = false
+                    updater.onResume()
+                }
+            }
+
+            val snackbarHost = remember { SnackbarHostState() }
+            val updateReadyText = stringResource(R.string.update_ready)
+            val updateRestartText = stringResource(R.string.update_restart)
+            LaunchedEffect(Unit) {
+                updateReady.collectLatest {
+                    if (!lockScreenShowing) {
+                        val result = snackbarHost.showSnackbar(
+                            message = updateReadyText,
+                            actionLabel = updateRestartText,
+                            duration = SnackbarDuration.Long
+                        )
+                        if (result == SnackbarResult.ActionPerformed) updater.completeUpdate()
+                    }
+                }
+            }
+
             LaunchedEffect(lockEnabled) {
                 // Keeps recordings out of the recents screen and screenshots while the lock is on.
                 if (lockEnabled == true) {
@@ -92,6 +149,9 @@ class MainActivity : AppCompatActivity() {
                         }
                         else -> SecureVoxNavHost()
                     }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                        SnackbarHost(snackbarHost, Modifier.navigationBarsPadding())
+                    }
                 }
             }
         }
@@ -101,6 +161,21 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         IncomingActions.handle(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (lockStateKnown) updater.onResume() else updateCheckWaitingForLockState = true
+    }
+
+    override fun onPause() {
+        updater.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        updater.onDestroy()
+        super.onDestroy()
     }
 
     override fun onStop() {

@@ -451,4 +451,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">تعذر تشغيل اختبار السرعة الآن. ستتم إعادة المحاولة لاحقًا.</string>
     <string name="speed_test_saver">توفير البطارية مُفعّل، لذا اختبار السرعة في وضع الانتظار.</string>
+    <string name="update_ready">التحديث جاهز</string>
+    <string name="update_restart">إعادة التشغيل</string>
 </resources>

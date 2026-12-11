@@ -446,4 +446,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">ไม่สามารถทดสอบความเร็วได้ในขณะนี้ ระบบจะลองใหม่อีกครั้งในภายหลัง</string>
     <string name="speed_test_saver">โหมดประหยัดแบตเตอรี่เปิดอยู่ จึงต้องรอการทดสอบความเร็ว</string>
+    <string name="update_ready">อัปเดตพร้อมแล้ว</string>
+    <string name="update_restart">รีสตาร์ท</string>
 </resources>

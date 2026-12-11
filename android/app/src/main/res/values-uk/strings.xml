@@ -425,4 +425,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Наразі не вдалося виконати тест швидкості. Спроба буде повторена пізніше.</string>
     <string name="speed_test_saver">Увімкнено режим заощадження заряду, тому тест швидкості на паузі.</string>
+    <string name="update_ready">Оновлення готове</string>
+    <string name="update_restart">Перезапустити</string>
 </resources>

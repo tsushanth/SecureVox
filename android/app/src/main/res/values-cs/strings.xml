@@ -425,4 +425,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Test rychlosti se teď nepodařilo spustit. Zkusí to znovu později.</string>
     <string name="speed_test_saver">Je zapnutý spořič baterie, takže test rychlosti čeká.</string>
+    <string name="update_ready">Aktualizace je připravena</string>
+    <string name="update_restart">Restartovat</string>
 </resources>

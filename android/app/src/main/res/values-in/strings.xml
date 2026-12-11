@@ -446,4 +446,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Uji kecepatan tidak dapat dijalankan sekarang. Akan dicoba lagi nanti.</string>
     <string name="speed_test_saver">Penghemat baterai aktif, jadi uji kecepatan sedang menunggu.</string>
+    <string name="update_ready">Pembaruan siap</string>
+    <string name="update_restart">Mulai ulang</string>
 </resources>

@@ -456,4 +456,6 @@
     <!-- Speed test messages. -->
     <string name="speed_test_failed">The speed test could not run just now. It will try again later.</string>
     <string name="speed_test_saver">Battery saver is on, so the speed test is waiting.</string>
+    <string name="update_ready">Update ready</string>
+    <string name="update_restart">Restart</string>
 </resources>
