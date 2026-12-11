@@ -33,6 +33,8 @@ import com.securevox.app.data.model.TranscriptionStatus
 import com.securevox.app.data.repository.RecordingRepository
 import com.securevox.app.presentation.settings.dataStore
 import com.securevox.app.service.AudioRecorderService
+import com.securevox.app.service.RecordingForegroundService
+import com.securevox.app.service.RecordingSession
 import com.securevox.app.service.ImportResult
 import com.securevox.app.service.MediaImportService
 import com.securevox.app.service.TranscriptionWorker
@@ -348,7 +350,14 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
         val fileName = "recording_$timestamp.wav"
         val filePath = File(recordingsDir, fileName).absolutePath
 
-        if (audioRecorder.startRecording(filePath)) {
+        if (audioRecorder.isRecording.value) return
+        // Started from the visible screen (Android 14 refuses a microphone service from the background): keeps the
+        // microphone and the process alive once the app is backgrounded or the screen locks.
+        RecordingSession.begin()
+        RecordingForegroundService.start(getApplication())
+        val started = audioRecorder.startRecording(filePath)
+        if (!started) RecordingSession.end()
+        if (started) {
             val recording = Recording(
                 title = defaultTitle(),
                 audioFilePath = filePath,
@@ -383,6 +392,7 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
     fun stopRecording() {
         stopLiveCaptions()
         val filePath = audioRecorder.stopRecording()
+        RecordingSession.end()
         val recordingId = _currentRecordingId.value ?: return
         _currentRecordingId.value = null
 
@@ -528,6 +538,10 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
      * transcribed. Declared after the properties it uses, since it starts working as soon as it is created.
      */
     init {
+        // The Stop button on the recording notification.
+        viewModelScope.launch {
+            RecordingSession.stopRequests.collect { if (audioRecorder.isRecording.value) stopRecording() }
+        }
         viewModelScope.launch(Dispatchers.IO) {
             val candidates = repository.getAllRecordingsOnce().filter { it.id != _currentRecordingId.value }
             val recovered = RecordingRecovery.recover(candidates) { repository.updateRecording(it) }
@@ -548,5 +562,6 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
         super.onCleared()
         stopLiveCaptions()
         audioRecorder.release()
+        RecordingSession.end()
     }
 }
