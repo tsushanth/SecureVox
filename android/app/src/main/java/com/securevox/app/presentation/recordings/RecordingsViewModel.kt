@@ -87,9 +87,7 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
     val finishedCount: StateFlow<Int> = _finishedCount.asStateFlow()
 
     private suspend fun getSelectedLanguageCode(): String {
-        return dataStore.data.first()[keySelectedLanguage]
-            ?.let { WhisperLanguage.fromCode(it).code }
-            ?: WhisperLanguage.fromDeviceLocale().code
+        return com.securevox.app.whisper.TranscriptionLanguage.code(dataStore.data.first()[keySelectedLanguage])
     }
 
     /**
