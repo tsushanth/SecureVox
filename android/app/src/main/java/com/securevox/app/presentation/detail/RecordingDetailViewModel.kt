@@ -31,7 +31,7 @@ import com.securevox.app.util.funnel.ValueKind
 import com.securevox.app.util.funnel.FunnelHooks
 import com.securevox.app.util.funnel.funnel
 import com.securevox.app.whisper.WhisperModel
-import com.securevox.app.whisper.WhisperLanguage
+import com.securevox.app.whisper.TranscriptionLanguage
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.securevox.app.presentation.settings.dataStore
 import kotlinx.coroutines.flow.*
@@ -247,13 +247,11 @@ class RecordingDetailViewModel(
      * Re-run transcription with a specific model.
      * Clears existing segments so the UI reflects fresh results.
      *
-     * Uses the user's *currently selected* language preference (Settings), not the
-     * recording's saved `language` field. Previously this passed `rec.language`, which
-     * is stale the moment the user changes their language selection and doesn't
-     * override it back to their new choice - and if `rec.language` was ever null,
-     * TranscriptionWorker's `?: "en"` default silently forced English regardless of
-     * what the user had picked. Confirmed via a real user report: switching from
-     * Tiny to Base/Small flipped Japanese transcripts to English with no way back.
+     * Uses the same language rule as the first transcription ([TranscriptionLanguage]): the
+     * user's saved choice, Auto-detect included, else the device / app language. It used to
+     * fall back to `rec.language` when nothing (or Auto-detect) was chosen; that field is never
+     * written and is always "en", so a German recording re-transcribed with Base or Small
+     * came out in English.
      */
     fun retryTranscription(model: WhisperModel) {
         viewModelScope.launch {
@@ -261,11 +259,9 @@ class RecordingDetailViewModel(
             repository.updateTranscriptionStatus(rec.id, com.securevox.app.data.model.TranscriptionStatus.PENDING, 0)
             repository.deleteSegmentsForRecording(rec.id)
             val selectedLanguageKey = stringPreferencesKey("selected_language")
-            val currentLanguageCode = getApplication<Application>().dataStore.data.first()[selectedLanguageKey]
-                ?.let { WhisperLanguage.fromCode(it) }
-                ?.takeIf { it != WhisperLanguage.AUTO }
-                ?.code
-                ?: rec.language
+            val currentLanguageCode = TranscriptionLanguage.code(
+                getApplication<Application>().dataStore.data.first()[selectedLanguageKey]
+            )
             com.securevox.app.speed.TranscriptionScheduler.enqueue(
                 getApplication(), rec.id, model.fileName, currentLanguageCode, Trigger.RETRANSCRIBE.code
             )
