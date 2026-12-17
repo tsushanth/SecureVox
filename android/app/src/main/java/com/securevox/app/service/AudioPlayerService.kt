@@ -116,6 +116,7 @@ class AudioPlayerService private constructor(private val context: Context) {
 
                 setOnCompletionListener {
                     _isPlaying.value = false
+                    com.securevox.app.update.ActiveWork.playing = false
                     _currentPosition.value = 0L
                     seekTo(0)
                     stopPositionUpdates()
@@ -125,6 +126,7 @@ class AudioPlayerService private constructor(private val context: Context) {
                     Log.e(TAG, "MediaPlayer error: what=$what, extra=$extra")
                     FailureReporter.failure("playback.error", reason = "media_player_error", context = mapOf("code" to what.toString(), "status" to extra.toString()))
                     _isPlaying.value = false
+                    com.securevox.app.update.ActiveWork.playing = false
                     true
                 }
 
@@ -164,6 +166,7 @@ class AudioPlayerService private constructor(private val context: Context) {
             if (!player.isPlaying) {
                 player.start()
                 _isPlaying.value = true
+                com.securevox.app.update.ActiveWork.playing = true
                 startPositionUpdates()
                 Log.i(TAG, "Playback started")
             }
@@ -178,6 +181,7 @@ class AudioPlayerService private constructor(private val context: Context) {
             if (player.isPlaying) {
                 player.pause()
                 _isPlaying.value = false
+                com.securevox.app.update.ActiveWork.playing = false
                 stopPositionUpdates()
                 Log.i(TAG, "Playback paused")
             }
@@ -282,6 +286,7 @@ class AudioPlayerService private constructor(private val context: Context) {
         mediaPlayer = null
         currentFilePath = null
         _isPlaying.value = false
+        com.securevox.app.update.ActiveWork.playing = false
         _currentPosition.value = 0L
         _duration.value = 0L
         _isLoaded.value = false

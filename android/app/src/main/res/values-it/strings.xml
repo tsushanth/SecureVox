@@ -447,4 +447,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Il test di velocita non e stato possibile in questo momento. Verra ritentato piu tardi.</string>
     <string name="speed_test_saver">Il risparmio energetico e attivo, quindi il test di velocita e in attesa.</string>
+    <string name="update_ready">Aggiornamento pronto</string>
+    <string name="update_restart">Riavvia</string>
 </resources>

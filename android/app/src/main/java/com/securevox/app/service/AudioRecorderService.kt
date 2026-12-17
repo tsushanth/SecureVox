@@ -155,6 +155,7 @@ class AudioRecorderService(private val context: Context) {
 
             audioRecord?.startRecording()
             _isRecording.value = true
+            com.securevox.app.update.ActiveWork.recording = true
             _isPaused.value = false
             _recordingDuration.value = 0L
             accumulatedDurationMs = 0L
@@ -229,6 +230,7 @@ class AudioRecorderService(private val context: Context) {
         val wallClockMs = accumulatedDurationMs
 
         _isRecording.value = false
+        com.securevox.app.update.ActiveWork.recording = false
         _isPaused.value = false
 
         // Wait for recording job to finish writing

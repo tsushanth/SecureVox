@@ -447,4 +447,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">La prueba de velocidad no se pudo ejecutar en este momento. Se volverá a intentar más adelante.</string>
     <string name="speed_test_saver">El ahorro de batería está activado, así que la prueba de velocidad está en espera.</string>
+    <string name="update_ready">Actualización lista</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>

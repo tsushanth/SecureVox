@@ -423,4 +423,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">A sebességteszt most nem futott le. Később újra megpróbáljuk.</string>
     <string name="speed_test_saver">Az energiatakarékos mód be van kapcsolva, így a sebességteszt várakozik.</string>
+    <string name="update_ready">A frissítés készen áll</string>
+    <string name="update_restart">Újraindítás</string>
 </resources>

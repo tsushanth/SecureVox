@@ -424,4 +424,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Testul de viteză nu a putut fi efectuat chiar acum. Va încerca din nou mai târziu.</string>
     <string name="speed_test_saver">Economisirea bateriei este activă, așa că testul de viteză așteaptă.</string>
+    <string name="update_ready">Actualizarea este gata</string>
+    <string name="update_restart">Repornește</string>
 </resources>

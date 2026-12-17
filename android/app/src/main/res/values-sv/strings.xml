@@ -423,4 +423,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hastighetstestet kunde inte köras just nu. Det försöker igen senare.</string>
     <string name="speed_test_saver">Batterisparläget är på, så hastighetstestet väntar.</string>
+    <string name="update_ready">Uppdateringen är klar</string>
+    <string name="update_restart">Starta om</string>
 </resources>

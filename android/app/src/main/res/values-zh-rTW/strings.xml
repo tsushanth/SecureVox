@@ -446,4 +446,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">目前無法執行速度測試，稍後會再試一次。</string>
     <string name="speed_test_saver">省電模式已開啟，速度測試正在等待中。</string>
+    <string name="update_ready">更新已就緒</string>
+    <string name="update_restart">重新啟動</string>
 </resources>

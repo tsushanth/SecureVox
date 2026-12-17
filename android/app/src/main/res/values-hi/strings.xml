@@ -447,4 +447,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">स्पीड टेस्ट अभी नहीं चल सका। यह बाद में फिर से कोशिश करेगा।</string>
     <string name="speed_test_saver">बैटरी सेवर चालू है, इसलिए स्पीड टेस्ट रुका हुआ है।</string>
+    <string name="update_ready">अपडेट तैयार है</string>
+    <string name="update_restart">रीस्टार्ट करें</string>
 </resources>

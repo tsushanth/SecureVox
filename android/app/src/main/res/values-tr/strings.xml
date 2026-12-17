@@ -447,4 +447,6 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hız testi şu anda çalıştırılamadı. Daha sonra yeniden denenecek.</string>
     <string name="speed_test_saver">Batarya tasarrufu açık olduğu için hız testi bekliyor.</string>
+    <string name="update_ready">Güncelleme hazır</string>
+    <string name="update_restart">Yeniden başlat</string>
 </resources>
