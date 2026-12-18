@@ -131,7 +131,7 @@ object ExitFeedback {
     @Volatile private var signals: Signals? = null
     @Volatile private var returnDue = false
     @Volatile private var visible = false
-    private val main = Handler(Looper.getMainLooper())
+    private val main by lazy { Handler(Looper.getMainLooper()) }
 
     /** For tests: build the engine over any stores and transport. */
     fun create(stores: SignalStores, transport: Transport, device: DeviceInfo = DeviceInfo()): Signals =
