@@ -149,6 +149,8 @@ object ExitFeedback {
 
     private fun engine(context: Context): Signals? {
         signals?.let { return it }
+        // UserSignalKit needs Android 8 (java.time); on older phones the questions are simply off.
+        if (Build.VERSION.SDK_INT < 26) return null
         return synchronized(this) {
             signals ?: try {
                 create(
