@@ -353,6 +353,16 @@ fun SettingsScreen(
             }
 
             item {
+                // One quick question (chips and an optional note), sent without any recording, transcript or account data.
+                SettingsCard(
+                    title = "Tell us what is not working",
+                    subtitle = "One quick question, anonymous",
+                    icon = Icons.Default.Insights,
+                    onClick = { com.securevox.app.feedback.ExitFeedback.onSettingsFeedback(context) }
+                )
+            }
+
+            item {
                 SettingsCard(
                     title = stringResource(R.string.report_a_problem),
                     subtitle = stringResource(R.string.report_a_problem_subtitle),
