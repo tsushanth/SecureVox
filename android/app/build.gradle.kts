@@ -220,6 +220,7 @@ dependencies {
 
     // RatingKit
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew"))
 
     // Testing
     testImplementation("junit:junit:4.13.2")
