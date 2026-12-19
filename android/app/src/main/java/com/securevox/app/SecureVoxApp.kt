@@ -61,6 +61,8 @@ class SecureVoxApp : Application() {
         // Whether the review ask is ever reached, counted in the on-phone ledger (see RatingSeam.kt).
         val ratingSeam = RatingFunnelAdapter(funnel(), System::currentTimeMillis, ZoneId.systemDefault())
         RatingKit.setEventListener { event -> event.toFunnelEvent()?.let(ratingSeam::onEvent) }
+        // "Update available / What's new" card from the per-app changelog feed (RatingKit-Android :whatsnew).
+        com.kreativekoala.whatsnew.WhatsNew.init(this)
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }

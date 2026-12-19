@@ -135,6 +135,7 @@ fun RecordingsScreen(
         successes = finishedCount,
         ready = !isRecording && !isImporting && !(showReportsPrompt && !showModelUpgrade) && !showBackDuringRecordingDialog &&
             !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale && !showBackgroundGuide,
+        whatsNew = true,
     )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         funnel().step(Step.NOTIF_PERMISSION, FunnelHooks.notifResultFromDialog(granted))
