@@ -14,6 +14,9 @@
          alternative, mediaProcessing, only exists from Android 15 and is described for transcoding media. See
          docs/background-transcription.md for the reasoning and the Android 15 six-hour limit handling. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Keeps a recording running when the app is in the background or the screen is locked (RecordingForegroundService).
+         Starting it needs the microphone permission the app already asks for; the notification permission below is optional for it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -70,6 +73,12 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Foreground service for a recording in progress; not exported, started only by the app while it is on screen. -->
+        <service
+            android:name=".service.RecordingForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

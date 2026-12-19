@@ -20,6 +20,10 @@ of any release (`-PcompactHindiEnabled` is not set).
 3. **Play Console foreground service declaration** for `dataSync`: update the text for the background-note use and
    upload the screen recording. Expect a reviewer question (Android 15 steers dataSync towards transfers; fallback is
    `mediaProcessing` on 15+ and `dataSync` below). Nobody has submitted this.
+3b. **Microphone foreground service** (branch `feat/microphone-foreground-service`, PR open, not part of #33 to #38):
+   needs its own Play Console foreground service declaration for type `microphone` (description and demo video) before the
+   release that contains `FOREGROUND_SERVICE_MICROPHONE`, and a real-phone check (Home, lock screen, wait, return, stop;
+   notifications denied; Stop from the notification; swipe the app away mid-recording). Data safety form unchanged.
 4. **Data safety and privacy copy.** No new network call, SDK or permission, so the form should not change. Do not add
    the drafted probe-diagnostics line: that upload is not built. Probe clips: cite Mozilla's dataset page in
    `assets/probe/README.txt`.
