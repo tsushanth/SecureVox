@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Ujian kelajuan tidak dapat dijalankan sekarang. Ia akan dicuba semula kemudian.</string>
     <string name="speed_test_saver">Penjimat bateri dihidupkan, jadi ujian kelajuan menunggu.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Biarkan transkripsi terus berjalan</string>
+    <string name="bg_guide_title">Pastikan SecureVox terus berfungsi</string>
+    <string name="bg_guide_intro">Sesetengah telefon menghentikan apl di latar belakang, jadi transkripsi boleh terhenti separuh jalan. Tetapan ini membolehkan SecureVox selesai:</string>
+    <string name="bg_guide_steps_xiaomi">1. Automula: hidupkan untuk SecureVox.\n2. Penjimat bateri: pilih Tiada sekatan.</string>
+    <string name="bg_guide_steps_huawei">1. Pelancaran apl: matikan Urus secara automatik untuk SecureVox.\n2. Hidupkan Lancar automatik dan Jalankan di latar belakang.</string>
+    <string name="bg_guide_steps_oppo">1. Automula: hidupkan untuk SecureVox.\n2. Bateri: benarkan aktiviti latar belakang.</string>
+    <string name="bg_guide_steps_vivo">1. Automula: hidupkan untuk SecureVox.\n2. Bateri: benarkan penggunaan kuasa tinggi di latar belakang.</string>
+    <string name="bg_guide_steps_samsung">1. Bateri: pilih Tanpa had.\n2. Pastikan SecureVox tiada dalam Apl tidur atau Apl tidur nyenyak.</string>
+    <string name="bg_guide_steps_other">Bateri: pilih Tanpa had untuk SecureVox.</string>
+    <string name="bg_guide_open_autostart">Buka tetapan automula</string>
+    <string name="bg_guide_open_battery">Buka tetapan bateri</string>
+    <string name="bg_guide_status_ok">Pengoptimuman bateri dimatikan untuk SecureVox.</string>
+    <string name="bg_guide_status_restricted">Pengoptimuman bateri dihidupkan. Transkripsi boleh terhenti di latar belakang.</string>
+    <string name="bg_guide_fallback_toast">Cari SecureVox di sini, kemudian Bateri dan Automula.</string>
+    <string name="bg_guide_open_failed">Telefon tidak membuka tetapannya. Pergi ke Tetapan &gt; Apl &gt; SecureVox.</string>
 </resources>

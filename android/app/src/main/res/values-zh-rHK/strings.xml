@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">測速暫時未能進行，稍後會再試。</string>
     <string name="speed_test_saver">省電模式已開啟，測速暫時等待中。</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">讓轉錄持續執行</string>
+    <string name="bg_guide_title">讓 SecureVox 保持運作</string>
+    <string name="bg_guide_intro">有些手機會停止背景應用程式，轉錄可能中途停止。以下設定能讓 SecureVox 完成轉錄：</string>
+    <string name="bg_guide_steps_xiaomi">1. 自動啟動：為 SecureVox 開啟。\n2. 省電模式：選擇無限制。</string>
+    <string name="bg_guide_steps_huawei">1. 應用程式啟動：為 SecureVox 關閉自動管理。\n2. 開啟自動啟動和在背景執行。</string>
+    <string name="bg_guide_steps_oppo">1. 自動啟動：為 SecureVox 開啟。\n2. 電池：允許背景活動。</string>
+    <string name="bg_guide_steps_vivo">1. 自動啟動：為 SecureVox 開啟。\n2. 電池：允許背景高耗電。</string>
+    <string name="bg_guide_steps_samsung">1. 電池：選擇不受限制。\n2. 確認 SecureVox 不在休眠應用程式或深度休眠應用程式中。</string>
+    <string name="bg_guide_steps_other">電池：為 SecureVox 選擇不受限制。</string>
+    <string name="bg_guide_open_autostart">開啟自動啟動設定</string>
+    <string name="bg_guide_open_battery">開啟電池設定</string>
+    <string name="bg_guide_status_ok">SecureVox 的電池最佳化已關閉。</string>
+    <string name="bg_guide_status_restricted">電池最佳化已開啟，轉錄可能會在背景停止。</string>
+    <string name="bg_guide_fallback_toast">在這裡找到 SecureVox，然後開啟電池和自動啟動。</string>
+    <string name="bg_guide_open_failed">手機沒有開啟設定。請前往 設定 &gt; 應用程式 &gt; SecureVox。</string>
 </resources>

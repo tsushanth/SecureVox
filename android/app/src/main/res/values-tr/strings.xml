@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hız testi şu anda çalıştırılamadı. Daha sonra yeniden denenecek.</string>
     <string name="speed_test_saver">Batarya tasarrufu açık olduğu için hız testi bekliyor.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Transkripsiyon çalışmaya devam etsin</string>
+    <string name="bg_guide_title">SecureVox\'u çalışır tutun</string>
+    <string name="bg_guide_intro">Bazı telefonlar arka plandaki uygulamaları durdurur, bu yüzden bir transkripsiyon yarıda kalabilir. Bu ayarlar SecureVox\'un bitirmesini sağlar:</string>
+    <string name="bg_guide_steps_xiaomi">1. Otomatik başlatma: SecureVox için açın.\n2. Pil tasarrufu: Kısıtlama yok\'u seçin.</string>
+    <string name="bg_guide_steps_huawei">1. Uygulama başlatma: SecureVox için Otomatik yönet\'i kapatın.\n2. Otomatik başlatma ve Arka planda çalış\'ı açın.</string>
+    <string name="bg_guide_steps_oppo">1. Otomatik başlatma: SecureVox için açın.\n2. Pil: arka plan etkinliğine izin verin.</string>
+    <string name="bg_guide_steps_vivo">1. Otomatik başlatma: SecureVox için açın.\n2. Pil: arka planda yüksek güç kullanımına izin verin.</string>
+    <string name="bg_guide_steps_samsung">1. Pil: Kısıtlanmamış\'ı seçin.\n2. SecureVox\'un Uyuyan uygulamalar veya Derin uyuyan uygulamalar listesinde olmadığını kontrol edin.</string>
+    <string name="bg_guide_steps_other">Pil: SecureVox için Kısıtlanmamış\'ı seçin.</string>
+    <string name="bg_guide_open_autostart">Otomatik başlatmayı aç</string>
+    <string name="bg_guide_open_battery">Pil ayarlarını aç</string>
+    <string name="bg_guide_status_ok">SecureVox için pil optimizasyonu kapalı.</string>
+    <string name="bg_guide_status_restricted">Pil optimizasyonu açık. Transkripsiyon arka planda durabilir.</string>
+    <string name="bg_guide_fallback_toast">Burada SecureVox\'u bulun, sonra Pil ve Otomatik başlatma.</string>
+    <string name="bg_guide_open_failed">Telefon ayarlarını açmadı. Ayarlar &gt; Uygulamalar &gt; SecureVox\'a gidin.</string>
 </resources>

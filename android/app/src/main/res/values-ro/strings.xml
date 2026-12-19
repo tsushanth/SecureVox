@@ -424,4 +424,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Testul de viteză nu a putut fi efectuat chiar acum. Va încerca din nou mai târziu.</string>
     <string name="speed_test_saver">Economisirea bateriei este activă, așa că testul de viteză așteaptă.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Lasă transcrierea să ruleze</string>
+    <string name="bg_guide_title">Ține SecureVox pornit</string>
+    <string name="bg_guide_intro">Unele telefoane opresc aplicațiile din fundal, iar o transcriere se poate opri la jumătate. Aceste setări lasă SecureVox să termine:</string>
+    <string name="bg_guide_steps_xiaomi">1. Pornire automată: activeaz-o pentru SecureVox.\n2. Economisire baterie: alege Fără restricții.</string>
+    <string name="bg_guide_steps_huawei">1. Lansare aplicații: dezactivează Gestionare automată pentru SecureVox.\n2. Activează Lansare automată și Rulare în fundal.</string>
+    <string name="bg_guide_steps_oppo">1. Pornire automată: activeaz-o pentru SecureVox.\n2. Baterie: permite activitatea în fundal.</string>
+    <string name="bg_guide_steps_vivo">1. Pornire automată: activeaz-o pentru SecureVox.\n2. Baterie: permite consum mare în fundal.</string>
+    <string name="bg_guide_steps_samsung">1. Baterie: alege Nerestricționat.\n2. Verifică dacă SecureVox nu e în Aplicații în repaus sau Aplicații în repaus profund.</string>
+    <string name="bg_guide_steps_other">Baterie: alege Nerestricționat pentru SecureVox.</string>
+    <string name="bg_guide_open_autostart">Deschide pornirea automată</string>
+    <string name="bg_guide_open_battery">Deschide setările bateriei</string>
+    <string name="bg_guide_status_ok">Optimizarea bateriei este dezactivată pentru SecureVox.</string>
+    <string name="bg_guide_status_restricted">Optimizarea bateriei este activată. Transcrierea se poate opri în fundal.</string>
+    <string name="bg_guide_fallback_toast">Caută aici SecureVox, apoi Baterie și Pornire automată.</string>
+    <string name="bg_guide_open_failed">Telefonul nu a deschis setările. Mergi la Setări &gt; Aplicații &gt; SecureVox.</string>
 </resources>

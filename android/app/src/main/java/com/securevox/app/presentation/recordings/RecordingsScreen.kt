@@ -126,6 +126,7 @@ fun RecordingsScreen(
     // Notification permission (Android 13+): offered once, when the first transcription starts, with the reason first.
     // Declining never blocks anything; the transcript is simply not announced.
     var showNotifRationale by remember { mutableStateOf(false) }
+    var showBackgroundGuide by remember { mutableStateOf(false) }
 
     // The rating ask, for a transcription that finished: only on the quiet list, with no question or dialog up. The
     // crash-report question counts only while its card is really on screen (it stays hidden behind the model offer).
@@ -133,7 +134,7 @@ fun RecordingsScreen(
     AskForRatingWhenSettled(
         successes = finishedCount,
         ready = !isRecording && !isImporting && !(showReportsPrompt && !showModelUpgrade) && !showBackDuringRecordingDialog &&
-            !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale,
+            !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale && !showBackgroundGuide,
     )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         funnel().step(Step.NOTIF_PERMISSION, FunnelHooks.notifResultFromDialog(granted))
@@ -148,8 +149,13 @@ fun RecordingsScreen(
 
     // The first time a transcription is queued (a recording stopped with audio, or a file imported), explain the
     // notification and ask. An accidental empty recording queues nothing, so it never triggers this.
+    // Then, once and only on a phone maker that stops background apps (Xiaomi/Redmi/POCO, Huawei, Oppo, Vivo, Samsung),
+    // the short guide to Autostart and battery settings, so a long transcription is not killed partway.
     LaunchedEffect(Unit) {
-        viewModel.transcriptionQueued.collect { offerNotifications() }
+        viewModel.transcriptionQueued.collect {
+            offerNotifications()
+            if (com.securevox.app.background.BackgroundGuide.takePrompt(context)) showBackgroundGuide = true
+        }
     }
     // A note that will run in the background says so, with how long it should take.
     LaunchedEffect(Unit) {
@@ -261,6 +267,11 @@ fun RecordingsScreen(
                 }) { Text(stringResource(R.string.not_now)) }
             }
         )
+    }
+
+    // Never stacked on the notification question: it waits until that one is answered.
+    if (showBackgroundGuide && !showNotifRationale) {
+        com.securevox.app.background.BackgroundGuideDialog(onDismiss = { showBackgroundGuide = false })
     }
 
     if (showMicSettings) {

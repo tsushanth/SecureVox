@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">स्पीड टेस्ट अभी नहीं चल सका। यह बाद में फिर से कोशिश करेगा।</string>
     <string name="speed_test_saver">बैटरी सेवर चालू है, इसलिए स्पीड टेस्ट रुका हुआ है।</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">ट्रांसक्रिप्शन चलता रहे</string>
+    <string name="bg_guide_title">SecureVox को चालू रखें</string>
+    <string name="bg_guide_intro">कुछ फ़ोन बैकग्राउंड में ऐप बंद कर देते हैं, जिससे ट्रांसक्रिप्शन बीच में रुक सकता है। इन सेटिंग से SecureVox काम पूरा कर पाएगा:</string>
+    <string name="bg_guide_steps_xiaomi">1. ऑटोस्टार्ट: SecureVox के लिए चालू करें।\n2. बैटरी सेवर: कोई प्रतिबंध नहीं चुनें।</string>
+    <string name="bg_guide_steps_huawei">1. ऐप लॉन्च: SecureVox के लिए अपने आप प्रबंधित करें बंद करें।\n2. ऑटो-लॉन्च और बैकग्राउंड में चलाएं चालू करें।</string>
+    <string name="bg_guide_steps_oppo">1. ऑटो लॉन्च: SecureVox के लिए चालू करें।\n2. बैटरी: बैकग्राउंड गतिविधि की अनुमति दें।</string>
+    <string name="bg_guide_steps_vivo">1. ऑटोस्टार्ट: SecureVox के लिए चालू करें।\n2. बैटरी: बैकग्राउंड में ज़्यादा बिजली खर्च की अनुमति दें।</string>
+    <string name="bg_guide_steps_samsung">1. बैटरी: अप्रतिबंधित चुनें।\n2. देखें कि SecureVox स्लीपिंग ऐप या डीप स्लीपिंग ऐप में न हो।</string>
+    <string name="bg_guide_steps_other">बैटरी: SecureVox के लिए अप्रतिबंधित चुनें।</string>
+    <string name="bg_guide_open_autostart">ऑटोस्टार्ट सेटिंग खोलें</string>
+    <string name="bg_guide_open_battery">बैटरी सेटिंग खोलें</string>
+    <string name="bg_guide_status_ok">SecureVox के लिए बैटरी ऑप्टिमाइज़ेशन बंद है।</string>
+    <string name="bg_guide_status_restricted">बैटरी ऑप्टिमाइज़ेशन चालू है। ट्रांसक्रिप्शन बैकग्राउंड में रुक सकता है।</string>
+    <string name="bg_guide_fallback_toast">यहां SecureVox ढूंढें, फिर बैटरी और ऑटोस्टार्ट।</string>
+    <string name="bg_guide_open_failed">फ़ोन ने अपनी सेटिंग नहीं खोली। सेटिंग &gt; ऐप &gt; SecureVox पर जाएं।</string>
 </resources>

@@ -451,4 +451,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">تعذر تشغيل اختبار السرعة الآن. ستتم إعادة المحاولة لاحقًا.</string>
     <string name="speed_test_saver">توفير البطارية مُفعّل، لذا اختبار السرعة في وضع الانتظار.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">إبقاء النسخ قيد التشغيل</string>
+    <string name="bg_guide_title">إبقاء SecureVox يعمل</string>
+    <string name="bg_guide_intro">بعض الهواتف توقف التطبيقات في الخلفية، فقد يتوقف النسخ في منتصفه. هذه الإعدادات تتيح لـ SecureVox أن يكمل:</string>
+    <string name="bg_guide_steps_xiaomi">1. التشغيل التلقائي: فعّله لـ SecureVox.\n2. توفير البطارية: اختر بلا قيود.</string>
+    <string name="bg_guide_steps_huawei">1. تشغيل التطبيقات: أوقف الإدارة التلقائية لـ SecureVox.\n2. فعّل التشغيل التلقائي والتشغيل في الخلفية.</string>
+    <string name="bg_guide_steps_oppo">1. التشغيل التلقائي: فعّله لـ SecureVox.\n2. البطارية: اسمح بالنشاط في الخلفية.</string>
+    <string name="bg_guide_steps_vivo">1. التشغيل التلقائي: فعّله لـ SecureVox.\n2. البطارية: اسمح باستهلاك عالٍ للطاقة في الخلفية.</string>
+    <string name="bg_guide_steps_samsung">1. البطارية: اختر غير مقيد.\n2. تأكد أن SecureVox ليس ضمن التطبيقات النائمة أو التطبيقات في سبات عميق.</string>
+    <string name="bg_guide_steps_other">البطارية: اختر غير مقيد لـ SecureVox.</string>
+    <string name="bg_guide_open_autostart">فتح التشغيل التلقائي</string>
+    <string name="bg_guide_open_battery">فتح إعدادات البطارية</string>
+    <string name="bg_guide_status_ok">تحسين البطارية متوقف لـ SecureVox.</string>
+    <string name="bg_guide_status_restricted">تحسين البطارية مفعّل. قد يتوقف النسخ في الخلفية.</string>
+    <string name="bg_guide_fallback_toast">ابحث هنا عن SecureVox، ثم البطارية والتشغيل التلقائي.</string>
+    <string name="bg_guide_open_failed">لم يفتح الهاتف إعداداته. اذهب إلى الإعدادات &gt; التطبيقات &gt; SecureVox.</string>
 </resources>
