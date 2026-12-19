@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hindi ma-run ang speed test ngayon. Susubukan ulit mamaya.</string>
     <string name="speed_test_saver">Naka-on ang battery saver, kaya naghihintay ang speed test.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Panatilihing tumatakbo ang transcription</string>
+    <string name="bg_guide_title">Panatilihing gumagana ang SecureVox</string>
+    <string name="bg_guide_intro">May mga phone na humihinto ng apps sa background, kaya puwedeng maputol ang transcription sa gitna. Sa mga setting na ito, matatapos ng SecureVox:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: i-on para sa SecureVox.\n2. Battery saver: piliin ang No restrictions.</string>
+    <string name="bg_guide_steps_huawei">1. App launch: i-off ang Manage automatically para sa SecureVox.\n2. I-on ang Auto-launch at Run in background.</string>
+    <string name="bg_guide_steps_oppo">1. Auto launch: i-on para sa SecureVox.\n2. Baterya: payagan ang aktibidad sa background.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: i-on para sa SecureVox.\n2. Baterya: payagan ang mataas na paggamit ng power sa background.</string>
+    <string name="bg_guide_steps_samsung">1. Baterya: piliin ang Unrestricted.\n2. Tiyaking wala ang SecureVox sa Sleeping apps o Deep sleeping apps.</string>
+    <string name="bg_guide_steps_other">Baterya: piliin ang Unrestricted para sa SecureVox.</string>
+    <string name="bg_guide_open_autostart">Buksan ang Autostart settings</string>
+    <string name="bg_guide_open_battery">Buksan ang battery settings</string>
+    <string name="bg_guide_status_ok">Naka-off ang battery optimization para sa SecureVox.</string>
+    <string name="bg_guide_status_restricted">Naka-on ang battery optimization. Puwedeng huminto ang transcription sa background.</string>
+    <string name="bg_guide_fallback_toast">Hanapin dito ang SecureVox, saka ang Battery at Autostart.</string>
+    <string name="bg_guide_open_failed">Hindi binuksan ng phone ang settings nito. Pumunta sa Settings &gt; Apps &gt; SecureVox.</string>
 </resources>

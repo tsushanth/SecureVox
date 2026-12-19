@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">지금은 속도 테스트를 실행할 수 없습니다. 나중에 다시 시도합니다.</string>
     <string name="speed_test_saver">배터리 절약 모드가 켜져 있어 속도 테스트가 대기 중입니다.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">받아쓰기 계속 실행</string>
+    <string name="bg_guide_title">SecureVox 계속 작동하게 하기</string>
+    <string name="bg_guide_intro">일부 휴대전화는 백그라운드 앱을 중지해서 받아쓰기가 중간에 멈출 수 있습니다. 다음 설정을 하면 SecureVox가 끝까지 처리합니다:</string>
+    <string name="bg_guide_steps_xiaomi">1. 자동 시작: SecureVox에 대해 켭니다.\n2. 배터리 절약: 제한 없음을 선택합니다.</string>
+    <string name="bg_guide_steps_huawei">1. 앱 실행: SecureVox의 자동으로 관리를 끕니다.\n2. 자동 실행과 백그라운드에서 실행을 켭니다.</string>
+    <string name="bg_guide_steps_oppo">1. 자동 실행: SecureVox에 대해 켭니다.\n2. 배터리: 백그라운드 활동을 허용합니다.</string>
+    <string name="bg_guide_steps_vivo">1. 자동 시작: SecureVox에 대해 켭니다.\n2. 배터리: 백그라운드 고전력 사용을 허용합니다.</string>
+    <string name="bg_guide_steps_samsung">1. 배터리: 제한 없음을 선택합니다.\n2. SecureVox가 절전 앱이나 완전 절전 앱 목록에 없는지 확인합니다.</string>
+    <string name="bg_guide_steps_other">배터리: SecureVox에 대해 제한 없음을 선택합니다.</string>
+    <string name="bg_guide_open_autostart">자동 시작 설정 열기</string>
+    <string name="bg_guide_open_battery">배터리 설정 열기</string>
+    <string name="bg_guide_status_ok">SecureVox의 배터리 최적화가 꺼져 있습니다.</string>
+    <string name="bg_guide_status_restricted">배터리 최적화가 켜져 있습니다. 백그라운드에서 받아쓰기가 멈출 수 있습니다.</string>
+    <string name="bg_guide_fallback_toast">여기서 SecureVox를 찾은 뒤 배터리와 자동 시작을 여세요.</string>
+    <string name="bg_guide_open_failed">휴대전화가 설정을 열지 않았습니다. 설정 &gt; 애플리케이션 &gt; SecureVox로 이동하세요.</string>
 </resources>

@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">現在、速度テストを実行できませんでした。後でもう一度試します。</string>
     <string name="speed_test_saver">バッテリーセーバーがオンのため、速度テストは待機中です。</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">文字起こしを止めない</string>
+    <string name="bg_guide_title">SecureVox を動かし続ける</string>
+    <string name="bg_guide_intro">一部のスマートフォンはバックグラウンドのアプリを停止するため、文字起こしが途中で止まることがあります。次の設定で SecureVox が最後まで処理できます:</string>
+    <string name="bg_guide_steps_xiaomi">1. 自動起動: SecureVox をオンにします。\n2. バッテリーセーバー: 制限なし を選びます。</string>
+    <string name="bg_guide_steps_huawei">1. アプリ起動: SecureVox の 自動管理 をオフにします。\n2. 自動起動 と バックグラウンドで実行 をオンにします。</string>
+    <string name="bg_guide_steps_oppo">1. 自動起動: SecureVox をオンにします。\n2. バッテリー: バックグラウンドでの動作を許可します。</string>
+    <string name="bg_guide_steps_vivo">1. 自動起動: SecureVox をオンにします。\n2. バッテリー: バックグラウンドでの高い電力使用を許可します。</string>
+    <string name="bg_guide_steps_samsung">1. バッテリー: 制限なし を選びます。\n2. SecureVox が スリープ中のアプリ や ディープスリープ中のアプリ に入っていないか確認します。</string>
+    <string name="bg_guide_steps_other">バッテリー: SecureVox に 制限なし を選びます。</string>
+    <string name="bg_guide_open_autostart">自動起動の設定を開く</string>
+    <string name="bg_guide_open_battery">バッテリーの設定を開く</string>
+    <string name="bg_guide_status_ok">SecureVox のバッテリー最適化はオフです。</string>
+    <string name="bg_guide_status_restricted">バッテリー最適化がオンです。バックグラウンドで文字起こしが止まることがあります。</string>
+    <string name="bg_guide_fallback_toast">ここで SecureVox を探し、バッテリー と 自動起動 を開いてください。</string>
+    <string name="bg_guide_open_failed">設定画面を開けませんでした。設定 &gt; アプリ &gt; SecureVox を開いてください。</string>
 </resources>

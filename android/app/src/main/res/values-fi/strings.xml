@@ -423,4 +423,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Nopeustestiä ei voitu suorittaa juuri nyt. Se yritetään uudelleen myöhemmin.</string>
     <string name="speed_test_saver">Virransäästö on päällä, joten nopeustesti odottaa.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Pidä litterointi käynnissä</string>
+    <string name="bg_guide_title">Pidä SecureVox toiminnassa</string>
+    <string name="bg_guide_intro">Jotkin puhelimet pysäyttävät taustalla toimivia sovelluksia, jolloin litterointi voi katketa kesken. Näillä asetuksilla SecureVox saa sen valmiiksi:</string>
+    <string name="bg_guide_steps_xiaomi">1. Automaattinen käynnistys: ota käyttöön SecureVoxille.\n2. Virransäästö: valitse Ei rajoituksia.</string>
+    <string name="bg_guide_steps_huawei">1. Sovellusten käynnistys: poista Hallitse automaattisesti SecureVoxilta.\n2. Ota käyttöön Automaattinen käynnistys ja Suorita taustalla.</string>
+    <string name="bg_guide_steps_oppo">1. Automaattinen käynnistys: ota käyttöön SecureVoxille.\n2. Akku: salli toiminta taustalla.</string>
+    <string name="bg_guide_steps_vivo">1. Automaattinen käynnistys: ota käyttöön SecureVoxille.\n2. Akku: salli suuri virrankulutus taustalla.</string>
+    <string name="bg_guide_steps_samsung">1. Akku: valitse Rajoittamaton.\n2. Tarkista, ettei SecureVox ole Lepotilassa olevissa tai Syvässä lepotilassa olevissa sovelluksissa.</string>
+    <string name="bg_guide_steps_other">Akku: valitse SecureVoxille Rajoittamaton.</string>
+    <string name="bg_guide_open_autostart">Avaa automaattinen käynnistys</string>
+    <string name="bg_guide_open_battery">Avaa akkuasetukset</string>
+    <string name="bg_guide_status_ok">Akun optimointi on pois päältä SecureVoxilta.</string>
+    <string name="bg_guide_status_restricted">Akun optimointi on päällä. Litterointi voi pysähtyä taustalla.</string>
+    <string name="bg_guide_fallback_toast">Etsi tästä SecureVox, sitten Akku ja Automaattinen käynnistys.</string>
+    <string name="bg_guide_open_failed">Puhelin ei avannut asetuksiaan. Siirry kohtaan Asetukset &gt; Sovellukset &gt; SecureVox.</string>
 </resources>

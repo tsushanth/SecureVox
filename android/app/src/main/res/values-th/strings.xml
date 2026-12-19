@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">ไม่สามารถทดสอบความเร็วได้ในขณะนี้ ระบบจะลองใหม่อีกครั้งในภายหลัง</string>
     <string name="speed_test_saver">โหมดประหยัดแบตเตอรี่เปิดอยู่ จึงต้องรอการทดสอบความเร็ว</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">ให้การถอดเสียงทำงานต่อ</string>
+    <string name="bg_guide_title">ให้ SecureVox ทำงานต่อ</string>
+    <string name="bg_guide_intro">โทรศัพท์บางรุ่นหยุดแอปที่ทำงานเบื้องหลัง ทำให้การถอดเสียงหยุดกลางคันได้ การตั้งค่าเหล่านี้ช่วยให้ SecureVox ทำงานจนเสร็จ:</string>
+    <string name="bg_guide_steps_xiaomi">1. เริ่มอัตโนมัติ: เปิดสำหรับ SecureVox\n2. โหมดประหยัดแบตเตอรี่: เลือก ไม่มีข้อจำกัด</string>
+    <string name="bg_guide_steps_huawei">1. การเปิดแอป: ปิด จัดการอัตโนมัติ สำหรับ SecureVox\n2. เปิด เปิดอัตโนมัติ และ ทำงานเบื้องหลัง</string>
+    <string name="bg_guide_steps_oppo">1. เปิดอัตโนมัติ: เปิดสำหรับ SecureVox\n2. แบตเตอรี่: อนุญาตกิจกรรมเบื้องหลัง</string>
+    <string name="bg_guide_steps_vivo">1. เริ่มอัตโนมัติ: เปิดสำหรับ SecureVox\n2. แบตเตอรี่: อนุญาตการใช้พลังงานสูงในเบื้องหลัง</string>
+    <string name="bg_guide_steps_samsung">1. แบตเตอรี่: เลือก ไม่จำกัด\n2. ตรวจว่า SecureVox ไม่อยู่ใน แอปที่หลับ หรือ แอปที่หลับลึก</string>
+    <string name="bg_guide_steps_other">แบตเตอรี่: เลือก ไม่จำกัด สำหรับ SecureVox</string>
+    <string name="bg_guide_open_autostart">เปิดการตั้งค่าเริ่มอัตโนมัติ</string>
+    <string name="bg_guide_open_battery">เปิดการตั้งค่าแบตเตอรี่</string>
+    <string name="bg_guide_status_ok">ปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ SecureVox แล้ว</string>
+    <string name="bg_guide_status_restricted">เปิดการเพิ่มประสิทธิภาพแบตเตอรี่อยู่ การถอดเสียงอาจหยุดในเบื้องหลัง</string>
+    <string name="bg_guide_fallback_toast">หา SecureVox ที่นี่ แล้วไปที่ แบตเตอรี่ และ เริ่มอัตโนมัติ</string>
+    <string name="bg_guide_open_failed">โทรศัพท์ไม่ได้เปิดการตั้งค่า ไปที่ การตั้งค่า &gt; แอป &gt; SecureVox</string>
 </resources>

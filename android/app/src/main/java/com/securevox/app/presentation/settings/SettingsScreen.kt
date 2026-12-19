@@ -68,6 +68,8 @@ fun SettingsScreen(
     if (showLicenses) LicensesSheet(onDismiss = { showLicenses = false })
 
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showBackgroundGuide by remember { mutableStateOf(false) }
+    if (showBackgroundGuide) com.securevox.app.background.BackgroundGuideDialog(onDismiss = { showBackgroundGuide = false })
     var showThemeDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -172,6 +174,17 @@ fun SettingsScreen(
 
             // How fast this phone is for transcription: instant or background, the speed test, batch-job options.
             item { com.securevox.app.speed.SpeedSettingsSection() }
+
+            // Autostart and battery settings, so the phone does not stop a transcription that runs in the background.
+            item {
+                val ignoring = com.securevox.app.background.rememberIgnoringBatteryOptimizations()
+                SettingsCard(
+                    title = stringResource(R.string.bg_guide_settings_title),
+                    subtitle = stringResource(if (ignoring) R.string.bg_guide_status_ok else R.string.bg_guide_status_restricted),
+                    icon = Icons.Default.BatteryChargingFull,
+                    onClick = { showBackgroundGuide = true }
+                )
+            }
 
             // Recording Section
             item {

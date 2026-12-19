@@ -449,4 +449,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Не удалось выполнить тест скорости сейчас. Попытка будет повторена позже.</string>
     <string name="speed_test_saver">Включён режим энергосбережения, поэтому тест скорости ожидает.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Не прерывать расшифровку</string>
+    <string name="bg_guide_title">Чтобы SecureVox работал</string>
+    <string name="bg_guide_intro">Некоторые телефоны останавливают приложения в фоне, и расшифровка может оборваться на середине. С этими настройками SecureVox сможет закончить:</string>
+    <string name="bg_guide_steps_xiaomi">1. Автозапуск: включите для SecureVox.\n2. Контроль активности: выберите Нет ограничений.</string>
+    <string name="bg_guide_steps_huawei">1. Запуск приложений: выключите Автоматическое управление для SecureVox.\n2. Включите Автозапуск и Работу в фоновом режиме.</string>
+    <string name="bg_guide_steps_oppo">1. Автозапуск: включите для SecureVox.\n2. Батарея: разрешите работу в фоне.</string>
+    <string name="bg_guide_steps_vivo">1. Автозапуск: включите для SecureVox.\n2. Батарея: разрешите высокое энергопотребление в фоне.</string>
+    <string name="bg_guide_steps_samsung">1. Батарея: выберите Без ограничений.\n2. Проверьте, что SecureVox нет в списках Спящие приложения и Приложения в глубоком сне.</string>
+    <string name="bg_guide_steps_other">Батарея: выберите Без ограничений для SecureVox.</string>
+    <string name="bg_guide_open_autostart">Открыть автозапуск</string>
+    <string name="bg_guide_open_battery">Открыть настройки батареи</string>
+    <string name="bg_guide_status_ok">Оптимизация батареи для SecureVox выключена.</string>
+    <string name="bg_guide_status_restricted">Оптимизация батареи включена. Расшифровка может остановиться в фоне.</string>
+    <string name="bg_guide_fallback_toast">Найдите здесь SecureVox, затем Батарея и Автозапуск.</string>
+    <string name="bg_guide_open_failed">Телефон не открыл свои настройки. Откройте Настройки &gt; Приложения &gt; SecureVox.</string>
 </resources>

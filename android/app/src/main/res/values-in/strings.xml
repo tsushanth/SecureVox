@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Uji kecepatan tidak dapat dijalankan sekarang. Akan dicoba lagi nanti.</string>
     <string name="speed_test_saver">Penghemat baterai aktif, jadi uji kecepatan sedang menunggu.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Biarkan transkripsi tetap berjalan</string>
+    <string name="bg_guide_title">Biarkan SecureVox tetap bekerja</string>
+    <string name="bg_guide_intro">Beberapa ponsel menghentikan aplikasi di latar belakang, sehingga transkripsi bisa berhenti di tengah. Pengaturan ini membuat SecureVox bisa selesai:</string>
+    <string name="bg_guide_steps_xiaomi">1. Mulai otomatis: aktifkan untuk SecureVox.\n2. Penghemat baterai: pilih Tanpa batasan.</string>
+    <string name="bg_guide_steps_huawei">1. Peluncuran aplikasi: nonaktifkan Kelola otomatis untuk SecureVox.\n2. Aktifkan Luncurkan otomatis dan Jalankan di latar belakang.</string>
+    <string name="bg_guide_steps_oppo">1. Mulai otomatis: aktifkan untuk SecureVox.\n2. Baterai: izinkan aktivitas latar belakang.</string>
+    <string name="bg_guide_steps_vivo">1. Mulai otomatis: aktifkan untuk SecureVox.\n2. Baterai: izinkan penggunaan daya tinggi di latar belakang.</string>
+    <string name="bg_guide_steps_samsung">1. Baterai: pilih Tidak dibatasi.\n2. Pastikan SecureVox tidak ada di Aplikasi tidur atau Aplikasi tidur nyenyak.</string>
+    <string name="bg_guide_steps_other">Baterai: pilih Tidak dibatasi untuk SecureVox.</string>
+    <string name="bg_guide_open_autostart">Buka pengaturan mulai otomatis</string>
+    <string name="bg_guide_open_battery">Buka pengaturan baterai</string>
+    <string name="bg_guide_status_ok">Pengoptimalan baterai nonaktif untuk SecureVox.</string>
+    <string name="bg_guide_status_restricted">Pengoptimalan baterai aktif. Transkripsi bisa berhenti di latar belakang.</string>
+    <string name="bg_guide_fallback_toast">Cari SecureVox di sini, lalu Baterai dan Mulai otomatis.</string>
+    <string name="bg_guide_open_failed">Ponsel tidak membuka pengaturannya. Buka Setelan &gt; Aplikasi &gt; SecureVox.</string>
 </resources>

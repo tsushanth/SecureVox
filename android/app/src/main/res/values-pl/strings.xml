@@ -449,4 +449,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Nie udało się teraz przeprowadzić testu szybkości. Spróbuje ponownie później.</string>
     <string name="speed_test_saver">Oszczędzanie baterii jest włączone, więc test szybkości czeka.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Nie przerywaj transkrypcji</string>
+    <string name="bg_guide_title">Utrzymaj działanie SecureVox</string>
+    <string name="bg_guide_intro">Niektóre telefony zatrzymują aplikacje w tle, przez co transkrypcja może przerwać się w połowie. Te ustawienia pozwolą SecureVox skończyć:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: włącz dla SecureVox.\n2. Oszczędzanie baterii: wybierz Bez ograniczeń.</string>
+    <string name="bg_guide_steps_huawei">1. Uruchamianie aplikacji: wyłącz Zarządzaj automatycznie dla SecureVox.\n2. Włącz Autouruchamianie i Działanie w tle.</string>
+    <string name="bg_guide_steps_oppo">1. Autouruchamianie: włącz dla SecureVox.\n2. Bateria: zezwól na działanie w tle.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: włącz dla SecureVox.\n2. Bateria: zezwól na wysokie zużycie energii w tle.</string>
+    <string name="bg_guide_steps_samsung">1. Bateria: wybierz Bez ograniczeń.\n2. Sprawdź, czy SecureVox nie jest na liście Uśpione aplikacje ani Głęboko uśpione aplikacje.</string>
+    <string name="bg_guide_steps_other">Bateria: wybierz Bez ograniczeń dla SecureVox.</string>
+    <string name="bg_guide_open_autostart">Otwórz ustawienia autostartu</string>
+    <string name="bg_guide_open_battery">Otwórz ustawienia baterii</string>
+    <string name="bg_guide_status_ok">Optymalizacja baterii jest wyłączona dla SecureVox.</string>
+    <string name="bg_guide_status_restricted">Optymalizacja baterii jest włączona. Transkrypcja może zatrzymać się w tle.</string>
+    <string name="bg_guide_fallback_toast">Znajdź tu SecureVox, potem Bateria i Autostart.</string>
+    <string name="bg_guide_open_failed">Telefon nie otworzył ustawień. Przejdź do Ustawienia &gt; Aplikacje &gt; SecureVox.</string>
 </resources>

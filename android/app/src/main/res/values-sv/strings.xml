@@ -423,4 +423,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Hastighetstestet kunde inte köras just nu. Det försöker igen senare.</string>
     <string name="speed_test_saver">Batterisparläget är på, så hastighetstestet väntar.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Låt transkriberingen fortsätta</string>
+    <string name="bg_guide_title">Håll SecureVox igång</string>
+    <string name="bg_guide_intro">Vissa telefoner stoppar appar i bakgrunden, så en transkribering kan stanna halvvägs. Med de här inställningarna kan SecureVox bli klar:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: slå på för SecureVox.\n2. Batterisparläge: välj Inga begränsningar.</string>
+    <string name="bg_guide_steps_huawei">1. Appstart: stäng av Hantera automatiskt för SecureVox.\n2. Slå på Autostart och Kör i bakgrunden.</string>
+    <string name="bg_guide_steps_oppo">1. Automatisk start: slå på för SecureVox.\n2. Batteri: tillåt bakgrundsaktivitet.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: slå på för SecureVox.\n2. Batteri: tillåt hög strömförbrukning i bakgrunden.</string>
+    <string name="bg_guide_steps_samsung">1. Batteri: välj Obegränsad.\n2. Kontrollera att SecureVox inte finns bland Vilande appar eller Djupt vilande appar.</string>
+    <string name="bg_guide_steps_other">Batteri: välj Obegränsad för SecureVox.</string>
+    <string name="bg_guide_open_autostart">Öppna autostart</string>
+    <string name="bg_guide_open_battery">Öppna batteriinställningar</string>
+    <string name="bg_guide_status_ok">Batterioptimering är av för SecureVox.</string>
+    <string name="bg_guide_status_restricted">Batterioptimering är på. Transkriberingen kan stanna i bakgrunden.</string>
+    <string name="bg_guide_fallback_toast">Hitta SecureVox här, sedan Batteri och Autostart.</string>
+    <string name="bg_guide_open_failed">Telefonen öppnade inte sina inställningar. Gå till Inställningar &gt; Appar &gt; SecureVox.</string>
 </resources>

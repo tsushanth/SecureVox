@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Il test di velocita non e stato possibile in questo momento. Verra ritentato piu tardi.</string>
     <string name="speed_test_saver">Il risparmio energetico e attivo, quindi il test di velocita e in attesa.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Mantieni attiva la trascrizione</string>
+    <string name="bg_guide_title">Mantieni attivo SecureVox</string>
+    <string name="bg_guide_intro">Alcuni telefoni chiudono le app in background e una trascrizione può fermarsi a metà. Con queste impostazioni SecureVox può finire:</string>
+    <string name="bg_guide_steps_xiaomi">1. Avvio automatico: attivalo per SecureVox.\n2. Risparmio batteria: scegli Nessuna restrizione.</string>
+    <string name="bg_guide_steps_huawei">1. Avvio app: disattiva Gestisci automaticamente per SecureVox.\n2. Attiva Avvio automatico ed Esecuzione in background.</string>
+    <string name="bg_guide_steps_oppo">1. Avvio automatico: attivalo per SecureVox.\n2. Batteria: consenti l\'attività in background.</string>
+    <string name="bg_guide_steps_vivo">1. Avvio automatico: attivalo per SecureVox.\n2. Batteria: consenti un consumo elevato in background.</string>
+    <string name="bg_guide_steps_samsung">1. Batteria: scegli Senza restrizioni.\n2. Controlla che SecureVox non sia tra le App in sospensione o in sospensione profonda.</string>
+    <string name="bg_guide_steps_other">Batteria: scegli Senza restrizioni per SecureVox.</string>
+    <string name="bg_guide_open_autostart">Apri avvio automatico</string>
+    <string name="bg_guide_open_battery">Apri impostazioni batteria</string>
+    <string name="bg_guide_status_ok">L\'ottimizzazione batteria è disattivata per SecureVox.</string>
+    <string name="bg_guide_status_restricted">L\'ottimizzazione batteria è attiva. La trascrizione può fermarsi in background.</string>
+    <string name="bg_guide_fallback_toast">Cerca SecureVox qui, poi Batteria e Avvio automatico.</string>
+    <string name="bg_guide_open_failed">Il telefono non ha aperto le impostazioni. Vai in Impostazioni &gt; App &gt; SecureVox.</string>
 </resources>

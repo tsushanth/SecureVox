@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Der Geschwindigkeitstest konnte gerade nicht ausgeführt werden. Er wird es später erneut versuchen.</string>
     <string name="speed_test_saver">Der Energiesparmodus ist aktiv, daher wartet der Geschwindigkeitstest.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Transkription weiterlaufen lassen</string>
+    <string name="bg_guide_title">SecureVox am Laufen halten</string>
+    <string name="bg_guide_intro">Manche Handys beenden Apps im Hintergrund, sodass eine Transkription mittendrin abbrechen kann. Mit diesen Einstellungen kann SecureVox fertig werden:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: für SecureVox einschalten.\n2. Akkusparmodus: Keine Einschränkungen wählen.</string>
+    <string name="bg_guide_steps_huawei">1. App-Start: Automatisch verwalten für SecureVox ausschalten.\n2. Automatischer Start und Im Hintergrund ausführen einschalten.</string>
+    <string name="bg_guide_steps_oppo">1. Automatischer Start: für SecureVox einschalten.\n2. Akku: Hintergrundaktivität erlauben.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: für SecureVox einschalten.\n2. Akku: hohen Stromverbrauch im Hintergrund erlauben.</string>
+    <string name="bg_guide_steps_samsung">1. Akku: Nicht eingeschränkt wählen.\n2. Prüfen, dass SecureVox nicht unter Apps im Standby oder Apps im Tiefschlaf steht.</string>
+    <string name="bg_guide_steps_other">Akku: Nicht eingeschränkt für SecureVox wählen.</string>
+    <string name="bg_guide_open_autostart">Autostart-Einstellungen öffnen</string>
+    <string name="bg_guide_open_battery">Akku-Einstellungen öffnen</string>
+    <string name="bg_guide_status_ok">Die Akkuoptimierung ist für SecureVox aus.</string>
+    <string name="bg_guide_status_restricted">Die Akkuoptimierung ist an. Die Transkription kann im Hintergrund stoppen.</string>
+    <string name="bg_guide_fallback_toast">Hier SecureVox suchen, dann Akku und Autostart.</string>
+    <string name="bg_guide_open_failed">Dieses Handy hat seine Einstellungen nicht geöffnet. Gehe zu Einstellungen &gt; Apps &gt; SecureVox.</string>
 </resources>

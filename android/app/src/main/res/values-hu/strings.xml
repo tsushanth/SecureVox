@@ -423,4 +423,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">A sebességteszt most nem futott le. Később újra megpróbáljuk.</string>
     <string name="speed_test_saver">Az energiatakarékos mód be van kapcsolva, így a sebességteszt várakozik.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Az átírás fusson tovább</string>
+    <string name="bg_guide_title">SecureVox működésben tartása</string>
+    <string name="bg_guide_intro">Egyes telefonok leállítják a háttérben futó appokat, így az átírás félúton megállhat. Ezekkel a beállításokkal a SecureVox befejezheti:</string>
+    <string name="bg_guide_steps_xiaomi">1. Automatikus indítás: kapcsolja be a SecureVoxhoz.\n2. Akkumulátorkímélő: válassza a Nincs korlátozás lehetőséget.</string>
+    <string name="bg_guide_steps_huawei">1. Alkalmazásindítás: kapcsolja ki az Automatikus kezelést a SecureVoxnál.\n2. Kapcsolja be az Automatikus indítást és a Futás a háttérben opciót.</string>
+    <string name="bg_guide_steps_oppo">1. Automatikus indítás: kapcsolja be a SecureVoxhoz.\n2. Akkumulátor: engedélyezze a háttértevékenységet.</string>
+    <string name="bg_guide_steps_vivo">1. Automatikus indítás: kapcsolja be a SecureVoxhoz.\n2. Akkumulátor: engedélyezze a magas háttérfogyasztást.</string>
+    <string name="bg_guide_steps_samsung">1. Akkumulátor: válassza a Korlátlan lehetőséget.\n2. Ellenőrizze, hogy a SecureVox nincs az Alvó vagy Mélyalvó alkalmazások között.</string>
+    <string name="bg_guide_steps_other">Akkumulátor: válassza a Korlátlan lehetőséget a SecureVoxhoz.</string>
+    <string name="bg_guide_open_autostart">Automatikus indítás megnyitása</string>
+    <string name="bg_guide_open_battery">Akkumulátor-beállítások megnyitása</string>
+    <string name="bg_guide_status_ok">Az akkumulátor-optimalizálás ki van kapcsolva a SecureVoxnál.</string>
+    <string name="bg_guide_status_restricted">Az akkumulátor-optimalizálás be van kapcsolva. Az átírás a háttérben leállhat.</string>
+    <string name="bg_guide_fallback_toast">Keresse meg itt a SecureVoxot, majd az Akkumulátor és Automatikus indítás pontot.</string>
+    <string name="bg_guide_open_failed">A telefon nem nyitotta meg a beállításait. Lépjen a Beállítások &gt; Alkalmazások &gt; SecureVox menübe.</string>
 </resources>

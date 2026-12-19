@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">De snelheidstest kon nu niet worden uitgevoerd. Het wordt later opnieuw geprobeerd.</string>
     <string name="speed_test_saver">Batterijbesparing staat aan, waardoor de snelheidstest wacht.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Transcriptie laten doorlopen</string>
+    <string name="bg_guide_title">SecureVox laten werken</string>
+    <string name="bg_guide_intro">Sommige telefoons stoppen apps op de achtergrond, waardoor een transcriptie halverwege kan stoppen. Met deze instellingen kan SecureVox afmaken:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: zet het aan voor SecureVox.\n2. Batterijbesparing: kies Geen beperkingen.</string>
+    <string name="bg_guide_steps_huawei">1. App starten: zet Automatisch beheren uit voor SecureVox.\n2. Zet Automatisch starten en Op achtergrond uitvoeren aan.</string>
+    <string name="bg_guide_steps_oppo">1. Automatisch starten: zet het aan voor SecureVox.\n2. Batterij: sta achtergrondactiviteit toe.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: zet het aan voor SecureVox.\n2. Batterij: sta hoog stroomverbruik op de achtergrond toe.</string>
+    <string name="bg_guide_steps_samsung">1. Batterij: kies Onbeperkt.\n2. Controleer dat SecureVox niet bij Slapende apps of Diep slapende apps staat.</string>
+    <string name="bg_guide_steps_other">Batterij: kies Onbeperkt voor SecureVox.</string>
+    <string name="bg_guide_open_autostart">Autostart-instellingen openen</string>
+    <string name="bg_guide_open_battery">Batterij-instellingen openen</string>
+    <string name="bg_guide_status_ok">Batterijoptimalisatie staat uit voor SecureVox.</string>
+    <string name="bg_guide_status_restricted">Batterijoptimalisatie staat aan. De transcriptie kan op de achtergrond stoppen.</string>
+    <string name="bg_guide_fallback_toast">Zoek hier SecureVox, dan Batterij en Autostart.</string>
+    <string name="bg_guide_open_failed">Deze telefoon opende zijn instellingen niet. Ga naar Instellingen &gt; Apps &gt; SecureVox.</string>
 </resources>

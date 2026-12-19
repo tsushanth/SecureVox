@@ -423,4 +423,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Η δοκιμή ταχύτητας δεν μπόρεσε να εκτελεστεί τώρα. Θα ξαναδοκιμάσει αργότερα.</string>
     <string name="speed_test_saver">Η εξοικονόμηση μπαταρίας είναι ενεργή, γι\' αυτό η δοκιμή ταχύτητας βρίσκεται σε αναμονή.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Η απομαγνητοφώνηση να συνεχίζει</string>
+    <string name="bg_guide_title">Κρατήστε το SecureVox σε λειτουργία</string>
+    <string name="bg_guide_intro">Ορισμένα τηλέφωνα σταματούν εφαρμογές στο παρασκήνιο, οπότε μια απομαγνητοφώνηση μπορεί να σταματήσει στη μέση. Με αυτές τις ρυθμίσεις το SecureVox μπορεί να τελειώσει:</string>
+    <string name="bg_guide_steps_xiaomi">1. Αυτόματη εκκίνηση: ενεργοποιήστε τη για το SecureVox.\n2. Εξοικονόμηση μπαταρίας: επιλέξτε Χωρίς περιορισμούς.</string>
+    <string name="bg_guide_steps_huawei">1. Εκκίνηση εφαρμογών: απενεργοποιήστε την Αυτόματη διαχείριση για το SecureVox.\n2. Ενεργοποιήστε την Αυτόματη εκκίνηση και την Εκτέλεση στο παρασκήνιο.</string>
+    <string name="bg_guide_steps_oppo">1. Αυτόματη εκκίνηση: ενεργοποιήστε τη για το SecureVox.\n2. Μπαταρία: επιτρέψτε τη δραστηριότητα στο παρασκήνιο.</string>
+    <string name="bg_guide_steps_vivo">1. Αυτόματη εκκίνηση: ενεργοποιήστε τη για το SecureVox.\n2. Μπαταρία: επιτρέψτε υψηλή κατανάλωση στο παρασκήνιο.</string>
+    <string name="bg_guide_steps_samsung">1. Μπαταρία: επιλέξτε Χωρίς περιορισμούς.\n2. Βεβαιωθείτε ότι το SecureVox δεν είναι στις Εφαρμογές σε αδράνεια ή σε βαθιά αδράνεια.</string>
+    <string name="bg_guide_steps_other">Μπαταρία: επιλέξτε Χωρίς περιορισμούς για το SecureVox.</string>
+    <string name="bg_guide_open_autostart">Άνοιγμα αυτόματης εκκίνησης</string>
+    <string name="bg_guide_open_battery">Άνοιγμα ρυθμίσεων μπαταρίας</string>
+    <string name="bg_guide_status_ok">Η βελτιστοποίηση μπαταρίας είναι ανενεργή για το SecureVox.</string>
+    <string name="bg_guide_status_restricted">Η βελτιστοποίηση μπαταρίας είναι ενεργή. Η απομαγνητοφώνηση μπορεί να σταματήσει στο παρασκήνιο.</string>
+    <string name="bg_guide_fallback_toast">Βρείτε εδώ το SecureVox, μετά Μπαταρία και Αυτόματη εκκίνηση.</string>
+    <string name="bg_guide_open_failed">Το τηλέφωνο δεν άνοιξε τις ρυθμίσεις του. Μεταβείτε στις Ρυθμίσεις &gt; Εφαρμογές &gt; SecureVox.</string>
 </resources>
