@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Không thể chạy kiểm tra tốc độ ngay lúc này. Ứng dụng sẽ thử lại sau.</string>
     <string name="speed_test_saver">Chế độ tiết kiệm pin đang bật, nên kiểm tra tốc độ phải chờ.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Giữ cho chép lời tiếp tục chạy</string>
+    <string name="bg_guide_title">Giữ SecureVox hoạt động</string>
+    <string name="bg_guide_intro">Một số điện thoại dừng ứng dụng chạy nền, nên việc chép lời có thể dừng giữa chừng. Các cài đặt này giúp SecureVox làm xong:</string>
+    <string name="bg_guide_steps_xiaomi">1. Tự khởi động: bật cho SecureVox.\n2. Tiết kiệm pin: chọn Không hạn chế.</string>
+    <string name="bg_guide_steps_huawei">1. Khởi chạy ứng dụng: tắt Quản lý tự động cho SecureVox.\n2. Bật Tự khởi chạy và Chạy trong nền.</string>
+    <string name="bg_guide_steps_oppo">1. Tự khởi chạy: bật cho SecureVox.\n2. Pin: cho phép hoạt động nền.</string>
+    <string name="bg_guide_steps_vivo">1. Tự khởi động: bật cho SecureVox.\n2. Pin: cho phép dùng nhiều điện khi chạy nền.</string>
+    <string name="bg_guide_steps_samsung">1. Pin: chọn Không hạn chế.\n2. Kiểm tra SecureVox không nằm trong Ứng dụng ngủ hoặc Ứng dụng ngủ sâu.</string>
+    <string name="bg_guide_steps_other">Pin: chọn Không hạn chế cho SecureVox.</string>
+    <string name="bg_guide_open_autostart">Mở cài đặt tự khởi động</string>
+    <string name="bg_guide_open_battery">Mở cài đặt pin</string>
+    <string name="bg_guide_status_ok">Tối ưu hóa pin đang tắt cho SecureVox.</string>
+    <string name="bg_guide_status_restricted">Tối ưu hóa pin đang bật. Chép lời có thể dừng khi chạy nền.</string>
+    <string name="bg_guide_fallback_toast">Tìm SecureVox ở đây, rồi đến Pin và Tự khởi động.</string>
+    <string name="bg_guide_open_failed">Điện thoại không mở cài đặt. Vào Cài đặt &gt; Ứng dụng &gt; SecureVox.</string>
 </resources>

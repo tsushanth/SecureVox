@@ -1,0 +1,1 @@
+Copy transcript now applies your dictionary corrections and speaker labels, like the text export.

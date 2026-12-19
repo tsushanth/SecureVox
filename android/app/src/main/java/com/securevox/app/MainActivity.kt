@@ -50,6 +50,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         RatingKit.trackAppOpen(this)
+        // "What kept you away?" after 14+ days away (asked once, dismissible; never over the lock screen).
+        if (savedInstanceState == null) com.securevox.app.feedback.ExitFeedback.onColdStart(this)
 
         // The microphone permission is requested when the user taps Record (RecordingsScreen), with a reason.
 
@@ -90,7 +92,10 @@ class MainActivity : AppCompatActivity() {
                             LaunchedEffect(Unit) { promptUnlock() }
                             LockScreen(onUnlock = ::promptUnlock)
                         }
-                        else -> SecureVoxNavHost()
+                        else -> {
+                            SecureVoxNavHost()
+                            com.securevox.app.feedback.ExitFeedbackHost()
+                        }
                     }
                 }
             }
@@ -101,6 +106,16 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         IncomingActions.handle(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        com.securevox.app.feedback.ExitFeedback.onVisible(this, true)
+    }
+
+    override fun onPause() {
+        com.securevox.app.feedback.ExitFeedback.onVisible(this, false)
+        super.onPause()
     }
 
     override fun onStop() {

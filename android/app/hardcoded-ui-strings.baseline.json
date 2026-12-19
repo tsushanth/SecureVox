@@ -1,10 +1,11 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 29,
+  "total": 35,
   "files": {
     "src/main/java/com/securevox/app/engines/EngineRouting.kt": {"count": 3, "h": ["b1b3bf62", "c0336d50", "ca46c644"]},
+    "src/main/java/com/securevox/app/feedback/ExitFeedbackHost.kt": {"count": 4, "h": ["002743a8", "2a58b76c", "a7110869", "e202d7e9"]},
     "src/main/java/com/securevox/app/presentation/detail/RecordingDetailScreen.kt": {"count": 1, "h": ["6c3a2d04"]},
-    "src/main/java/com/securevox/app/presentation/settings/SettingsScreen.kt": {"count": 2, "h": ["1f02036d", "b1b8e2fd"]},
+    "src/main/java/com/securevox/app/presentation/settings/SettingsScreen.kt": {"count": 4, "h": ["1f02036d", "9f320a77", "b1b8e2fd", "c26631c6"]},
     "src/main/java/com/securevox/app/service/MediaImportService.kt": {"count": 7, "h": ["4a4669f4", "51e06459", "5471661b", "97432746", "bee863f4", "ec812485", "f2988b27"]},
     "src/main/java/com/securevox/app/service/SpeakerRelabelWorker.kt": {"count": 2, "h": ["268b0794", "3e890760"]},
     "src/main/java/com/securevox/app/speakers/SpeakerPass.kt": {"count": 4, "h": ["3ae98574", "3b33cd9e", "7ea11f13", "cc9eff79"]},

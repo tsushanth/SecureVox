@@ -446,4 +446,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">当前无法运行速度测试，稍后会重试。</string>
     <string name="speed_test_saver">省电模式已开启，速度测试正在等待。</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">让转写持续运行</string>
+    <string name="bg_guide_title">让 SecureVox 保持运行</string>
+    <string name="bg_guide_intro">有些手机会停止后台应用，转写可能中途停止。以下设置能让 SecureVox 完成转写：</string>
+    <string name="bg_guide_steps_xiaomi">1. 自启动：为 SecureVox 开启。\n2. 省电策略：选择无限制。</string>
+    <string name="bg_guide_steps_huawei">1. 应用启动管理：为 SecureVox 关闭自动管理。\n2. 开启允许自启动和允许后台活动。</string>
+    <string name="bg_guide_steps_oppo">1. 自启动：为 SecureVox 开启。\n2. 电池：允许后台活动。</string>
+    <string name="bg_guide_steps_vivo">1. 自启动：为 SecureVox 开启。\n2. 电池：允许后台高耗电。</string>
+    <string name="bg_guide_steps_samsung">1. 电池：选择不受限制。\n2. 确认 SecureVox 不在休眠应用或深度休眠应用中。</string>
+    <string name="bg_guide_steps_other">电池：为 SecureVox 选择不受限制。</string>
+    <string name="bg_guide_open_autostart">打开自启动设置</string>
+    <string name="bg_guide_open_battery">打开电池设置</string>
+    <string name="bg_guide_status_ok">SecureVox 的电池优化已关闭。</string>
+    <string name="bg_guide_status_restricted">电池优化已开启，转写可能会在后台停止。</string>
+    <string name="bg_guide_fallback_toast">在这里找到 SecureVox，然后打开电池和自启动。</string>
+    <string name="bg_guide_open_failed">手机没有打开设置。请前往 设置 &gt; 应用 &gt; SecureVox。</string>
 </resources>

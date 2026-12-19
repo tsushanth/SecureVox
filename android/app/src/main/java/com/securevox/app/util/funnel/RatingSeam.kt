@@ -1,24 +1,14 @@
 package com.securevox.app.util.funnel
 
+import com.kreativekoala.ratingkit.RatingEvent
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
 /**
- * The seam between the rating prompt library and the ledger.
- *
- * The library ("RatingKit") is consumed by local path and its event listener (a single
- * `RatingKit.setEventListener`) is still an unmerged change, so this app does NOT depend on it. Instead the
- * ledger declares the library-neutral events below. When that listener ships, wire it in one place,
- * right after `RatingKit.init(...)` in SecureVoxApp.onCreate:
- *
- * ```
- * val seam = RatingFunnelAdapter(funnel(), System::currentTimeMillis, ZoneId.systemDefault())
- * RatingKit.setEventListener { e -> seam.onEvent(e.toFunnelEvent()) }   // map the library event to RatingFunnelEvent
- * ```
- *
- * The listener replaces any earlier one, so the app (not the library) owns composition. Keep the mapping
- * closed-set: unknown reasons go to [RatingReason.OTHER], never through as text.
+ * The seam between the rating prompt library ("RatingKit") and the ledger. SecureVoxApp.onCreate passes the library's
+ * events through [toFunnelEvent] into [RatingFunnelAdapter]. The listener replaces any earlier one, so the app (not the
+ * library) owns composition. The mapping is closed-set: unknown reasons go to [RatingReason.OTHER], never through as text.
  */
 sealed interface RatingFunnelEvent {
     data object Eligible : RatingFunnelEvent
@@ -52,4 +42,23 @@ class RatingFunnelAdapter(
                 funnel.step(Step.RATING_FLOW_RESULT, if (event.likelyShown) RatingShown.SHOWN else RatingShown.NOT_SHOWN)
         }
     }
+}
+
+/** The library event in the ledger's closed set; null for events the ledger does not count (a recorded moment). */
+fun RatingEvent.toFunnelEvent(): RatingFunnelEvent? = when (this) {
+    is RatingEvent.MomentRecorded -> null
+    is RatingEvent.Eligible -> RatingFunnelEvent.Eligible
+    is RatingEvent.Blocked -> RatingFunnelEvent.Blocked(
+        when (reason) {
+            RatingEvent.BlockReason.TOO_EARLY -> RatingReason.TOO_EARLY
+            RatingEvent.BlockReason.NOT_ENOUGH_MOMENTS -> RatingReason.TOO_FEW_MOMENTS
+            RatingEvent.BlockReason.MAX_ATTEMPTS -> RatingReason.ASK_LIMIT
+            RatingEvent.BlockReason.COOLDOWN, RatingEvent.BlockReason.RETRY_LATER -> RatingReason.TOO_SOON_AFTER_ASK
+            RatingEvent.BlockReason.RECENT_ERROR -> RatingReason.RECENT_ERROR
+            else -> RatingReason.OTHER
+        }
+    )
+    is RatingEvent.AskAttempted -> RatingFunnelEvent.AskAttempted
+    is RatingEvent.FlowRequestFailed -> RatingFunnelEvent.FlowRequestFailed
+    is RatingEvent.FlowResult -> RatingFunnelEvent.FlowResult(likelyShown)
 }

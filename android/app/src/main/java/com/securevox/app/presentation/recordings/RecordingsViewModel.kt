@@ -84,13 +84,12 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
 
     private val prefs = application.getSharedPreferences("securevox_prefs", Context.MODE_PRIVATE)
 
-    private val _triggerReview = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val triggerReview: SharedFlow<Unit> = _triggerReview.asSharedFlow()
+    // Grows when a transcription finishes, so the list can re-check for a waiting rating moment while it is on screen.
+    private val _finishedCount = MutableStateFlow(0)
+    val finishedCount: StateFlow<Int> = _finishedCount.asStateFlow()
 
     private suspend fun getSelectedLanguageCode(): String {
-        return dataStore.data.first()[keySelectedLanguage]
-            ?.let { WhisperLanguage.fromCode(it).code }
-            ?: WhisperLanguage.fromDeviceLocale().code
+        return com.securevox.app.whisper.TranscriptionLanguage.code(dataStore.data.first()[keySelectedLanguage])
     }
 
     /**
@@ -198,11 +197,7 @@ class RecordingsViewModel(application: Application) : AndroidViewModel(applicati
             allRecordings.collect { recordings ->
                 val completedCount = recordings.count { it.transcriptionStatus == TranscriptionStatus.COMPLETED }
                 val failedCount = recordings.count { it.transcriptionStatus == TranscriptionStatus.FAILED }
-                if (lastCompletedCount >= 0 && completedCount > lastCompletedCount) {
-                    // Magic moment: a transcription just finished. RatingKit decides whether to ask (several moments
-                    // and a few days of use first); the screen calls it once the finished transcript is on screen.
-                    _triggerReview.tryEmit(Unit)
-                }
+                if (completedCount > lastCompletedCount) _finishedCount.value = completedCount
                 if (lastFailedCount >= 0 && failedCount > lastFailedCount) {
                     com.kreativekoala.ratingkit.RatingKit.reportError() // stay quiet for a while after a failure
                 }

@@ -447,4 +447,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">La prueba de velocidad no se pudo ejecutar en este momento. Se volverá a intentar más adelante.</string>
     <string name="speed_test_saver">El ahorro de batería está activado, así que la prueba de velocidad está en espera.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Mantener la transcripción en marcha</string>
+    <string name="bg_guide_title">Mantener SecureVox funcionando</string>
+    <string name="bg_guide_intro">Algunos teléfonos detienen las apps en segundo plano, y una transcripción puede quedarse a medias. Con estos ajustes SecureVox puede terminar:</string>
+    <string name="bg_guide_steps_xiaomi">1. Inicio automático: actívalo para SecureVox.\n2. Ahorro de batería: elige Sin restricciones.</string>
+    <string name="bg_guide_steps_huawei">1. Inicio de apps: desactiva Gestionar automáticamente para SecureVox.\n2. Activa Inicio automático y Ejecutar en segundo plano.</string>
+    <string name="bg_guide_steps_oppo">1. Inicio automático: actívalo para SecureVox.\n2. Batería: permite la actividad en segundo plano.</string>
+    <string name="bg_guide_steps_vivo">1. Inicio automático: actívalo para SecureVox.\n2. Batería: permite un consumo alto en segundo plano.</string>
+    <string name="bg_guide_steps_samsung">1. Batería: elige Sin restricciones.\n2. Comprueba que SecureVox no esté en Aplicaciones inactivas ni en Aplicaciones en suspensión profunda.</string>
+    <string name="bg_guide_steps_other">Batería: elige Sin restricciones para SecureVox.</string>
+    <string name="bg_guide_open_autostart">Abrir ajustes de inicio automático</string>
+    <string name="bg_guide_open_battery">Abrir ajustes de batería</string>
+    <string name="bg_guide_status_ok">La optimización de batería está desactivada para SecureVox.</string>
+    <string name="bg_guide_status_restricted">La optimización de batería está activada. La transcripción puede detenerse en segundo plano.</string>
+    <string name="bg_guide_fallback_toast">Busca SecureVox aquí y luego Batería e Inicio automático.</string>
+    <string name="bg_guide_open_failed">El teléfono no abrió sus ajustes. Ve a Ajustes &gt; Aplicaciones &gt; SecureVox.</string>
 </resources>

@@ -57,6 +57,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import com.securevox.app.data.model.TranscriptionStatus
+import com.securevox.app.presentation.components.AskForRatingWhenSettled
 import com.securevox.app.service.ExportFormat
 import com.securevox.app.data.RecordingSearch
 import com.securevox.app.notify.TranscriptNotifier
@@ -119,6 +120,13 @@ fun RecordingDetailScreen(
         if (finishedTranscriptShown) funnel().step(Step.TRANSCRIPT_VIEWED)
     }
 
+    // The rating ask: the finished transcript is on screen and nothing is playing or covering it.
+    AskForRatingWhenSettled(
+        successes = if (finishedTranscriptShown) 1 else 0,
+        ready = finishedTranscriptShown && !isPlaying && !showReadAloud && !showMenu && !showExportMenu &&
+            !showRetranscribeDialog && !showDeleteDialog && !showRenameDialog && !showSpeakerDialog,
+    )
+
     // Auto-scroll to active segment
     LaunchedEffect(activeSegment) {
         activeSegment?.let { segment ->
@@ -157,7 +165,7 @@ fun RecordingDetailScreen(
                             onClick = {
                                 showMenu = false
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                val clip = ClipData.newPlainText("Transcript", viewModel.getFullTranscript())
+                                val clip = ClipData.newPlainText("Transcript", viewModel.getTranscriptForCopy())
                                 clipboard.setPrimaryClip(clip)
                                 funnel().step(Step.VALUE_ACTION, ValueKind.COPY)
                                 Toast.makeText(context, context.getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()

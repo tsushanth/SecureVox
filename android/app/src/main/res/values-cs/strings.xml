@@ -425,4 +425,20 @@
     <!-- Speed test messages. Machine-written; needs native review. -->
     <string name="speed_test_failed">Test rychlosti se teď nepodařilo spustit. Zkusí to znovu později.</string>
     <string name="speed_test_saver">Je zapnutý spořič baterie, takže test rychlosti čeká.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Nechat přepis běžet</string>
+    <string name="bg_guide_title">Udržet SecureVox v chodu</string>
+    <string name="bg_guide_intro">Některé telefony zastavují aplikace na pozadí, takže se přepis může zastavit v půlce. Tato nastavení nechají SecureVox dokončit práci:</string>
+    <string name="bg_guide_steps_xiaomi">1. Automatické spouštění: zapněte pro SecureVox.\n2. Spořič baterie: zvolte Bez omezení.</string>
+    <string name="bg_guide_steps_huawei">1. Spouštění aplikací: vypněte Spravovat automaticky pro SecureVox.\n2. Zapněte Automatické spuštění a Běh na pozadí.</string>
+    <string name="bg_guide_steps_oppo">1. Automatické spouštění: zapněte pro SecureVox.\n2. Baterie: povolte činnost na pozadí.</string>
+    <string name="bg_guide_steps_vivo">1. Automatické spouštění: zapněte pro SecureVox.\n2. Baterie: povolte vysokou spotřebu na pozadí.</string>
+    <string name="bg_guide_steps_samsung">1. Baterie: zvolte Bez omezení.\n2. Zkontrolujte, že SecureVox není v Uspaných ani Hluboce uspaných aplikacích.</string>
+    <string name="bg_guide_steps_other">Baterie: zvolte Bez omezení pro SecureVox.</string>
+    <string name="bg_guide_open_autostart">Otevřít automatické spouštění</string>
+    <string name="bg_guide_open_battery">Otevřít nastavení baterie</string>
+    <string name="bg_guide_status_ok">Optimalizace baterie je pro SecureVox vypnutá.</string>
+    <string name="bg_guide_status_restricted">Optimalizace baterie je zapnutá. Přepis se na pozadí může zastavit.</string>
+    <string name="bg_guide_fallback_toast">Najděte zde SecureVox, pak Baterie a Automatické spouštění.</string>
+    <string name="bg_guide_open_failed">Telefon neotevřel nastavení. Přejděte do Nastavení &gt; Aplikace &gt; SecureVox.</string>
 </resources>

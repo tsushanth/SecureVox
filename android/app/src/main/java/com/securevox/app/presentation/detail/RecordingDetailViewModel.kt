@@ -31,7 +31,7 @@ import com.securevox.app.util.funnel.ValueKind
 import com.securevox.app.util.funnel.FunnelHooks
 import com.securevox.app.util.funnel.funnel
 import com.securevox.app.whisper.WhisperModel
-import com.securevox.app.whisper.WhisperLanguage
+import com.securevox.app.whisper.TranscriptionLanguage
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.securevox.app.presentation.settings.dataStore
 import kotlinx.coroutines.flow.*
@@ -247,13 +247,11 @@ class RecordingDetailViewModel(
      * Re-run transcription with a specific model.
      * Clears existing segments so the UI reflects fresh results.
      *
-     * Uses the user's *currently selected* language preference (Settings), not the
-     * recording's saved `language` field. Previously this passed `rec.language`, which
-     * is stale the moment the user changes their language selection and doesn't
-     * override it back to their new choice - and if `rec.language` was ever null,
-     * TranscriptionWorker's `?: "en"` default silently forced English regardless of
-     * what the user had picked. Confirmed via a real user report: switching from
-     * Tiny to Base/Small flipped Japanese transcripts to English with no way back.
+     * Uses the same language rule as the first transcription ([TranscriptionLanguage]): the
+     * user's saved choice, Auto-detect included, else the device / app language. It used to
+     * fall back to `rec.language` when nothing (or Auto-detect) was chosen; that field is never
+     * written and is always "en", so a German recording re-transcribed with Base or Small
+     * came out in English.
      */
     fun retryTranscription(model: WhisperModel) {
         viewModelScope.launch {
@@ -261,11 +259,9 @@ class RecordingDetailViewModel(
             repository.updateTranscriptionStatus(rec.id, com.securevox.app.data.model.TranscriptionStatus.PENDING, 0)
             repository.deleteSegmentsForRecording(rec.id)
             val selectedLanguageKey = stringPreferencesKey("selected_language")
-            val currentLanguageCode = getApplication<Application>().dataStore.data.first()[selectedLanguageKey]
-                ?.let { WhisperLanguage.fromCode(it) }
-                ?.takeIf { it != WhisperLanguage.AUTO }
-                ?.code
-                ?: rec.language
+            val currentLanguageCode = TranscriptionLanguage.code(
+                getApplication<Application>().dataStore.data.first()[selectedLanguageKey]
+            )
             com.securevox.app.speed.TranscriptionScheduler.enqueue(
                 getApplication(), rec.id, model.fileName, currentLanguageCode, Trigger.RETRANSCRIBE.code
             )
@@ -291,11 +287,24 @@ class RecordingDetailViewModel(
         return com.securevox.app.whisper.joinWords(segments.value.map { it.text })
     }
 
+    /**
+     * What Copy transcript puts on the clipboard: the same text as the TXT export
+     * (dictionary corrections, "Speaker N:" lines) when speakers are labelled,
+     * otherwise one corrected paragraph as before.
+     */
+    fun getTranscriptForCopy(): String {
+        val segs = segments.value
+        val corrector = dictionaryCorrector
+        return if (segs.any { it.speaker >= 0 }) exportService.generateContent(segs, ExportFormat.TXT, corrector)
+        else com.securevox.app.whisper.joinWords(segs.map { corrector.correct(it.text) })
+    }
+
     fun exportTranscript(format: ExportFormat): Intent? {
         val rec = recording.value ?: return null
         val segs = segments.value
         if (segs.isEmpty()) return null
-        val intent = exportService.exportToFile(segs, format, rec.title, dictionaryCorrector)
+        val meta = com.securevox.app.service.RecordingMeta(rec.title, rec.createdAt, rec.duration)
+        val intent = exportService.exportToFile(segs, format, rec.title, dictionaryCorrector, meta)
         if (intent != null) FunnelHooks.valueKindForExport(format.extension)?.let { funnel().step(Step.VALUE_ACTION, it) }
         return intent
     }

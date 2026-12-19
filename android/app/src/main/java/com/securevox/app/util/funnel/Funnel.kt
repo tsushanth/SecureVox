@@ -45,8 +45,7 @@ enum class Step(val code: String, val plain: String) {
     MODE_SWITCHED("mode_switched", "A note could not keep up with the audio and now pauses when the battery is low"),
     REPORT_PROBLEM_OPENED("report_problem_opened", "Report a Problem opened"),
 
-    // Rating seam: declared so the ledger and the summary know them; fed only once the app adapts RatingKit's
-    // listener to [RatingFunnelEvent] (see RatingSeam.kt). Nothing in this app emits them yet.
+    // Rating seam: fed from RatingKit's listener through RatingFunnelAdapter (see RatingSeam.kt).
     RATING_ELIGIBLE("rating_eligible", "Rating prompt became eligible"),
     RATING_BLOCKED("rating_blocked", "Rating prompt held back"),
     RATING_ASK("rating_ask", "Rating prompt requested"),

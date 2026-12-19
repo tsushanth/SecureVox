@@ -14,8 +14,12 @@ import com.securevox.app.util.FailureReporter
 enum class ExportFormat(val extension: String, val mimeType: String, @androidx.annotation.StringRes val labelRes: Int) {
     TXT("txt", "text/plain", com.securevox.app.R.string.export_format_txt),
     SRT("srt", "application/x-subrip", com.securevox.app.R.string.export_format_srt),
-    VTT("vtt", "text/vtt", com.securevox.app.R.string.export_format_vtt)
+    VTT("vtt", "text/vtt", com.securevox.app.R.string.export_format_vtt),
+    MD("md", "text/markdown", com.securevox.app.R.string.export_format_md)
 }
+
+/** Recording details written as the header of a Markdown export. */
+data class RecordingMeta(val title: String, val createdAt: Long, val durationMs: Long)
 
 /**
  * Service for exporting transcripts to various formats.
@@ -40,12 +44,14 @@ class ExportService(private val context: Context) {
     fun generateContent(
         segments: List<TranscriptSegment>,
         format: ExportFormat,
-        corrector: com.securevox.app.data.DictionaryCorrector = com.securevox.app.data.DictionaryCorrector.EMPTY
+        corrector: com.securevox.app.data.DictionaryCorrector = com.securevox.app.data.DictionaryCorrector.EMPTY,
+        header: RecordingMeta? = null
     ): String {
         return when (format) {
             ExportFormat.TXT -> generateTxt(segments, corrector)
             ExportFormat.SRT -> generateSrt(segments, corrector)
             ExportFormat.VTT -> generateVtt(segments, corrector)
+            ExportFormat.MD -> generateMarkdown(segments, corrector, header)
         }
     }
 
@@ -56,10 +62,11 @@ class ExportService(private val context: Context) {
         segments: List<TranscriptSegment>,
         format: ExportFormat,
         fileName: String,
-        corrector: com.securevox.app.data.DictionaryCorrector = com.securevox.app.data.DictionaryCorrector.EMPTY
+        corrector: com.securevox.app.data.DictionaryCorrector = com.securevox.app.data.DictionaryCorrector.EMPTY,
+        header: RecordingMeta? = null
     ): Intent? {
         try {
-            val content = generateContent(segments, format, corrector)
+            val content = generateContent(segments, format, corrector, header)
             val sanitizedFileName = sanitizeFileName(fileName)
             val file = createExportFile(sanitizedFileName, format.extension)
 
@@ -134,6 +141,41 @@ class ExportService(private val context: Context) {
             "$startTime --> $endTime\n${labelled(segment, corrector)}"
         }
         return header + body
+    }
+
+    /**
+     * Generate Markdown: "# Title", a date and duration line, then one paragraph per segment
+     * with a bold "**Speaker N:**" prefix when the transcript has speaker labels.
+     */
+    private fun generateMarkdown(
+        segments: List<TranscriptSegment>,
+        corrector: com.securevox.app.data.DictionaryCorrector,
+        header: RecordingMeta?
+    ): String {
+        val head = header?.let {
+            val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+                .format(java.util.Date(it.createdAt))
+            "# ${escapeMarkdown(it.title)}\n\n$date · ${formatDuration(it.durationMs)}\n\n"
+        } ?: ""
+        val body = segments.joinToString("\n\n") { segment ->
+            val text = corrector.correct(segment.text)
+            if (segment.speaker >= 0) "**${context.getString(com.securevox.app.R.string.speaker_n, segment.speaker + 1)}:** $text" else text
+        }
+        return head + body + "\n"
+    }
+
+    /** Backslash-escapes characters that would change how the title renders inside the heading. */
+    private fun escapeMarkdown(text: String): String =
+        text.replace(Regex("""[\\`*_\[\]#<>|]"""), """\\$0""").replace('\n', ' ')
+
+    /** "m:ss", or "h:mm:ss" from one hour up. */
+    private fun formatDuration(millis: Long): String {
+        val total = millis / 1000
+        val h = total / 3600
+        val m = (total / 60) % 60
+        val s = total % 60
+        return if (h > 0) String.format(java.util.Locale.ROOT, "%d:%02d:%02d", h, m, s)
+        else String.format(java.util.Locale.ROOT, "%d:%02d", m, s)
     }
 
     /**

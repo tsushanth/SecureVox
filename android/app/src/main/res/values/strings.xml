@@ -352,6 +352,7 @@
     <string name="export_format_txt">Plain text (.txt)</string>
     <string name="export_format_srt">SubRip subtitles (.srt)</string>
     <string name="export_format_vtt">WebVTT subtitles (.vtt)</string>
+    <string name="export_format_md" translatable="false">Markdown (.md)</string>
     <string name="language_auto_detect">Auto-detect</string>
     <string name="language_hinglish">Hinglish (Hindi in Roman letters)</string>
     <string name="setup_language_title">Language you will speak</string>
@@ -455,4 +456,20 @@
     <!-- Speed test messages. -->
     <string name="speed_test_failed">The speed test could not run just now. It will try again later.</string>
     <string name="speed_test_saver">Battery saver is on, so the speed test is waiting.</string>
+    <!-- Background guide: Autostart and battery settings so transcription is not stopped (OEM battery savers). -->
+    <string name="bg_guide_settings_title">Keep transcription running</string>
+    <string name="bg_guide_title">Keep SecureVox working</string>
+    <string name="bg_guide_intro">Some phones stop apps in the background, which can stop a transcription partway. These settings let SecureVox finish:</string>
+    <string name="bg_guide_steps_xiaomi">1. Autostart: turn it on for SecureVox.\n2. Battery saver: choose No restrictions.</string>
+    <string name="bg_guide_steps_huawei">1. App launch: turn off Manage automatically for SecureVox.\n2. Turn on Auto-launch and Run in background.</string>
+    <string name="bg_guide_steps_oppo">1. Auto launch: turn it on for SecureVox.\n2. Battery: allow background activity.</string>
+    <string name="bg_guide_steps_vivo">1. Autostart: turn it on for SecureVox.\n2. Battery: allow high background power use.</string>
+    <string name="bg_guide_steps_samsung">1. Battery: choose Unrestricted.\n2. Check that SecureVox is not in Sleeping apps or Deep sleeping apps.</string>
+    <string name="bg_guide_steps_other">Battery: choose Unrestricted for SecureVox.</string>
+    <string name="bg_guide_open_autostart">Open Autostart settings</string>
+    <string name="bg_guide_open_battery">Open battery settings</string>
+    <string name="bg_guide_status_ok">Battery optimization is off for SecureVox.</string>
+    <string name="bg_guide_status_restricted">Battery optimization is on. Transcription can stop in the background.</string>
+    <string name="bg_guide_fallback_toast">Find SecureVox here, then Battery and Autostart.</string>
+    <string name="bg_guide_open_failed">This phone did not open its settings. Go to Settings &gt; Apps &gt; SecureVox.</string>
 </resources>

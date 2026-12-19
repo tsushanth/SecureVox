@@ -41,8 +41,11 @@ android {
         applicationId = "com.securevox.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 43
-        versionName = "1.6.1"
+        versionCode = 51
+        versionName = "1.7.6"
+        // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
+        // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SECUREVOX -a app-lifecycle -w)"
+        buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -155,10 +158,23 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric (tests only): real SQLite for the job table, its race guards and the Room migration.
         unitTests.isIncludeAndroidResources = true
+        // Lets the JVM schema-safety test (RoomSafetyNetTest) find app/schemas and the frozen baselines.
+        unitTests.all { it.systemProperty("securevox.projectDir", projectDir.path) }
     }
+
+    // Room schema JSON (committed in app/schemas) is also served to instrumented migration tests as assets.
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
+}
+
+// Export Room schemas into the repo so every released version has a committed JSON baseline
+// (needed by MigrationTestHelper and by the JVM guard in RoomSafetyNetTest). See docs/room-migrations.md.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
+    // UserSignalKit: the exit and check-in questions (feedback/ExitFeedback.kt)
+    implementation(project(":usersignal"))
     // Core Android
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
@@ -211,10 +227,19 @@ dependencies {
     testImplementation("androidx.test:core:1.6.1")
     // Real SQLite on the JVM, to reproduce the segment foreign-key failure (RecordingGoneTest).
     testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2023.10.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+// A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.
+val exitFeedbackKeyForRelease = (project.findProperty("exitFeedbackKey") as String?).orEmpty()
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    doFirst {
+        if (exitFeedbackKeyForRelease.isBlank()) throw GradleException("exitFeedbackKey is not set (Keychain LIFECYCLE_KEY_SECUREVOX, account app-lifecycle)")
+    }
 }
