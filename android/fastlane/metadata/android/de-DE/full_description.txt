@@ -1,4 +1,4 @@
-SecureVox nimmt Ihre Stimme auf und wandelt sie auf dem Smartphone in Text um. Die Transkription läuft direkt auf dem Gerät. SecureVox lädt Ihre Aufnahmen und Transkripte nicht hoch. Es gibt kein Konto und keine Werbung. Optionale anonyme Absturzberichte (App-Version, Handymodell, Fehlertyp; niemals Audio oder Text) sind aus, solange Sie sie nicht in den Einstellungen einschalten.
+SecureVox nimmt Ihre Stimme auf und wandelt sie per Offline-Transkription auf dem Smartphone in Text um. Die Transkription läuft direkt auf dem Gerät. SecureVox lädt Ihre Aufnahmen und Transkripte nicht hoch. Es gibt kein Konto und keine Werbung. Optionale anonyme Absturzberichte (App-Version, Handymodell, Fehlertyp; niemals Audio oder Text) sind aus, solange Sie sie nicht in den Einstellungen einschalten.
 
 VOR DEM KAUF: DIE EINRICHTUNG BRAUCHT EINMAL INTERNET
 
@@ -8,12 +8,12 @@ Bessere Modelle sind optionale Downloads in der App: Base (ca. 148 MB) und Small
 
 SPRACHEN: SEIEN WIR REALISTISCH
 
-Die App bietet 14 Sprachen plus automatische Erkennung. Wir haben die Genauigkeit an klar gesprochenen Lesetexten gemessen; verrauschte Aufnahmen aus dem Alltag schneiden schlechter ab als diese Ergebnisse.
+Die App transkribiert 32 Sprachen, dazu Hinglish (Hindi in lateinischer Schrift) und automatische Erkennung, und startet in der Sprache Ihres Handys, wenn möglich. Die Bewertungen stammen aus Tests mit klar gesprochenen Lesetexten (eigene Tests für 14 Sprachen, veröffentlichte Whisper-Ergebnisse für die übrigen); verrauschte Aufnahmen aus dem Alltag schneiden schlechter ab.
 - Gut mit dem Standardmodell Tiny: nur Englisch.
 - Gut mit Base (148 MB): Englisch, Spanisch, Koreanisch.
 - Gut mit Small (488 MB): Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Russisch, Japanisch, Koreanisch.
-- Eingeschränkte Genauigkeit selbst mit Small: Niederländisch, Polnisch, Chinesisch (oft in traditionellen Schriftzeichen), Arabisch.
-- Hindi ist experimentell. Es ist mit jedem Modell schlecht, das Ergebnis ist bestenfalls ein grober Entwurf.
+- Eingeschränkte Genauigkeit selbst mit Small: Niederländisch, Polnisch, Chinesisch (oft in traditionellen Schriftzeichen), Arabisch, Indonesisch, Malaiisch, Thailändisch, Türkisch, Vietnamesisch, Filipino, Ukrainisch, Finnisch, Rumänisch, Schwedisch.
+- Mit jedem Modell schlecht, bestenfalls ein grober Entwurf: Hindi, Urdu, Bengalisch, Tamil, Telugu, Marathi, Tschechisch, Griechisch, Ungarisch. Hinglish ist mit Base oder Small eingeschränkt genau und mit Tiny schlecht.
 Wenn Sie hauptsächlich in einer anderen Sprache als Englisch aufnehmen, sollten Sie Small herunterladen. Es ist langsamer und braucht mehr Arbeitsspeicher; die App warnt Sie, wenn Ihrem Handy der Speicher knapp wird.
 
 WAS SIE TUN KÖNNEN

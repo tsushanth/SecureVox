@@ -1,0 +1,47 @@
+O SecureVox grava a sua voz e converte-a em texto no seu telemóvel. A transcrição é feita no próprio dispositivo. O SecureVox não carrega os seus áudios nem as suas transcrições. Não há conta nem anúncios. Os relatórios de falhas anónimos e opcionais (versão da aplicação, modelo do telemóvel, tipo de erro; nunca áudio ou texto) estão desativados, a menos que os ative nas Definições.
+
+ANTES DE COMPRAR: A CONFIGURAÇÃO PRECISA DE INTERNET UMA VEZ
+
+O modelo de transcrição não está incluído na aplicação. Na primeira vez que abrir o SecureVox, este transfere o modelo predefinido, Tiny (cerca de 78 MB), de um site público de alojamento de modelos. Não consegue gravar nem transcrever até a transferência terminar. Depois disso, a gravação e a transcrição funcionam sem ligação.
+
+Os modelos melhores são transferências opcionais dentro da aplicação: Base (cerca de 148 MB) e Small (cerca de 488 MB). As etiquetas de intervenientes, se as ativar, exigem mais uma transferência de cerca de 46 MB.
+
+IDIOMAS: SEJAMOS REALISTAS
+
+A aplicação transcreve 32 idiomas, mais Hinglish (hindi em letras latinas) e deteção automática, e arranca no idioma do seu telemóvel quando possível. As classificações vêm de testes com fala lida e limpa (testes nossos para 14 idiomas, resultados do Whisper publicados para os restantes), por isso as gravações reais com ruído terão resultados piores.
+- Bom com o modelo predefinido Tiny: apenas inglês.
+- Bom com o Base (148 MB): inglês, espanhol, coreano.
+- Bom com o Small (488 MB): inglês, espanhol, francês, alemão, italiano, português, russo, japonês, coreano.
+- Precisão reduzida mesmo com o Small: neerlandês, polaco, chinês (muitas vezes escrito em caracteres tradicionais), árabe, indonésio, malaio, tailandês, turco, vietnamita, filipino, ucraniano, finlandês, romeno, sueco.
+- Fraco em todos os modelos, no máximo um rascunho aproximado: hindi, urdu, bengali, tâmil, telugu, marata, checo, grego, húngaro. O Hinglish é razoável com o Base ou o Small e fraco com o Tiny.
+Se grava sobretudo num idioma que não seja o inglês, conte ter de transferir o Small. É mais lento e precisa de mais memória; a aplicação avisa se o seu telemóvel tiver pouca memória.
+
+O QUE PODE FAZER
+
+- Gravar, com legendas em direto opcionais enquanto fala (uma pré-visualização aproximada; a transcrição guardada é gerada quando para).
+- Tocar numa palavra da transcrição para ir até esse ponto do áudio.
+- Etiquetas de intervenientes opcionais (Interveniente 1, Interveniente 2) para gravações até 30 minutos. São aproximadas.
+- Importar ficheiros de áudio ou vídeo, ou partilhá-los com o SecureVox a partir de outras aplicações.
+- Receber uma notificação quando a transcrição estiver pronta. Mudar o nome das gravações e pesquisar dentro das transcrições.
+- Exportar transcrições em TXT, SRT ou VTT, ou exportar o áudio.
+- Transcrever de novo uma gravação com outro modelo.
+- Favoritos, bloqueio da aplicação opcional, mosaico das Definições rápidas, velocidade de reprodução de 0,5x a 2x, temas claro e escuro.
+- Ler uma transcrição em voz alta com uma voz offline instalada no seu telemóvel.
+
+O QUE O SECUREVOX NÃO FAZ
+
+- Sem resumos, notas de IA nem listas de tarefas.
+- Sem tradução.
+- Sem sincronização na nuvem e sem conta.
+- Sem garantia de precisão: confirme tudo o que for importante.
+
+BOM SABER
+
+- A interface da aplicação está disponível em inglês e noutros 26 idiomas (o português é o do Brasil).
+- Requer Android 8.0 ou superior e autorização de acesso ao microfone.
+- Os modelos maiores são mais lentos e precisam de mais armazenamento e memória.
+- As gravações longas são transcritas em segundo plano, com uma notificação, e podem demorar algum tempo.
+
+COMPRA ÚNICA
+
+Aplicação paga. Sem subscrição, sem anúncios, sem compras na aplicação.

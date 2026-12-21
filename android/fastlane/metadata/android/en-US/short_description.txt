@@ -1,1 +1,1 @@
-Offline voice recorder and transcriber. One-time model download (about 78 MB).
+Private voice-to-text that runs on your phone. No account, no cloud, no ads.

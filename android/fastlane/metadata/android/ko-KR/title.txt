@@ -1,1 +1,1 @@
-SecureVox
+SecureVox: 음성 녹음기

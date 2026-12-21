@@ -1,0 +1,47 @@
+SecureVox nahrává váš hlas a přepisuje ho na text přímo v telefonu. Přepis probíhá v zařízení. SecureVox nenahrává vaše zvukové záznamy ani přepisy na internet. Žádný účet, žádné reklamy. Volitelné anonymní zprávy o chybách (verze aplikace, model telefonu, typ chyby; nikdy zvuk ani text) jsou vypnuté, dokud je nezapnete v Nastavení.
+
+PŘED KOUPÍ: K NASTAVENÍ JE JEDNOU POTŘEBA INTERNET
+
+Model pro přepis není součástí aplikace. Při prvním otevření SecureVox stáhne výchozí model Tiny (asi 78 MB) z veřejného webu pro hostování modelů. Dokud se stahování nedokončí, nelze nahrávat ani přepisovat. Poté funguje nahrávání i přepis bez připojení.
+
+Lepší modely lze volitelně stáhnout přímo v aplikaci: Base (asi 148 MB) a Small (asi 488 MB). Popisky mluvčích, pokud je zapnete, vyžadují ještě jedno stažení asi 46 MB.
+
+JAZYKY: BEZ PŘIKRAŠLOVÁNÍ
+
+Aplikace přepisuje 32 jazyků, navíc Hinglish (hindštinu latinkou) a automatické rozpoznání, a pokud to jde, spustí se v jazyce vašeho telefonu. Hodnocení vychází z testů na čistě čtené řeči (vlastní u 14 jazyků, zveřejněné výsledky Whisper u ostatních), takže u hlučných reálných nahrávek budou výsledky horší.
+- Dobré s výchozím modelem Tiny: pouze angličtina.
+- Dobré s modelem Base (148 MB): angličtina, španělština, korejština.
+- Dobré s modelem Small (488 MB): angličtina, španělština, francouzština, němčina, italština, portugalština, ruština, japonština, korejština.
+- Nižší přesnost i se Small: nizozemština, polština, čínština (často zapsaná tradičními znaky), arabština, indonéština, malajština, thajština, turečtina, vietnamština, filipínština, ukrajinština, finština, rumunština, švédština.
+- Slabé na všech modelech, nanejvýš hrubý koncept: hindština, urdština, bengálština, tamilština, telugština, maráthština, čeština, řečtina, maďarština. Hinglish má nižší přesnost s modelem Base nebo Small a slabou s modelem Tiny.
+Pokud nahráváte hlavně v jiném jazyce než v angličtině, počítejte se stažením modelu Small. Je pomalejší a potřebuje více paměti; aplikace vás upozorní, pokud má telefon paměti málo.
+
+CO MŮŽETE DĚLAT
+
+- Nahrávat s volitelnými živými titulky během mluvení (hrubý náhled; uložený přepis vznikne po zastavení).
+- Klepnout na slovo v přepisu a skočit na dané místo ve zvuku.
+- Volitelné popisky mluvčích (Mluvčí 1, Mluvčí 2) u nahrávek do 30 minut. Jsou přibližné.
+- Importovat zvukové nebo video soubory, nebo je sdílet do SecureVox z jiných aplikací.
+- Dostat oznámení, když je přepis hotový. Přejmenovat nahrávky a vyhledávat v přepisech.
+- Exportovat přepisy jako TXT, SRT nebo VTT, nebo exportovat zvuk.
+- Znovu přepsat nahrávku jiným modelem.
+- Oblíbené, volitelný zámek aplikace, dlaždice v Rychlém nastavení, rychlost přehrávání od 0,5x do 2x, světlý a tmavý motiv.
+- Nechat přečíst přepis nahlas offline hlasem nainstalovaným v telefonu.
+
+CO SECUREVOX NEDĚLÁ
+
+- Žádná shrnutí, poznámky s AI ani seznamy úkolů.
+- Žádný překlad.
+- Žádná synchronizace do cloudu a žádný účet.
+- Žádná záruka přesnosti: důležité věci si ověřte.
+
+DOBRÉ VĚDĚT
+
+- Rozhraní aplikace je dostupné v angličtině a 26 dalších jazycích.
+- Vyžaduje Android 8.0 nebo novější a oprávnění k mikrofonu.
+- Větší modely jsou pomalejší a potřebují více úložiště a paměti.
+- Dlouhé nahrávky se přepisují na pozadí s oznámením a může to chvíli trvat.
+
+JEDNORÁZOVÝ NÁKUP
+
+Placená aplikace. Bez předplatného, bez reklam, bez nákupů v aplikaci.

@@ -1,0 +1,47 @@
+SecureVox sesinizi kaydeder ve telefonunuzda metne dönüştürür. Yazıya dökme işlemi cihazda çalışır. SecureVox ses kayıtlarınızı veya metinlerinizi yüklemez. Hesap yok, reklam yok. İsteğe bağlı anonim çökme raporları (uygulama sürümü, telefon modeli, hata türü; asla ses veya metin değil) Ayarlar'da açmadığınız sürece kapalıdır.
+
+SATIN ALMADAN ÖNCE: KURULUM İÇİN BİR KEZ İNTERNET GEREKİR
+
+Yazıya dökme modeli uygulamaya dahil değildir. SecureVox'u ilk açtığınızda varsayılan model Tiny (yakl. 78 MB), herkese açık bir model barındırma sitesinden indirilir. İndirme bitene kadar kayıt yapamaz veya yazıya dökemezsiniz. Sonrasında kayıt ve yazıya dökme bağlantısız çalışır.
+
+Daha iyi modeller uygulama içinde isteğe bağlı indirmelerdir: Base (yakl. 148 MB) ve Small (yakl. 488 MB). Konuşmacı etiketleri, açarsanız, yakl. 46 MB'lık bir indirme daha gerektirir.
+
+DİLLER: GERÇEKÇİ OLALIM
+
+Uygulama 32 dili yazıya döker, ayrıca Hinglish (Latin harfleriyle Hintçe) ve otomatik algılama sunar; mümkün olduğunda telefonunuzun diliyle başlar. Derecelendirmeler temiz, okunan konuşma üzerindeki testlerden gelir (14 dil için kendi testlerimiz, geri kalanlar için yayımlanmış Whisper sonuçları); bu yüzden gürültülü gerçek kayıtlar bu sonuçlardan daha kötü olur.
+- Varsayılan Tiny modeliyle iyi: yalnızca İngilizce.
+- Base (148 MB) ile iyi: İngilizce, İspanyolca, Korece.
+- Small (488 MB) ile iyi: İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Japonca, Korece.
+- Small ile bile düşük doğruluk: Felemenkçe, Lehçe, Çince (çoğunlukla geleneksel karakterlerle yazılır), Arapça, Endonezce, Malayca, Tayca, Türkçe, Vietnamca, Filipince, Ukraynaca, Fince, Romence, İsveççe.
+- Tüm modellerde zayıf, olsa olsa kaba bir taslak: Hintçe, Urduca, Bengalce, Tamilce, Teluguca, Marathice, Çekçe, Yunanca, Macarca. Hinglish, Base veya Small ile orta, Tiny ile zayıftır.
+Çoğunlukla İngilizce dışında bir dilde kayıt yapıyorsanız Small'u indirmeniz gerekebilir. Daha yavaştır ve daha fazla bellek ister; telefonunuzun belleği azsa uygulama sizi uyarır.
+
+NELER YAPABİLİRSİNİZ
+
+- Konuşurken isteğe bağlı canlı altyazıyla kayıt yapın (kaba bir önizleme; kaydedilen çeviri yazı durdurunca oluşturulur).
+- Çeviri yazıdaki bir kelimeye dokunup sesteki o noktaya atlayın.
+- 30 dakikaya kadar olan kayıtlar için isteğe bağlı konuşmacı etiketleri (Konuşmacı 1, Konuşmacı 2). Yaklaşık sonuçlardır.
+- Ses veya video dosyalarını içe aktarın ya da diğer uygulamalardan SecureVox'a paylaşın.
+- Çeviri yazı hazır olunca bildirim alın. Kayıtları yeniden adlandırın ve çeviri yazılarda arama yapın.
+- Çeviri yazıları TXT, SRT veya VTT olarak dışa aktarın ya da sesi dışa aktarın.
+- Bir kaydı farklı bir modelle yeniden yazıya dökün.
+- Favoriler, isteğe bağlı uygulama kilidi, Hızlı Ayarlar kutucuğu, 0,5x ile 2x arası oynatma hızı, açık ve koyu temalar.
+- Çeviri yazıyı telefonunuza yüklü çevrimdışı bir sesle sesli okutun.
+
+SECUREVOX NELER YAPMAZ
+
+- Özet, yapay zeka notu veya eylem maddesi yok.
+- Çeviri yok.
+- Bulut senkronizasyonu ve hesap yok.
+- Doğruluk garantisi yok: önemli olan her şeyi kontrol edin.
+
+BİLMENİZDE FAYDA VAR
+
+- Uygulama arayüzü İngilizce ve 26 başka dilde kullanılabilir.
+- Android 8.0 veya üzeri ve mikrofon izni gerekir.
+- Büyük modeller daha yavaştır ve daha fazla depolama ile bellek ister.
+- Uzun kayıtlar arka planda bildirimle yazıya dökülür ve biraz zaman alabilir.
+
+TEK SEFERLİK SATIN ALMA
+
+Ücretli uygulama. Abonelik yok, reklam yok, uygulama içi satın alma yok.

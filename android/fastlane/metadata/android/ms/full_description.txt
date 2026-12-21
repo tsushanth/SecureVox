@@ -1,0 +1,47 @@
+SecureVox merakam suara anda dan menukarnya menjadi teks pada telefon anda. Transkripsi berjalan pada peranti. SecureVox tidak memuat naik audio atau transkrip anda. Tiada akaun dan tiada iklan. Laporan ranap tanpa nama yang pilihan (versi apl, model telefon, jenis ralat; tidak sekali-kali audio atau teks) dimatikan melainkan anda menghidupkannya dalam Tetapan.
+
+SEBELUM MEMBELI: PENYEDIAAN MEMERLUKAN INTERNET SEKALI
+
+Model transkripsi tidak disertakan dalam apl. Kali pertama anda membuka SecureVox, apl memuat turun model lalai, Tiny (sekitar 78 MB), daripada tapak pengehosan model awam. Anda tidak boleh merakam atau membuat transkripsi sehingga muat turun selesai. Selepas itu, rakaman dan transkripsi berfungsi tanpa sambungan.
+
+Model yang lebih baik ialah muat turun pilihan dalam apl: Base (sekitar 148 MB) dan Small (sekitar 488 MB). Label penutur, jika anda menghidupkannya, memerlukan satu lagi muat turun sekitar 46 MB.
+
+BAHASA: BERSIKAP REALISTIK
+
+Apl ini menyalin 32 bahasa, serta Hinglish (Hindi dalam huruf Rumi) dan pengesanan automatik, dan bermula dengan bahasa telefon anda apabila boleh. Penilaian datang daripada ujian pada pertuturan bersih yang dibaca (ujian kami sendiri untuk 14 bahasa, hasil Whisper yang diterbitkan untuk yang lain), jadi rakaman dunia sebenar yang bising akan memberikan keputusan yang lebih teruk.
+- Baik dengan model lalai Tiny: Inggeris sahaja.
+- Baik dengan Base (148 MB): Inggeris, Sepanyol, Korea.
+- Baik dengan Small (488 MB): Inggeris, Sepanyol, Perancis, Jerman, Itali, Portugis, Rusia, Jepun, Korea.
+- Ketepatan berkurang walaupun dengan Small: Belanda, Poland, Cina (sering ditulis dalam aksara tradisional), Arab, Indonesia, Melayu, Thai, Turki, Vietnam, Filipina, Ukraine, Finland, Romania, Sweden.
+- Lemah pada semua model, paling baik sebagai draf kasar: Hindi, Urdu, Bengali, Tamil, Telugu, Marathi, Czech, Greek, Hungary. Hinglish sederhana dengan Base atau Small dan lemah dengan Tiny.
+Jika anda kebanyakannya merakam dalam bahasa selain Inggeris, jangkakan anda perlu memuat turun Small. Ia lebih perlahan dan memerlukan lebih banyak memori; apl memberi amaran jika memori telefon anda tidak mencukupi.
+
+APA YANG BOLEH ANDA LAKUKAN
+
+- Rakam dengan sari kata langsung pilihan semasa anda bercakap (pratonton kasar; transkrip yang disimpan dibuat apabila anda berhenti).
+- Ketik perkataan dalam transkrip untuk melompat ke titik itu dalam audio.
+- Label penutur pilihan (Penutur 1, Penutur 2) untuk rakaman sehingga 30 minit. Ia adalah anggaran.
+- Import fail audio atau video, atau kongsikannya ke SecureVox daripada apl lain.
+- Terima pemberitahuan apabila transkrip siap. Namakan semula rakaman dan cari dalam transkrip.
+- Eksport transkrip sebagai TXT, SRT atau VTT, atau eksport audio.
+- Transkripsi semula rakaman dengan model berbeza.
+- Kegemaran, kunci apl pilihan, jubin Tetapan Pantas, kelajuan main balik 0.5x hingga 2x, tema cerah dan gelap.
+- Bacakan transkrip dengan suara luar talian yang dipasang pada telefon anda.
+
+APA YANG SECUREVOX TIDAK LAKUKAN
+
+- Tiada ringkasan, nota AI atau item tindakan.
+- Tiada terjemahan.
+- Tiada segerak awan dan tiada akaun.
+- Tiada jaminan ketepatan: semak apa-apa yang penting.
+
+ELOK DIKETAHUI
+
+- Antara muka apl tersedia dalam bahasa Inggeris dan 26 bahasa lain.
+- Memerlukan Android 8.0 atau lebih baharu dan kebenaran mikrofon.
+- Model yang lebih besar lebih perlahan dan memerlukan lebih banyak storan dan memori.
+- Rakaman panjang ditranskripsi di latar belakang dengan pemberitahuan dan mungkin mengambil masa.
+
+PEMBELIAN SEKALI SAHAJA
+
+Apl berbayar. Tiada langganan, tiada iklan, tiada pembelian dalam apl.

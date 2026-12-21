@@ -8,12 +8,12 @@ Better models are optional downloads inside the app: Base (about 148 MB) and Sma
 
 LANGUAGES: BE REALISTIC
 
-The app offers 14 languages plus auto-detect. We measured accuracy on clean read speech, so noisy real-world recordings will do worse than these results.
+The app transcribes 32 languages, plus Hinglish (Hindi in Roman letters) and auto-detect, and starts in your phone's language when it can. Ratings come from tests on clean read speech (our own for 14 languages, published Whisper results for the rest), so noisy real-world recordings will do worse.
 - Good with the default Tiny model: English only.
 - Good with Base (148 MB): English, Spanish, Korean.
 - Good with Small (488 MB): English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean.
-- Reduced accuracy even with Small: Dutch, Polish, Chinese (often written in Traditional characters), Arabic.
-- Hindi is experimental. It is poor on every model, so treat the result as a rough draft at best.
+- Fair even with Small: Dutch, Polish, Chinese (often written in Traditional characters), Arabic, Indonesian, Malay, Thai, Turkish, Vietnamese, Filipino, Ukrainian, Finnish, Romanian, Swedish.
+- Poor on every model, a rough draft at best: Hindi, Urdu, Bengali, Tamil, Telugu, Marathi, Czech, Greek, Hungarian. Hinglish is fair with Base or Small and poor with Tiny.
 If you mainly record in a language other than English, expect to download Small. It is slower and needs more memory; the app warns you if your phone is short on memory.
 
 WHAT YOU CAN DO
@@ -23,7 +23,7 @@ WHAT YOU CAN DO
 - Optional speaker labels (Speaker 1, Speaker 2) for recordings up to 30 minutes. They are approximate.
 - Import audio or video files, or share them into SecureVox from other apps.
 - Get a notification when your transcript is ready. Rename recordings and search inside transcripts.
-- Export transcripts as TXT, SRT or VTT, or export the audio.
+- Export transcripts as TXT, Markdown, SRT or VTT, or export the audio.
 - Re-transcribe a recording with a different model.
 - Custom dictionary for names and special terms.
 - Favorites, optional app lock, Quick Settings tile, playback speed from 0.5x to 2x, light and dark themes.

@@ -1,0 +1,47 @@
+SecureVox neemt je stem op en zet die op je telefoon om in tekst. De transcriptie draait op het apparaat. SecureVox uploadt je audio of transcripties niet. Geen account en geen advertenties. Optionele anonieme crashrapporten (appversie, telefoonmodel, soort fout; nooit audio of tekst) staan uit, tenzij je ze inschakelt in Instellingen.
+
+VOOR JE KOOPT: VOOR DE INSTALLATIE IS EENMALIG INTERNET NODIG
+
+Het transcriptiemodel zit niet in de app. Bij het eerste openen van SecureVox wordt het standaardmodel Tiny (ca. 78 MB) gedownload van een openbare site voor modelhosting. Je kunt pas opnemen of transcriberen als die download klaar is. Daarna werken opnemen en transcriberen zonder verbinding.
+
+Betere modellen zijn optionele downloads in de app: Base (ca. 148 MB) en Small (ca. 488 MB). Sprekerlabels, als je ze inschakelt, vragen nog een download van ca. 46 MB.
+
+TALEN: WEES REALISTISCH
+
+De app transcribeert 32 talen, plus Hinglish (Hindi in Latijnse letters) en automatische herkenning, en start in de taal van je telefoon als dat kan. De beoordelingen komen uit tests op schone, voorgelezen spraak (eigen tests voor 14 talen, gepubliceerde Whisper-resultaten voor de rest), dus rommelige opnames uit de praktijk scoren slechter.
+- Goed met het standaardmodel Tiny: alleen Engels.
+- Goed met Base (148 MB): Engels, Spaans, Koreaans.
+- Goed met Small (488 MB): Engels, Spaans, Frans, Duits, Italiaans, Portugees, Russisch, Japans, Koreaans.
+- Lagere nauwkeurigheid, zelfs met Small: Nederlands, Pools, Chinees (vaak in traditionele tekens geschreven), Arabisch, Indonesisch, Maleis, Thais, Turks, Vietnamees, Filipijns, Oekraïens, Fins, Roemeens, Zweeds.
+- Zwak op elk model, hooguit een ruwe versie: Hindi, Urdu, Bengaals, Tamil, Telugu, Marathi, Tsjechisch, Grieks, Hongaars. Hinglish is redelijk met Base of Small en zwak met Tiny.
+Neem je vooral op in een andere taal dan Engels, reken dan op het downloaden van Small. Dat is trager en heeft meer geheugen nodig; de app waarschuwt je als je telefoon te weinig geheugen heeft.
+
+WAT JE KUNT DOEN
+
+- Opnemen met optionele livetekst terwijl je spreekt (een ruwe preview; de opgeslagen transcriptie wordt gemaakt als je stopt).
+- Tik op een woord in de transcriptie om naar dat punt in de audio te springen.
+- Optionele sprekerlabels (Spreker 1, Spreker 2) voor opnames tot 30 minuten. Ze zijn bij benadering.
+- Audio- of videobestanden importeren, of vanuit andere apps naar SecureVox delen.
+- Een melding krijgen als je transcriptie klaar is. Opnames hernoemen en zoeken in transcripties.
+- Transcripties exporteren als TXT, SRT of VTT, of de audio exporteren.
+- Een opname opnieuw transcriberen met een ander model.
+- Favorieten, optioneel appslot, tegel voor Snelle instellingen, afspeelsnelheid van 0,5x tot 2x, lichte en donkere thema's.
+- Een transcriptie laten voorlezen met een offline stem die op je telefoon is geïnstalleerd.
+
+WAT SECUREVOX NIET DOET
+
+- Geen samenvattingen, AI-notities of actiepunten.
+- Geen vertaling.
+- Geen cloudsynchronisatie en geen account.
+- Geen garantie op nauwkeurigheid: controleer alles wat belangrijk is.
+
+HANDIG OM TE WETEN
+
+- De app-interface is beschikbaar in het Engels en 26 andere talen.
+- Vereist Android 8.0 of nieuwer en toestemming voor de microfoon.
+- Grotere modellen zijn trager en hebben meer opslag en geheugen nodig.
+- Lange opnames worden op de achtergrond getranscribeerd met een melding en kunnen een tijdje duren.
+
+EENMALIGE AANKOOP
+
+Betaalde app. Geen abonnement, geen advertenties, geen in-app-aankopen.

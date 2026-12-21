@@ -1,0 +1,47 @@
+SecureVox îți înregistrează vocea și o transformă în text pe telefon. Transcrierea rulează pe dispozitiv. SecureVox nu încarcă înregistrările audio sau transcrierile tale. Fără cont și fără reclame. Rapoartele anonime opționale despre erori (versiunea aplicației, modelul telefonului, tipul erorii; niciodată audio sau text) sunt dezactivate, dacă nu le activezi din Setări.
+
+ÎNAINTE SĂ CUMPERI: CONFIGURAREA NECESITĂ INTERNET O DATĂ
+
+Modelul de transcriere nu este inclus în aplicație. Prima dată când deschizi SecureVox, acesta descarcă modelul implicit, Tiny (cca 78 MB), de pe un site public de găzduire a modelelor. Nu poți înregistra sau transcrie până se termină descărcarea. După aceea, înregistrarea și transcrierea funcționează fără conexiune.
+
+Modelele mai bune sunt descărcări opționale în aplicație: Base (cca 148 MB) și Small (cca 488 MB). Etichetele vorbitorilor, dacă le activezi, necesită o descărcare suplimentară de cca 46 MB.
+
+LIMBI: FĂRĂ ILUZII
+
+Aplicația transcrie 32 de limbi, plus Hinglish (hindi cu litere latine) și detectare automată, și pornește în limba telefonului tău când poate. Evaluările provin din teste pe vorbire curată, citită (teste proprii pentru 14 limbi, rezultate Whisper publicate pentru restul), deci înregistrările zgomotoase din viața reală vor avea rezultate mai slabe.
+- Bun cu modelul implicit Tiny: doar engleza.
+- Bun cu Base (148 MB): engleza, spaniola, coreeana.
+- Bun cu Small (488 MB): engleza, spaniola, franceza, germana, italiana, portugheza, rusa, japoneza, coreeana.
+- Acuratețe redusă chiar și cu Small: olandeza, poloneza, chineza (adesea scrisă cu caractere tradiționale), araba, indoneziana, malaeza, thailandeza, turca, vietnameza, filipineza, ucraineana, finlandeza, româna, suedeza.
+- Slab pe toate modelele, cel mult o ciornă: hindi, urdu, bengaleza, tamila, telugu, marathi, ceha, greaca, maghiara. Hinglish este acceptabil cu Base sau Small și slab cu Tiny.
+Dacă înregistrezi mai ales în alte limbi decât engleza, te poți aștepta să descarci Small. Este mai lent și are nevoie de mai multă memorie; aplicația te avertizează dacă telefonul are puțină memorie.
+
+CE POȚI FACE
+
+- Înregistrează cu subtitrări live opționale în timp ce vorbești (o previzualizare aproximativă; transcrierea salvată se face când oprești).
+- Atinge un cuvânt din transcriere pentru a sări la acel punct din audio.
+- Etichete opționale pentru vorbitori (Vorbitor 1, Vorbitor 2) pentru înregistrări de până la 30 de minute. Sunt aproximative.
+- Importă fișiere audio sau video ori distribuie-le către SecureVox din alte aplicații.
+- Primești o notificare când transcrierea e gata. Redenumește înregistrările și caută în transcrieri.
+- Exportă transcrierile ca TXT, SRT sau VTT ori exportă audio.
+- Retranscrie o înregistrare cu alt model.
+- Favorite, blocare opțională a aplicației, comandă rapidă în Setări rapide, viteză de redare de la 0,5x la 2x, teme luminoasă și întunecată.
+- Citește o transcriere cu voce tare, cu o voce offline instalată pe telefon.
+
+CE NU FACE SECUREVOX
+
+- Fără rezumate, notițe AI sau liste de acțiuni.
+- Fără traducere.
+- Fără sincronizare în cloud și fără cont.
+- Fără garanția acurateței: verifică tot ce e important.
+
+BINE DE ȘTIUT
+
+- Interfața aplicației este disponibilă în engleză și în alte 26 de limbi.
+- Necesită Android 8.0 sau mai nou și permisiunea pentru microfon.
+- Modelele mai mari sunt mai lente și au nevoie de mai mult spațiu de stocare și memorie.
+- Înregistrările lungi sunt transcrise în fundal, cu notificare, și pot dura.
+
+ACHIZIȚIE UNICĂ
+
+Aplicație plătită. Fără abonament, fără reclame, fără achiziții în aplicație.

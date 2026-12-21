@@ -1,0 +1,1 @@
+Offline hangrögzítő és beszédátíró. Egyszeri modelletöltés (kb. 78 MB)

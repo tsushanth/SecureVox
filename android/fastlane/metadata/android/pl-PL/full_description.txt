@@ -1,0 +1,47 @@
+SecureVox nagrywa Twój głos i zamienia go na tekst na telefonie. Transkrypcja działa na urządzeniu. SecureVox nie przesyła Twoich nagrań ani transkrypcji. Bez konta i bez reklam. Opcjonalne anonimowe raporty o awariach (wersja aplikacji, model telefonu, rodzaj błędu; nigdy dźwięk ani tekst) są wyłączone, dopóki nie włączysz ich w Ustawieniach.
+
+PRZED ZAKUPEM: KONFIGURACJA WYMAGA INTERNETU RAZ
+
+Model transkrypcji nie jest dołączony do aplikacji. Przy pierwszym uruchomieniu SecureVox pobiera domyślny model Tiny (ok. 78 MB) z publicznej witryny hostującej modele. Do zakończenia pobierania nie można nagrywać ani transkrybować. Potem nagrywanie i transkrypcja działają bez połączenia.
+
+Lepsze modele to opcjonalne pobrania w aplikacji: Base (ok. 148 MB) i Small (ok. 488 MB). Etykiety mówców, jeśli je włączysz, wymagają jeszcze jednego pobrania, ok. 46 MB.
+
+JĘZYKI: BEZ ŚCIEMY
+
+Aplikacja transkrybuje 32 języki, plus Hinglish (hindi zapisany alfabetem łacińskim) oraz automatyczne wykrywanie, i uruchamia się w języku telefonu, jeśli to możliwe. Oceny pochodzą z testów na czystej, czytanej mowie (własne testy dla 14 języków, opublikowane wyniki Whisper dla pozostałych), więc w zaszumionych nagraniach z prawdziwego życia wyniki będą gorsze.
+- Dobrze z domyślnym modelem Tiny: tylko angielski.
+- Dobrze z modelem Base (148 MB): angielski, hiszpański, koreański.
+- Dobrze z modelem Small (488 MB): angielski, hiszpański, francuski, niemiecki, włoski, portugalski, rosyjski, japoński, koreański.
+- Niższa dokładność nawet z modelem Small: niderlandzki, polski, chiński (często zapisywany znakami tradycyjnymi), arabski, indonezyjski, malajski, tajski, turecki, wietnamski, filipiński, ukraiński, fiński, rumuński, szwedzki.
+- Słabo na każdym modelu, co najwyżej szkic: hindi, urdu, bengalski, tamilski, telugu, marathi, czeski, grecki, węgierski. Hinglish działa przeciętnie z modelem Base lub Small, a słabo z Tiny.
+Jeśli nagrywasz głównie w języku innym niż angielski, spodziewaj się pobrania modelu Small. Jest wolniejszy i potrzebuje więcej pamięci; aplikacja ostrzeże, jeśli telefon ma jej za mało.
+
+CO MOŻESZ ZROBIĆ
+
+- Nagrywać z opcjonalnymi napisami na żywo podczas mówienia (przybliżony podgląd; zapisana transkrypcja powstaje po zatrzymaniu).
+- Dotknąć słowa w transkrypcji, aby przeskoczyć do tego miejsca w nagraniu.
+- Włączyć opcjonalne etykiety mówców (Mówca 1, Mówca 2) dla nagrań do 30 minut. Są przybliżone.
+- Importować pliki audio lub wideo albo udostępniać je do SecureVox z innych aplikacji.
+- Dostać powiadomienie, gdy transkrypcja jest gotowa. Zmieniać nazwy nagrań i przeszukiwać transkrypcje.
+- Eksportować transkrypcje jako TXT, SRT lub VTT albo eksportować dźwięk.
+- Ponownie transkrybować nagranie innym modelem.
+- Ulubione, opcjonalna blokada aplikacji, kafelek szybkich ustawień, prędkość odtwarzania od 0,5x do 2x, jasny i ciemny motyw.
+- Odczytać transkrypcję na głos głosem offline zainstalowanym w telefonie.
+
+CZEGO SECUREVOX NIE ROBI
+
+- Bez streszczeń, notatek AI i list zadań.
+- Bez tłumaczenia.
+- Bez synchronizacji z chmurą i bez konta.
+- Bez gwarancji dokładności: sprawdzaj to, co ważne.
+
+WARTO WIEDZIEĆ
+
+- Interfejs aplikacji jest dostępny po angielsku i w 26 innych językach.
+- Wymaga Androida 8.0 lub nowszego i zgody na używanie mikrofonu.
+- Większe modele są wolniejsze i wymagają więcej miejsca oraz pamięci.
+- Długie nagrania są transkrybowane w tle z powiadomieniem i może to chwilę potrwać.
+
+JEDNORAZOWY ZAKUP
+
+Aplikacja płatna. Bez subskrypcji, bez reklam, bez zakupów w aplikacji.
