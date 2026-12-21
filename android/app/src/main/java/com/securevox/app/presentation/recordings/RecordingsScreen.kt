@@ -62,7 +62,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.securevox.app.presentation.components.AskEnjoyWhenSettled
 import com.securevox.app.presentation.components.AskForRatingWhenSettled
+import com.securevox.app.presentation.components.EnjoyMoment
 import com.securevox.app.R
 import com.securevox.app.data.model.Recording
 import com.securevox.app.data.model.TranscriptionStatus
@@ -135,6 +137,14 @@ fun RecordingsScreen(
         successes = finishedCount,
         ready = !isRecording && !isImporting && !(showReportsPrompt && !showModelUpgrade) && !showBackDuringRecordingDialog &&
             !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale && !showBackgroundGuide,
+    )
+    // "Enjoying SecureVox?": same quiet moment, after the rating ask has had its turn, and only in a session where a
+    // transcription finished.
+    AskEnjoyWhenSettled(
+        successes = finishedCount,
+        ready = !isRecording && !isImporting && !(showReportsPrompt && !showModelUpgrade) && !showBackDuringRecordingDialog &&
+            !showMicRationale && !showMicSettings && !showNeedModel && !showNotifRationale && !showBackgroundGuide,
+        placement = EnjoyMoment.PLACEMENT_LIST,
     )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         funnel().step(Step.NOTIF_PERMISSION, FunnelHooks.notifResultFromDialog(granted))

@@ -523,7 +523,10 @@ class TranscriptionWorker(
             val producedText = segmentIndex > 0
             // Rating moment, counted where the work finishes so it is not lost when no screen is up (or the app is dead).
             // Nothing asks here: a screen that shows the result does (AskForRatingWhenSettled).
-            if (producedText) com.kreativekoala.ratingkit.RatingKit.recordSuccess(applicationContext)
+            if (producedText) {
+                com.kreativekoala.ratingkit.RatingKit.recordSuccess(applicationContext)
+                com.securevox.app.presentation.components.EnjoyMoment.onTranscriptionFinished(applicationContext)
+            }
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)
             Log.i(TAG, "Transcription completed: $segmentIndex total segments")
             FunnelHooks.onTranscriptionCompleted(
