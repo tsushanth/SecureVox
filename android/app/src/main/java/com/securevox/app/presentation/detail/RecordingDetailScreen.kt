@@ -57,7 +57,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import com.securevox.app.data.model.TranscriptionStatus
+import com.securevox.app.presentation.components.AskEnjoyWhenSettled
 import com.securevox.app.presentation.components.AskForRatingWhenSettled
+import com.securevox.app.presentation.components.EnjoyMoment
 import com.securevox.app.service.ExportFormat
 import com.securevox.app.data.RecordingSearch
 import com.securevox.app.notify.TranscriptNotifier
@@ -125,6 +127,13 @@ fun RecordingDetailScreen(
         successes = if (finishedTranscriptShown) 1 else 0,
         ready = finishedTranscriptShown && !isPlaying && !showReadAloud && !showMenu && !showExportMenu &&
             !showRetranscribeDialog && !showDeleteDialog && !showRenameDialog && !showSpeakerDialog,
+    )
+    // "Enjoying SecureVox?": the same calm moment, after the rating ask, only in a session where a transcription finished.
+    AskEnjoyWhenSettled(
+        successes = if (finishedTranscriptShown) 1 else 0,
+        ready = finishedTranscriptShown && !isPlaying && !showReadAloud && !showMenu && !showExportMenu &&
+            !showRetranscribeDialog && !showDeleteDialog && !showRenameDialog && !showSpeakerDialog,
+        placement = EnjoyMoment.PLACEMENT_TRANSCRIPT,
     )
 
     // Auto-scroll to active segment
