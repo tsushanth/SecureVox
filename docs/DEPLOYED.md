@@ -7,6 +7,7 @@ Do not deploy `docs/` as is: it also holds internal working files (`play-data-sa
 
 | Component | Project | Deployment | Built from | Date |
 |---|---|---|---|---|
+| Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `b1b95724` (https://b1b95724.securevox.pages.dev) | `origin/main` at `6961799` (after #79 privacy wording, #80) | 2026-12-21 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `32771027` (https://32771027.securevox.pages.dev) | `origin/main` at `5b666cb` (merge of #25) | 2026-11-18 (UTC) |
 
 ## 2026-11-17 Site: install-referrer tag on the Play link (#25)
