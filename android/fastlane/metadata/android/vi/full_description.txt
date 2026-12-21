@@ -1,0 +1,47 @@
+SecureVox ghi âm giọng nói của bạn và chuyển thành văn bản ngay trên điện thoại. Việc chuyển giọng nói thành văn bản chạy trên thiết bị. SecureVox không tải bản ghi âm hay văn bản của bạn lên. Không cần tài khoản và không có quảng cáo. Báo cáo lỗi ẩn danh tùy chọn (phiên bản ứng dụng, mẫu điện thoại, loại lỗi; không bao giờ có âm thanh hay văn bản) được tắt trừ khi bạn bật trong Cài đặt.
+
+TRƯỚC KHI MUA: CẦN INTERNET MỘT LẦN ĐỂ THIẾT LẬP
+
+Mô hình chuyển giọng nói thành văn bản không đi kèm ứng dụng. Lần đầu mở SecureVox, ứng dụng tải mô hình mặc định Tiny (khoảng 78 MB) từ một trang lưu trữ mô hình công khai. Bạn không thể ghi âm hay chuyển văn bản cho đến khi tải xong. Sau đó, ghi âm và chuyển văn bản hoạt động không cần kết nối.
+
+Các mô hình tốt hơn là bản tải tùy chọn trong ứng dụng: Base (khoảng 148 MB) và Small (khoảng 488 MB). Nhãn người nói, nếu bạn bật, cần tải thêm một lần khoảng 46 MB.
+
+NGÔN NGỮ: THỰC TẾ LÀ
+
+Ứng dụng chuyển giọng nói thành văn bản cho 32 ngôn ngữ, cùng Hinglish (tiếng Hindi viết bằng chữ Latin) và tự động nhận diện, đồng thời khởi động bằng ngôn ngữ của điện thoại khi có thể. Các đánh giá đến từ thử nghiệm trên giọng đọc sạch (chúng tôi tự thử cho 14 ngôn ngữ, dùng kết quả Whisper đã công bố cho phần còn lại), nên các bản ghi thực tế nhiều tiếng ồn sẽ cho kết quả kém hơn.
+- Tốt với mô hình mặc định Tiny: chỉ tiếng Anh.
+- Tốt với Base (148 MB): tiếng Anh, Tây Ban Nha, Hàn.
+- Tốt với Small (488 MB): tiếng Anh, Tây Ban Nha, Pháp, Đức, Ý, Bồ Đào Nha, Nga, Nhật, Hàn.
+- Độ chính xác thấp hơn kể cả với Small: tiếng Hà Lan, Ba Lan, Trung (thường viết bằng chữ phồn thể), Ả Rập, Indonesia, Malay, Thái, Thổ Nhĩ Kỳ, Việt, Philippines, Ukraina, Phần Lan, Romania, Thụy Điển.
+- Kém trên mọi mô hình, chỉ là bản nháp thô: tiếng Hindi, Urdu, Bengal, Tamil, Telugu, Marathi, Séc, Hy Lạp, Hungary. Hinglish ở mức trung bình với Base hoặc Small và kém với Tiny.
+Nếu bạn chủ yếu ghi âm bằng ngôn ngữ khác tiếng Anh, hãy chuẩn bị tải Small. Mô hình này chậm hơn và cần nhiều bộ nhớ hơn; ứng dụng sẽ cảnh báo nếu điện thoại của bạn thiếu bộ nhớ.
+
+BẠN CÓ THỂ LÀM GÌ
+
+- Ghi âm kèm phụ đề trực tiếp tùy chọn khi bạn nói (bản xem trước thô; văn bản đã lưu được tạo khi bạn dừng).
+- Chạm vào một từ trong văn bản để nhảy đến đúng điểm đó trong âm thanh.
+- Nhãn người nói tùy chọn (Người nói 1, Người nói 2) cho bản ghi dài tới 30 phút. Chỉ mang tính ước chừng.
+- Nhập tệp âm thanh hoặc video, hoặc chia sẻ vào SecureVox từ ứng dụng khác.
+- Nhận thông báo khi văn bản sẵn sàng. Đổi tên bản ghi và tìm kiếm trong văn bản.
+- Xuất văn bản dưới dạng TXT, SRT hoặc VTT, hoặc xuất âm thanh.
+- Chuyển lại bản ghi bằng một mô hình khác.
+- Mục yêu thích, khóa ứng dụng tùy chọn, ô Cài đặt nhanh, tốc độ phát từ 0,5x đến 2x, giao diện sáng và tối.
+- Đọc to văn bản bằng giọng ngoại tuyến đã cài trên điện thoại.
+
+SECUREVOX KHÔNG LÀM GÌ
+
+- Không có tóm tắt, ghi chú AI hay danh sách việc cần làm.
+- Không có dịch thuật.
+- Không đồng bộ đám mây và không có tài khoản.
+- Không đảm bảo độ chính xác: hãy kiểm tra mọi điều quan trọng.
+
+NÊN BIẾT
+
+- Giao diện ứng dụng có sẵn bằng tiếng Anh và 26 ngôn ngữ khác.
+- Cần Android 8.0 trở lên và quyền micrô.
+- Mô hình lớn hơn chậm hơn và cần nhiều dung lượng lưu trữ và bộ nhớ hơn.
+- Bản ghi dài được chuyển văn bản ở nền kèm thông báo và có thể mất một lúc.
+
+MUA MỘT LẦN
+
+Ứng dụng trả phí. Không đăng ký, không quảng cáo, không mua trong ứng dụng.

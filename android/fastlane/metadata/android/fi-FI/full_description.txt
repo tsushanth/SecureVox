@@ -1,0 +1,47 @@
+SecureVox tallentaa äänesi ja muuttaa sen tekstiksi puhelimessasi. Tekstitys tehdään laitteella. SecureVox ei lähetä äänitteitäsi tai tekstejäsi minnekään. Ei tiliä eikä mainoksia. Valinnaiset nimettömät kaatumisraportit (sovelluksen versio, puhelimen malli, virheen tyyppi; ei koskaan ääntä tai tekstiä) ovat pois päältä, ellet ota niitä käyttöön asetuksissa.
+
+ENNEN OSTOA: ASETUKSIIN TARVITAAN INTERNET KERRAN
+
+Tekstitysmallia ei ole sovelluksen mukana. Kun avaat SecureVoxin ensimmäisen kerran, se lataa oletusmallin Tiny (noin 78 Mt) julkiselta mallien jakosivustolta. Et voi äänittää etkä tekstittää, ennen kuin lataus on valmis. Sen jälkeen äänitys ja tekstitys toimivat ilman yhteyttä.
+
+Parempia malleja voi ladata valinnaisesti sovelluksessa: Base (noin 148 Mt) ja Small (noin 488 Mt). Puhujatunnisteet, jos otat ne käyttöön, vaativat vielä yhden noin 46 Mt:n latauksen.
+
+KIELET: REALISTISESTI
+
+Sovellus litteroi 32 kieltä sekä Hinglishin (hindi latinalaisin kirjaimin) ja automaattisen tunnistuksen, ja käynnistyy puhelimesi kielellä, kun se on mahdollista. Arviot perustuvat selkeällä luetulla puheella tehtyihin testeihin (omat testimme 14 kielelle, julkaistut Whisper-tulokset muille), joten meluisat oikean elämän äänitteet toimivat huonommin.
+- Hyvä oletusmallilla Tiny: vain englanti.
+- Hyvä Base-mallilla (148 Mt): englanti, espanja, korea.
+- Hyvä Small-mallilla (488 Mt): englanti, espanja, ranska, saksa, italia, portugali, venäjä, japani, korea.
+- Heikentynyt tarkkuus jopa Smallilla: hollanti, puola, kiina (kirjoitetaan usein perinteisillä merkeillä), arabia, indonesia, malaiji, thai, turkki, vietnam, filipino, ukraina, suomi, romania, ruotsi.
+- Heikko kaikilla malleilla, korkeintaan raakaversio: hindi, urdu, bengali, tamili, telugu, marathi, tšekki, kreikka, unkari. Hinglishin tarkkuus on heikentynyt Base- tai Small-mallilla ja heikko Tinyllä.
+Jos äänität pääasiassa muulla kielellä kuin englannilla, varaudu lataamaan Small. Se on hitaampi ja tarvitsee enemmän muistia; sovellus varoittaa, jos puhelimesi muisti on vähissä.
+
+MITÄ VOIT TEHDÄ
+
+- Äänitä valinnaisilla reaaliaikaisilla tekstityksillä puhuessasi (karkea esikatselu; tallennettu tekstitys tehdään, kun lopetat).
+- Napauta sanaa tekstissä ja hyppää kyseiseen kohtaan äänitteessä.
+- Valinnaiset puhujatunnisteet (Puhuja 1, Puhuja 2) enintään 30 minuutin äänitteille. Ne ovat suuntaa antavia.
+- Tuo ääni- tai videotiedostoja tai jaa ne SecureVoxiin muista sovelluksista.
+- Saat ilmoituksen, kun teksti on valmis. Nimeä äänitteitä uudelleen ja hae teksteistä.
+- Vie tekstit TXT-, SRT- tai VTT-muodossa tai vie ääni.
+- Tekstitä äänite uudelleen toisella mallilla.
+- Suosikit, valinnainen sovelluslukko, pika-asetusruutu, toistonopeus 0,5x-2x, vaalea ja tumma teema.
+- Lue teksti ääneen puhelimeen asennetulla offline-äänellä.
+
+MITÄ SECUREVOX EI TEE
+
+- Ei tiivistelmiä, tekoälymuistiinpanoja eikä tehtävälistoja.
+- Ei käännöstä.
+- Ei pilvisynkronointia eikä tiliä.
+- Ei tarkkuustakuuta: tarkista tärkeät asiat.
+
+HYVÄ TIETÄÄ
+
+- Sovelluksen käyttöliittymä on saatavilla englanniksi ja 26 muulla kielellä.
+- Vaatii Android 8.0:n tai uudemman ja mikrofonin käyttöluvan.
+- Suuremmat mallit ovat hitaampia ja tarvitsevat enemmän tallennustilaa ja muistia.
+- Pitkät äänitteet tekstitetään taustalla ilmoituksen kera, ja se voi kestää hetken.
+
+KERTAOSTO
+
+Maksullinen sovellus. Ei tilausta, ei mainoksia, ei sovelluksen sisäisiä ostoksia.

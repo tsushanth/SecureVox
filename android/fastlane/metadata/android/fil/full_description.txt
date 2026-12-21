@@ -1,0 +1,47 @@
+Nire-record ng SecureVox ang boses mo at ginagawa itong teksto sa telepono mo. Sa device mismo ginagawa ang transcription. Hindi ina-upload ng SecureVox ang audio o mga transcript mo. Walang account at walang ads. Ang opsyonal na anonymous na crash report (bersyon ng app, modelo ng telepono, uri ng error; hindi kailanman audio o teksto) ay naka-off maliban kung i-on mo sa Settings.
+
+BAGO BUMILI: KAILANGAN NG INTERNET NG ISANG BESES PARA SA SETUP
+
+Hindi kasama sa app ang transcription model. Sa unang pagbukas mo ng SecureVox, dina-download nito ang default na model na Tiny (humigit-kumulang 78 MB) mula sa pampublikong site na nagho-host ng mga model. Hindi ka makakapag-record o makakapag-transcribe hangga't hindi tapos ang download. Pagkatapos nito, gumagana ang recording at transcription nang walang koneksyon.
+
+May mas mahuhusay na model na opsyonal na ida-download sa loob ng app: Base (humigit-kumulang 148 MB) at Small (humigit-kumulang 488 MB). Ang mga speaker label, kung i-on mo, ay nangangailangan ng isa pang download na humigit-kumulang 46 MB.
+
+MGA WIKA: MAGING REALISTIC
+
+Nagta-transcribe ang app ng 32 wika, kasama ang Hinglish (Hindi sa Roman letters) at auto-detect, at nagsisimula sa wika ng telepono mo kapag kaya. Ang mga rating ay galing sa mga test sa malinis na binasang pananalita (sarili naming test para sa 14 na wika, nailathalang resulta ng Whisper para sa iba), kaya mas mababa ang resulta sa maingay na totoong recording.
+- Maganda gamit ang default na Tiny model: English lang.
+- Maganda gamit ang Base (148 MB): English, Spanish, Korean.
+- Maganda gamit ang Small (488 MB): English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean.
+- Mas mababang accuracy kahit gamit ang Small: Dutch, Polish, Chinese (madalas nakasulat sa Traditional na karakter), Arabic, Indonesian, Malay, Thai, Turkish, Vietnamese, Filipino, Ukrainian, Finnish, Romanian, Swedish.
+- Mahina sa lahat ng model, magaspang na draft sa pinakamainam: Hindi, Urdu, Bengali, Tamil, Telugu, Marathi, Czech, Greek, Hungarian. Mas mababa ang accuracy ng Hinglish gamit ang Base o Small at mahina gamit ang Tiny.
+Kung kadalasang hindi English ang nire-record mo, asahan mong kakailanganin mong i-download ang Small. Mas mabagal ito at mas maraming memory ang kailangan; binabalaan ka ng app kung kulang ang memory ng telepono mo.
+
+MGA MAGAGAWA MO
+
+- Mag-record na may opsyonal na live caption habang nagsasalita ka (magaspang na preview; nagagawa ang na-save na transcript kapag huminto ka).
+- I-tap ang salita sa transcript para tumalon sa puntong iyon sa audio.
+- Opsyonal na speaker label (Speaker 1, Speaker 2) para sa mga recording hanggang 30 minuto. Tinatayang lang ang mga ito.
+- Mag-import ng mga audio o video file, o i-share ang mga ito sa SecureVox mula sa ibang app.
+- Makatanggap ng notification kapag handa na ang transcript. Palitan ang pangalan ng mga recording at maghanap sa loob ng mga transcript.
+- I-export ang mga transcript bilang TXT, SRT o VTT, o i-export ang audio.
+- I-transcribe muli ang recording gamit ang ibang model.
+- Mga paborito, opsyonal na app lock, Quick Settings tile, bilis ng playback mula 0.5x hanggang 2x, light at dark na tema.
+- Basahin nang malakas ang transcript gamit ang offline na boses na naka-install sa telepono mo.
+
+HINDI GINAGAWA NG SECUREVOX
+
+- Walang buod, AI notes o action items.
+- Walang pagsasalin.
+- Walang cloud sync at walang account.
+- Walang garantiya sa accuracy: suriin ang anumang mahalaga.
+
+DAPAT MONG MALAMAN
+
+- Available ang interface ng app sa English at 26 pang wika.
+- Kailangan ng Android 8.0 o mas bago at pahintulot sa mikropono.
+- Mas mabagal ang mas malalaking model at mas maraming storage at memory ang kailangan.
+- Ang mahahabang recording ay itina-transcribe sa background na may notification at maaaring magtagal.
+
+ISANG BESES NA BAYAD
+
+Bayad na app. Walang subscription, walang ads, walang in-app purchase.

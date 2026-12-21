@@ -8,12 +8,12 @@ Modelli migliori sono download facoltativi nell'app: Base (circa 148 MB) e Small
 
 LINGUE: SIAMO REALISTI
 
-L'app offre 14 lingue più il rilevamento automatico. Abbiamo misurato l'accuratezza su parlato letto e pulito, quindi le registrazioni reali con rumore saranno peggiori di questi risultati.
+L'app trascrive 32 lingue, più Hinglish (hindi in caratteri latini) e il rilevamento automatico, e si avvia nella lingua del telefono quando può. Le valutazioni derivano da test su parlato letto e pulito (nostri per 14 lingue, risultati Whisper pubblicati per le altre), quindi le registrazioni reali con rumore saranno peggiori.
 - Buona con il modello predefinito Tiny: solo l'inglese.
 - Buona con Base (148 MB): inglese, spagnolo, coreano.
 - Buona con Small (488 MB): inglese, spagnolo, francese, tedesco, italiano, portoghese, russo, giapponese, coreano.
-- Accuratezza ridotta anche con Small: olandese, polacco, cinese (spesso scritto in caratteri tradizionali), arabo.
-- L'hindi è sperimentale. È scarso con ogni modello, quindi considera il risultato al massimo una bozza approssimativa.
+- Accuratezza ridotta anche con Small: olandese, polacco, cinese (spesso scritto in caratteri tradizionali), arabo, indonesiano, malese, tailandese, turco, vietnamita, filippino, ucraino, finlandese, rumeno, svedese.
+- Scarsa con ogni modello, al massimo una bozza approssimativa: hindi, urdu, bengalese, tamil, telugu, marathi, ceco, greco, ungherese. L'Hinglish ha accuratezza ridotta con Base o Small ed è scarso con Tiny.
 Se registri soprattutto in una lingua diversa dall'inglese, aspettati di dover scaricare Small. È più lento e richiede più memoria; l'app ti avvisa se al telefono manca memoria.
 
 COSA PUOI FARE

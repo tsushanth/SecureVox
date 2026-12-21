@@ -8,12 +8,12 @@ Los modelos mejores son descargas opcionales dentro de la app: Base (unos 148 MB
 
 IDIOMAS: SEAMOS REALISTAS
 
-La app ofrece 14 idiomas más detección automática. Medimos la precisión con voz leída y limpia, así que las grabaciones reales con ruido saldrán peor que estos resultados.
+La app transcribe 32 idiomas, más Hinglish (hindi en letras latinas) y detección automática, y arranca en el idioma de tu teléfono cuando puede. Las valoraciones salen de pruebas con voz leída y limpia (propias para 14 idiomas, resultados publicados de Whisper para el resto), así que las grabaciones reales con ruido saldrán peor.
 - Bien con el modelo predeterminado Tiny: solo inglés.
 - Bien con Base (148 MB): inglés, español, coreano.
 - Bien con Small (488 MB): inglés, español, francés, alemán, italiano, portugués, ruso, japonés, coreano.
-- Precisión reducida incluso con Small: neerlandés, polaco, chino (a menudo escrito en caracteres tradicionales), árabe.
-- El hindi es experimental. Es malo con todos los modelos, así que trata el resultado como un borrador aproximado, como mucho.
+- Precisión reducida incluso con Small: neerlandés, polaco, chino (a menudo escrito en caracteres tradicionales), árabe, indonesio, malayo, tailandés, turco, vietnamita, filipino, ucraniano, finés, rumano, sueco.
+- Malo con todos los modelos, un borrador aproximado como mucho: hindi, urdu, bengalí, tamil, telugu, maratí, checo, griego, húngaro. Hinglish tiene precisión reducida con Base o Small y es malo con Tiny.
 Si grabas sobre todo en un idioma distinto del inglés, espera tener que descargar Small. Es más lento y necesita más memoria; la app te avisa si tu teléfono va justo de memoria.
 
 LO QUE PUEDES HACER

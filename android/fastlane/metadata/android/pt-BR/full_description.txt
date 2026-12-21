@@ -1,4 +1,4 @@
-O SecureVox grava sua voz e a transforma em texto no seu celular. A transcrição roda no aparelho. O SecureVox não envia seus áudios nem suas transcrições. Não há conta e não há anúncios. Relatórios anônimos de falhas, opcionais (versão do app, modelo do celular, tipo de erro; nunca áudio ou texto), ficam desativados a menos que você os ative em Configurações.
+O SecureVox grava sua voz e a transforma em texto no seu celular, com transcrição offline. A transcrição roda no aparelho. O SecureVox não envia seus áudios nem suas transcrições. Não há conta e não há anúncios. Relatórios anônimos de falhas, opcionais (versão do app, modelo do celular, tipo de erro; nunca áudio ou texto), ficam desativados a menos que você os ative em Configurações.
 
 ANTES DE COMPRAR: A CONFIGURAÇÃO PRECISA DE INTERNET UMA VEZ
 
@@ -8,12 +8,12 @@ Modelos melhores são downloads opcionais dentro do app: Base (cerca de 148 MB) 
 
 IDIOMAS: SEJAMOS REALISTAS
 
-O app oferece 14 idiomas mais detecção automática. Medimos a precisão com fala lida e limpa, então gravações reais com ruído terão resultado pior que estes.
+O app transcreve 32 idiomas, mais Hinglish (hindi em letras latinas) e detecção automática, e inicia no idioma do seu celular quando possível. As avaliações vêm de testes com fala lida e limpa (nossos para 14 idiomas, resultados publicados do Whisper para os demais), então gravações reais com ruído terão resultado pior.
 - Bom com o modelo padrão Tiny: apenas inglês.
 - Bom com o Base (148 MB): inglês, espanhol, coreano.
 - Bom com o Small (488 MB): inglês, espanhol, francês, alemão, italiano, português, russo, japonês, coreano.
-- Precisão reduzida mesmo com o Small: holandês, polonês, chinês (muitas vezes escrito em caracteres tradicionais), árabe.
-- O hindi é experimental. Ele é ruim em todos os modelos, então trate o resultado como, no máximo, um rascunho aproximado.
+- Precisão reduzida mesmo com o Small: holandês, polonês, chinês (muitas vezes escrito em caracteres tradicionais), árabe, indonésio, malaio, tailandês, turco, vietnamita, filipino, ucraniano, finlandês, romeno, sueco.
+- Ruim em todos os modelos, no máximo um rascunho aproximado: hindi, urdu, bengali, tâmil, telugo, marati, tcheco, grego, húngaro. O Hinglish tem precisão reduzida com o Base ou o Small e é ruim com o Tiny.
 Se você grava principalmente em um idioma diferente do inglês, espere ter de baixar o Small. Ele é mais lento e usa mais memória; o app avisa se o seu celular estiver com pouca memória.
 
 O QUE VOCÊ PODE FAZER

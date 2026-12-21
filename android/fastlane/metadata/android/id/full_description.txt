@@ -1,0 +1,47 @@
+SecureVox merekam suara Anda dan mengubahnya menjadi teks di ponsel. Transkripsi berjalan di perangkat. SecureVox tidak mengunggah audio atau transkrip Anda. Tanpa akun dan tanpa iklan. Laporan error anonim opsional (versi aplikasi, model ponsel, jenis error; tidak pernah audio atau teks) nonaktif kecuali Anda mengaktifkannya di Pengaturan.
+
+SEBELUM MEMBELI: PENGATURAN AWAL BUTUH INTERNET SEKALI
+
+Model transkripsi tidak disertakan dalam aplikasi. Saat pertama kali membuka SecureVox, aplikasi mengunduh model bawaan, Tiny (sekitar 78 MB), dari situs hosting model publik. Anda tidak bisa merekam atau mentranskripsi sampai unduhan selesai. Setelah itu, perekaman dan transkripsi berjalan tanpa koneksi.
+
+Model yang lebih baik tersedia sebagai unduhan opsional di dalam aplikasi: Base (sekitar 148 MB) dan Small (sekitar 488 MB). Label pembicara, jika Anda aktifkan, memerlukan satu unduhan lagi sekitar 46 MB.
+
+BAHASA: APA ADANYA
+
+Aplikasi ini mentranskripsi 32 bahasa, plus Hinglish (Hindi dengan huruf Latin) dan deteksi otomatis, dan dimulai dengan bahasa ponsel Anda bila memungkinkan. Peringkat berasal dari pengujian pada ucapan bersih yang dibacakan (pengujian kami sendiri untuk 14 bahasa, hasil Whisper yang dipublikasikan untuk sisanya), jadi rekaman dunia nyata yang berisik akan menghasilkan hasil yang lebih buruk.
+- Baik dengan model bawaan Tiny: hanya bahasa Inggris.
+- Baik dengan Base (148 MB): Inggris, Spanyol, Korea.
+- Baik dengan Small (488 MB): Inggris, Spanyol, Prancis, Jerman, Italia, Portugis, Rusia, Jepang, Korea.
+- Akurasi lebih rendah bahkan dengan Small: Belanda, Polandia, Mandarin (sering ditulis dengan aksara tradisional), Arab, Indonesia, Melayu, Thai, Turki, Vietnam, Filipino, Ukraina, Finlandia, Rumania, Swedia.
+- Buruk di semua model, paling banter draf kasar: Hindi, Urdu, Bengali, Tamil, Telugu, Marathi, Ceko, Yunani, Hungaria. Hinglish cukup baik dengan Base atau Small dan buruk dengan Tiny.
+Jika Anda terutama merekam dalam bahasa selain Inggris, siapkan diri untuk mengunduh Small. Model ini lebih lambat dan butuh lebih banyak memori; aplikasi memperingatkan Anda jika memori ponsel kurang.
+
+YANG BISA ANDA LAKUKAN
+
+- Merekam dengan teks langsung opsional saat Anda berbicara (pratinjau kasar; transkrip yang disimpan dibuat saat Anda berhenti).
+- Ketuk kata di transkrip untuk melompat ke titik itu di audio.
+- Label pembicara opsional (Pembicara 1, Pembicara 2) untuk rekaman hingga 30 menit. Hasilnya perkiraan.
+- Impor file audio atau video, atau bagikan ke SecureVox dari aplikasi lain.
+- Dapatkan notifikasi saat transkrip siap. Ganti nama rekaman dan cari di dalam transkrip.
+- Ekspor transkrip sebagai TXT, SRT, atau VTT, atau ekspor audionya.
+- Transkripsi ulang rekaman dengan model berbeda.
+- Favorit, kunci aplikasi opsional, ubin Pengaturan Cepat, kecepatan pemutaran 0,5x hingga 2x, tema terang dan gelap.
+- Bacakan transkrip dengan suara offline yang terpasang di ponsel Anda.
+
+YANG TIDAK DILAKUKAN SECUREVOX
+
+- Tanpa ringkasan, catatan AI, atau daftar tindakan.
+- Tanpa terjemahan.
+- Tanpa sinkronisasi cloud dan tanpa akun.
+- Tanpa jaminan akurasi: periksa kembali hal-hal penting.
+
+PERLU DIKETAHUI
+
+- Antarmuka aplikasi tersedia dalam bahasa Inggris dan 26 bahasa lainnya.
+- Memerlukan Android 8.0 atau lebih baru dan izin mikrofon.
+- Model yang lebih besar lebih lambat dan butuh lebih banyak penyimpanan dan memori.
+- Rekaman panjang ditranskripsi di latar belakang dengan notifikasi dan bisa memakan waktu.
+
+PEMBELIAN SEKALI BAYAR
+
+Aplikasi berbayar. Tanpa langganan, tanpa iklan, tanpa pembelian dalam aplikasi.

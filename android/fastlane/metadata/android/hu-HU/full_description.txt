@@ -1,0 +1,47 @@
+A SecureVox rögzíti a hangodat, és szöveggé alakítja a telefonodon. Az átírás az eszközön fut. A SecureVox nem tölti fel a hangfelvételeidet és az átiratokat. Nincs fiók és nincs reklám. Az opcionális, névtelen összeomlás-jelentések (alkalmazásverzió, telefonmodell, hiba típusa; soha nem hang vagy szöveg) ki vannak kapcsolva, amíg nem kapcsolod be őket a Beállításokban.
+
+VÁSÁRLÁS ELŐTT: A BEÁLLÍTÁSHOZ EGYSZER INTERNET KELL
+
+Az átíró modell nem része az alkalmazásnak. A SecureVox első megnyitásakor letölti az alapértelmezett Tiny modellt (kb. 78 MB) egy nyilvános modelltárhelyről. A letöltés befejezéséig nem tudsz felvenni vagy átírni. Utána a felvétel és az átírás kapcsolat nélkül is működik.
+
+Jobb modellek választható letöltésként érhetők el az alkalmazáson belül: Base (kb. 148 MB) és Small (kb. 488 MB). A beszélőcímkék, ha bekapcsolod őket, még egy kb. 46 MB-os letöltést igényelnek.
+
+NYELVEK: LEGYÜNK REÁLISAK
+
+Az alkalmazás 32 nyelven ír át beszédet, plusz Hinglish (római betűs hindi) és automatikus felismerés, és ha lehet, a telefon nyelvén indul. Az értékeléseket tiszta, felolvasott beszéden végzett tesztek adják (14 nyelvnél saját tesztek, a többinél közzétett Whisper-eredmények), ezért a zajos, valódi felvételeken ennél rosszabb eredmények várhatók.
+- Jó az alapértelmezett Tiny modellel: csak angol.
+- Jó a Base modellel (148 MB): angol, spanyol, koreai.
+- Jó a Small modellel (488 MB): angol, spanyol, francia, német, olasz, portugál, orosz, japán, koreai.
+- Csökkent pontosság még a Smallal is: holland, lengyel, kínai (gyakran hagyományos írásjegyekkel), arab, indonéz, maláj, thai, török, vietnami, filippínó, ukrán, finn, román, svéd.
+- Minden modellen gyenge, legfeljebb nyers vázlat: hindi, urdu, bengáli, tamil, telugu, maráthi, cseh, görög, magyar. A Hinglish közepes a Base vagy a Small modellel, a Tiny modellel gyenge.
+Ha főleg nem angol nyelven veszel fel, számíts rá, hogy a Smallt le kell töltened. Lassabb, és több memóriát igényel; az alkalmazás figyelmeztet, ha kevés a telefon memóriája.
+
+MIRE JÓ
+
+- Felvétel opcionális élő feliratokkal beszéd közben (durva előnézet; a mentett átirat a leállításkor készül).
+- Koppints egy szóra az átiratban, és ugorj a hang adott pontjára.
+- Opcionális beszélőcímkék (1. beszélő, 2. beszélő) legfeljebb 30 perces felvételekhez. Közelítő értékek.
+- Hang- vagy videofájlok importálása, vagy megosztása más alkalmazásokból a SecureVoxba.
+- Értesítés, amikor kész az átirat. Felvételek átnevezése és keresés az átiratokban.
+- Átiratok exportálása TXT, SRT vagy VTT formátumban, vagy a hang exportálása.
+- Felvétel újraátírása másik modellel.
+- Kedvencek, opcionális alkalmazászár, Gyorsbeállítások csempe, lejátszási sebesség 0,5x-től 2x-ig, világos és sötét téma.
+- Az átirat felolvasása a telefonra telepített offline hanggal.
+
+MIT NEM CSINÁL A SECUREVOX
+
+- Nincs összefoglaló, MI-jegyzet vagy teendőlista.
+- Nincs fordítás.
+- Nincs felhőszinkronizálás és fiók.
+- Nincs pontossági garancia: ellenőrizd, ami fontos.
+
+JÓ TUDNI
+
+- Az alkalmazás kezelőfelülete angolul és 26 további nyelven érhető el.
+- Android 8.0 vagy újabb és mikrofonengedély szükséges.
+- A nagyobb modellek lassabbak, és több tárhelyet és memóriát igényelnek.
+- A hosszú felvételeket a háttérben, értesítéssel írja át, ami eltarthat egy ideig.
+
+EGYSZERI VÁSÁRLÁS
+
+Fizetős alkalmazás. Nincs előfizetés, nincs reklám, nincsenek alkalmazáson belüli vásárlások.

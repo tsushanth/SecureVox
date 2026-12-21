@@ -1,0 +1,47 @@
+SecureVox spelar in din röst och gör om den till text på telefonen. Transkriberingen sker på enheten. SecureVox laddar inte upp dina ljudinspelningar eller transkriptioner. Inget konto och inga annonser. Valfria anonyma kraschrapporter (appversion, telefonmodell, feltyp; aldrig ljud eller text) är avstängda om du inte slår på dem i Inställningar.
+
+INNAN DU KÖPER: INSTALLATIONEN KRÄVER INTERNET EN GÅNG
+
+Transkriberingsmodellen ingår inte i appen. Första gången du öppnar SecureVox laddas standardmodellen Tiny (ca 78 MB) ner från en offentlig webbplats för modellhosting. Du kan inte spela in eller transkribera förrän nedladdningen är klar. Därefter fungerar inspelning och transkribering utan uppkoppling.
+
+Bättre modeller är valfria nedladdningar i appen: Base (ca 148 MB) och Small (ca 488 MB). Talaretiketter, om du slår på dem, kräver ytterligare en nedladdning på ca 46 MB.
+
+SPRÅK: VAR REALISTISK
+
+Appen transkriberar 32 språk, plus Hinglish (hindi med latinska bokstäver) och automatisk identifiering, och startar på telefonens språk när det går. Betygen kommer från tester på ren uppläst tal (egna tester för 14 språk, publicerade Whisper-resultat för resten), så brusiga inspelningar i verkligheten ger sämre resultat.
+- Bra med standardmodellen Tiny: bara engelska.
+- Bra med Base (148 MB): engelska, spanska, koreanska.
+- Bra med Small (488 MB): engelska, spanska, franska, tyska, italienska, portugisiska, ryska, japanska, koreanska.
+- Sämre noggrannhet även med Small: nederländska, polska, kinesiska (skrivs ofta med traditionella tecken), arabiska, indonesiska, malajiska, thailändska, turkiska, vietnamesiska, filippinska, ukrainska, finska, rumänska, svenska.
+- Dåligt på alla modeller, ett grovt utkast i bästa fall: hindi, urdu, bengali, tamil, telugu, marathi, tjeckiska, grekiska, ungerska. Hinglish är hyfsat med Base eller Small och dåligt med Tiny.
+Om du främst spelar in på ett annat språk än engelska bör du räkna med att ladda ner Small. Den är långsammare och kräver mer minne; appen varnar dig om telefonen har för lite minne.
+
+DET HÄR KAN DU GÖRA
+
+- Spela in med valfria direkttexter medan du talar (en grov förhandsvisning; den sparade transkriptionen skapas när du stoppar).
+- Tryck på ett ord i transkriptionen för att hoppa till den punkten i ljudet.
+- Valfria talaretiketter (Talare 1, Talare 2) för inspelningar upp till 30 minuter. De är ungefärliga.
+- Importera ljud- eller videofiler, eller dela dem till SecureVox från andra appar.
+- Få en avisering när transkriptionen är klar. Byt namn på inspelningar och sök i transkriptioner.
+- Exportera transkriptioner som TXT, SRT eller VTT, eller exportera ljudet.
+- Transkribera en inspelning igen med en annan modell.
+- Favoriter, valfritt applås, ruta för snabbinställningar, uppspelningshastighet från 0,5x till 2x, ljust och mörkt tema.
+- Läs upp en transkription med en offlineröst som är installerad på telefonen.
+
+DET HÄR GÖR SECUREVOX INTE
+
+- Inga sammanfattningar, AI-anteckningar eller åtgärdslistor.
+- Ingen översättning.
+- Ingen molnsynkning och inget konto.
+- Ingen garanti för noggrannhet: kontrollera allt som är viktigt.
+
+BRA ATT VETA
+
+- Appens gränssnitt finns på engelska och 26 andra språk.
+- Kräver Android 8.0 eller senare och behörighet till mikrofonen.
+- Större modeller är långsammare och kräver mer lagring och minne.
+- Långa inspelningar transkriberas i bakgrunden med en avisering och kan ta tid.
+
+ENGÅNGSKÖP
+
+Betald app. Ingen prenumeration, inga annonser, inga köp i appen.

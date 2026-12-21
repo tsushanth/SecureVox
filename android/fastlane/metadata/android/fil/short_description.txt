@@ -1,0 +1,1 @@
+Offline voice recorder at transcriber. Isang beses na model download (78 MB)
