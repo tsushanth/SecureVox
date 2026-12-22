@@ -64,7 +64,13 @@ class SecureVoxApp : Application() {
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = "SecureVox", replyEmail = "support@securevox.app"))
         // Whether the review ask is ever reached, counted in the on-phone ledger (see RatingSeam.kt).
         val ratingSeam = RatingFunnelAdapter(funnel(), System::currentTimeMillis, ZoneId.systemDefault())
-        RatingKit.setEventListener { event -> event.toFunnelEvent()?.let(ratingSeam::onEvent) }
+        // The same events also go out as id-free daily counters (app_lifecycle.prompt_counters, family pulse; privacy policy
+        // "Anonymous Daily Counts", from 1.7.10). No ID, no version, no content; debug builds and Test Lab send nothing.
+        com.securevox.app.feedback.RatingCounters.init(this)
+        RatingKit.setEventListener { event ->
+            event.toFunnelEvent()?.let(ratingSeam::onEvent)
+            com.securevox.app.feedback.RatingCounters.onRating(event)
+        }
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }

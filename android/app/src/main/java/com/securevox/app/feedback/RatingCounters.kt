@@ -1,0 +1,80 @@
+package com.securevox.app.feedback
+
+import android.content.Context
+import android.os.Build
+import android.provider.Settings
+import com.securevox.app.BuildConfig
+import com.kreativekoala.ratingkit.RatingEvent
+import com.kreativekoala.usersignal.CounterEvent
+import com.kreativekoala.usersignal.FormFamily
+import com.kreativekoala.usersignal.LifecycleEvent
+import com.kreativekoala.usersignal.Payload
+import com.kreativekoala.usersignal.Transports
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import java.util.concurrent.Executors
+
+/**
+ * Play review card and "Enjoying SecureVox?" events as id-free daily counters, so we can see whether the card is ever
+ * reached. Same server and key as [ExitFeedback] (Supabase app_lifecycle.prompt_counters, app "securevox"): each event adds 1
+ * to a (day, family, trigger, event) row. No install id, no version, no text. Debug builds and Test Lab robots send nothing.
+ *
+ * Fire and forget: a counter that cannot be sent (offline) is lost. These are rare events and the counts are a floor.
+ */
+object RatingCounters {
+    /** (trigger, event) for a RatingKit event, or null when it is not counted. Triggers sit under family "pulse". */
+    fun forRating(event: RatingEvent): Pair<String, LifecycleEvent>? = when (event) {
+        is RatingEvent.AskAttempted -> "rating_ask" to LifecycleEvent.SHOWN
+        is RatingEvent.FlowResult -> "rating_card" to if (event.likelyShown) LifecycleEvent.SHOWN else LifecycleEvent.IGNORED
+        is RatingEvent.FlowRequestFailed -> "rating_request_failed" to LifecycleEvent.SHOWN
+        is RatingEvent.MomentRecorded, is RatingEvent.Eligible, is RatingEvent.Blocked -> null
+    }
+
+    /** (trigger, event) for a RatingKit-Android :enjoy event name, or null when it is not counted. */
+    fun forEnjoy(name: String): Pair<String, LifecycleEvent>? = when (name) {
+        "enjoy_prompt_shown" -> "enjoy" to LifecycleEvent.SHOWN
+        "enjoy_yes" -> "enjoy_yes" to LifecycleEvent.ANSWERED
+        "enjoy_no" -> "enjoy_no" to LifecycleEvent.ANSWERED
+        "enjoy_dismissed" -> "enjoy" to LifecycleEvent.DISMISSED
+        else -> null
+    }
+
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
+    @Volatile private var enabled = false
+
+    /** True on Firebase Test Lab and Google Play pre-launch report devices. Never throws. */
+    private fun isTestLab(context: Context): Boolean = try {
+        Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
+    } catch (_: Throwable) {
+        false
+    }
+
+    /**
+     * Call once from Application.onCreate, after RatingKit.init and Enjoy.init. Sets the Enjoy listener only: SecureVox's
+     * single RatingKit listener also feeds the on-phone ledger (RatingSeam), so it calls [onRating] itself.
+     */
+    fun init(context: Context) {
+        enabled = !BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 26 && BuildConfig.EXIT_FEEDBACK_KEY.isNotBlank() &&
+            !isTestLab(context)
+        com.kreativekoala.enjoy.Enjoy.setEventListener { name, _ -> forEnjoy(name)?.let { send(it) } }
+    }
+
+    /** Counts a RatingKit event (no-op for events that are not counted). Never throws. */
+    fun onRating(event: RatingEvent) {
+        try { forRating(event)?.let { send(it) } } catch (_: Throwable) {}
+    }
+
+    private fun send(counter: Pair<String, LifecycleEvent>) {
+        if (!enabled) return
+        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
+        val payload = Payload.CounterPayload(CounterEvent(ExitFeedback.APP_ID, day, FormFamily.PULSE, counter.first, counter.second))
+        try {
+            io.execute {
+                try { Transports.create(ExitFeedback.BASE_URL, BuildConfig.EXIT_FEEDBACK_KEY).send(payload) } catch (_: Throwable) {}
+            }
+        } catch (_: Throwable) {
+        }
+    }
+}
