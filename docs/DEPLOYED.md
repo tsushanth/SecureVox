@@ -7,6 +7,7 @@ Do not deploy `docs/` as is: it also holds internal working files (`play-data-sa
 
 | Component | Project | Deployment | Built from | Date |
 |---|---|---|---|---|
+| Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `b7464faa` (https://b7464faa.securevox.pages.dev) | `origin/main` at `3e2ad86` (#84 privacy: Anonymous Daily Counts, before 1.7.10 sends them; live page checked) | 2026-12-21 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `b1b95724` (https://b1b95724.securevox.pages.dev) | `origin/main` at `6961799` (after #79 privacy wording, #80) | 2026-12-21 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `32771027` (https://32771027.securevox.pages.dev) | `origin/main` at `5b666cb` (merge of #25) | 2026-11-18 (UTC) |
 
