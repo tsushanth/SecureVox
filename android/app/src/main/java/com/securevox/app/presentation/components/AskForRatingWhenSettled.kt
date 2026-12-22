@@ -13,6 +13,17 @@ import kotlinx.coroutines.delay
 
 private const val RATING_ASK_DELAY_MS = 1_500L
 
+
+/**
+ * Review-card thresholds. One transcription that produced text, on any day, instead of the library default of 2 successes
+ * and 2 days: "Enjoying SecureVox?" needs 3 successes on 3 days or 5 in total, so with the default the question could be
+ * due on day 0-1 while the card still waited for day 2 (rating audit 2026-12-22; owner rule: the card always comes first).
+ * Gaps (60, then 120 days), 3 lifetime asks and the 2 hour quiet period after a failure stay the library defaults.
+ */
+object RatingAsk {
+    val CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 0)
+}
+
 /**
  * About 1.5 s after this screen is in front of the user and [ready], asks for a Play review if a finished transcription
  * is waiting (RatingKit.recordSuccess in TranscriptionWorker) and the policy agrees. [successes] restarts the wait when

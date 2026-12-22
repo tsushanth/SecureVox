@@ -57,7 +57,7 @@ class SecureVoxApp : Application() {
         // exceptions to a private on-disk file the user can attach via Settings > Report a
         // Problem. Chains to the previous default handler so normal OS crash behavior continues.
         CrashLogger.install(this)
-        RatingKit.init(this, appId = "securevox")
+        RatingKit.init(this, appId = "securevox", config = com.securevox.app.presentation.components.RatingAsk.CONFIG)
         // "Enjoying SecureVox?" (RatingKit-Android :enjoy). Only if the person answers, it posts yes/no, any text typed after
         // No, app version, locale and placement to kreativekoala.llc/api/feedback; no ID, never audio or transcripts. It
         // never decides whether Play's review card shows, and never shows in a session where that card was requested.
