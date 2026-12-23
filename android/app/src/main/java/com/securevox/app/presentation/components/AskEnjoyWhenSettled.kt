@@ -13,8 +13,9 @@ import kotlinx.coroutines.delay
 
 /**
  * "Enjoying SecureVox?" (RatingKit-Android :enjoy) is offered only after a real success: a transcription that produced
- * text finished in this app session. The module adds its own gates (3 successes on 3 days or 5 in total, once per install,
- * never in a session where the Play review card was requested or another prompt showed), and it never decides whether
+ * text finished in this app session (the same rule the library applies). The library owns the rest of eligibility, with no
+ * app-side override: from the first success, at most once per session, 14 days after Yes, 3 after No, next session after a
+ * dismissal, never in a session where the Play review card was requested or another prompt showed. It never decides whether
  * the review card shows.
  */
 object EnjoyMoment {

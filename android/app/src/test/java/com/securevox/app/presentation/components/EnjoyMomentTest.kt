@@ -33,4 +33,12 @@ class EnjoyMomentTest {
         listOf(EnjoyMoment.PLACEMENT_LIST, EnjoyMoment.PLACEMENT_TRANSCRIPT).forEach { assertTrue(it, pattern.matches(it)) }
         assertEquals(2, setOf(EnjoyMoment.PLACEMENT_LIST, EnjoyMoment.PLACEMENT_TRANSCRIPT).size)
     }
+
+    /** Each finished transcription records both successes; the library owns eligibility (no app-side thresholds). */
+    @Test fun everyFinishedTranscriptionRecordsTheSuccessAndNoOverride() {
+        val worker = java.io.File("src/main/java/com/securevox/app/service/TranscriptionWorker.kt").readText()
+        assertTrue(worker.indexOf("RatingKit.recordSuccess(applicationContext)") < worker.indexOf("EnjoyMoment.onTranscriptionFinished(applicationContext)"))
+        val app = java.io.File("src/main/java/com/securevox/app/SecureVoxApp.kt").readText()
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertFalse(k, app.contains("$k ="))
+    }
 }
