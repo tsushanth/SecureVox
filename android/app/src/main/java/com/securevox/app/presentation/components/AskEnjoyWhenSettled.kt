@@ -32,7 +32,7 @@ object EnjoyMoment {
     /** Called where the rating moment is counted (TranscriptionWorker, text produced). Any thread. */
     fun onTranscriptionFinished(context: Context) {
         markFinished()
-        Enjoy.recordSuccess(context.applicationContext)
+        Enjoy.recordSuccess(context.applicationContext, "transcription_done")
     }
 
     internal fun markFinished() { finishedThisSession = true }
