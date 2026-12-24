@@ -58,10 +58,9 @@ class SecureVoxApp : Application() {
         // Problem. Chains to the previous default handler so normal OS crash behavior continues.
         CrashLogger.install(this)
         RatingKit.init(this, appId = "securevox", config = com.securevox.app.presentation.components.RatingAsk.CONFIG)
-        // "Enjoying SecureVox?" (RatingKit-Android :enjoy). Only if the person answers, it posts yes/no, any text typed after
-        // No, app version, locale and placement to kreativekoala.llc/api/feedback; no ID, never audio or transcripts. It
-        // never decides whether Play's review card shows, and never shows in a session where that card was requested.
-        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = "SecureVox", replyEmail = "support@securevox.app"))
+        // "Enjoying SecureVox?" (RatingKit-Android :enjoy). Owner 2026-12-23: SecureVox sends nothing to our server, so
+        // feedback after No opens the person's own email app (EmailSink); never audio or transcripts. It never decides whether Play's review card shows, and never shows in a session where that card was requested.
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = "SecureVox", sink = com.kreativekoala.enjoy.EmailSink("support@securevox.app")))
         // Whether the review ask is ever reached, counted in the on-phone ledger (see RatingSeam.kt).
         val ratingSeam = RatingFunnelAdapter(funnel(), System::currentTimeMillis, ZoneId.systemDefault())
         // The same events also go out as id-free daily counters (app_lifecycle.prompt_counters, family pulse; privacy policy
