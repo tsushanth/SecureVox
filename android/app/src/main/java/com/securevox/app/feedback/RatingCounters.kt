@@ -60,8 +60,8 @@ object RatingCounters {
      * single RatingKit listener also feeds the on-phone ledger (RatingSeam), so it calls [onRating] itself.
      */
     fun init(context: Context) {
-        enabled = !BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 26 && BuildConfig.EXIT_FEEDBACK_KEY.isNotBlank() &&
-            !isTestLab(context)
+        // Owner 2026-12-23: SecureVox sends no review or Enjoying? counts to our server; they stay in the local log only.
+        enabled = false
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> forEnjoy(name, params)?.let { send(it) } }
     }
 
