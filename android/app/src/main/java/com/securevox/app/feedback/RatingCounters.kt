@@ -2,7 +2,6 @@ package com.securevox.app.feedback
 
 import android.content.Context
 import android.os.Build
-import android.provider.Settings
 import com.securevox.app.BuildConfig
 import com.kreativekoala.ratingkit.RatingEvent
 import com.kreativekoala.usersignal.CounterEvent
@@ -19,7 +18,7 @@ import java.util.concurrent.Executors
 /**
  * Play review card and "Enjoying SecureVox?" events as id-free daily counters, so we can see whether the card is ever
  * reached. Same server and key as [ExitFeedback] (Supabase app_lifecycle.prompt_counters, app "securevox"): each event adds 1
- * to a (day, family, trigger, event) row. No install id, no version, no text. Debug builds and Test Lab robots send nothing.
+ * to a (day, family, trigger, event) row. No install id, no version, no text. Debug builds send nothing; store robots, emulators and non-Play installs send with the trigger tagged ".robot".
  *
  * Fire and forget: a counter that cannot be sent (offline) is lost. These are rare events and the counts are a floor.
  */
@@ -47,21 +46,18 @@ object RatingCounters {
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var enabled = false
-
-    /** True on Firebase Test Lab and Google Play pre-launch report devices. Never throws. */
-    private fun isTestLab(context: Context): Boolean = try {
-        Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
-    } catch (_: Throwable) {
-        false
-    }
+    /** Why this install looks like a store robot or a non-Play install (RobotDevice), or null. Robots are tagged, not dropped. */
+    @Volatile private var robot: String? = null
 
     /**
      * Call once from Application.onCreate, after RatingKit.init and Enjoy.init. Sets the Enjoy listener only: SecureVox's
      * single RatingKit listener also feeds the on-phone ledger (RatingSeam), so it calls [onRating] itself.
      */
     fun init(context: Context) {
-        // Owner 2026-12-23: SecureVox sends no review or Enjoying? counts to our server; they stay in the local log only.
-        enabled = false
+        // Owner 2026-12-24: SecureVox sends these id-free counts again (reverses the 12-23 local-only setting). Store robots,
+        // emulators and non-Play installs are tagged ".robot" on the trigger, not dropped.
+        robot = com.kreativekoala.ratingkit.RobotDevice.reason(context)
+        enabled = !BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 26 && BuildConfig.EXIT_FEEDBACK_KEY.isNotBlank()
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> forEnjoy(name, params)?.let { send(it) } }
     }
 
@@ -73,7 +69,7 @@ object RatingCounters {
     private fun send(counter: Pair<String, LifecycleEvent>) {
         if (!enabled) return
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
-        val payload = Payload.CounterPayload(CounterEvent(ExitFeedback.APP_ID, day, FormFamily.PULSE, counter.first, counter.second))
+        val payload = Payload.CounterPayload(CounterEvent(ExitFeedback.APP_ID, day, FormFamily.PULSE, com.kreativekoala.ratingkit.RobotDevice.tagTrigger(counter.first, robot), counter.second))
         try {
             io.execute {
                 try { Transports.create(ExitFeedback.BASE_URL, BuildConfig.EXIT_FEEDBACK_KEY).send(payload) } catch (_: Throwable) {}
