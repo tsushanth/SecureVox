@@ -43,6 +43,8 @@ class SecureVoxApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         instance = this
         com.securevox.app.speed.AppForeground.register(this)
         // On-phone usage ledger (Tier A): counts of setup and usage steps, shown under Settings > On this phone.
