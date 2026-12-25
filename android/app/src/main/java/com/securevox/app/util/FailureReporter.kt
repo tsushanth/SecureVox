@@ -123,11 +123,20 @@ object FailureReporter {
         }
     })
 
-    private fun payload(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String =
-        ReportPayload.build(
+    private fun payload(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
+        val built = ReportPayload.build(
             kind = kind, version = version, flow = flow, message = message, stack = stack, context = ctx,
             device = "${Build.MANUFACTURER} ${Build.MODEL}", androidRelease = Build.VERSION.RELEASE.orEmpty(), sdk = Build.VERSION.SDK_INT
         )
+        // DeviceTags (RatingKit) as top-level keys: device_model, sdk_int, installer, is_test_lab, prtest, robot_suspect, so robots
+        // and our test phones can be left out (owner 2026-12-25). Never an identifier; never overrides a key already in the body.
+        return try {
+            val tags = appCtx?.let { com.kreativekoala.ratingkit.DeviceTags.fields(it) } ?: return built
+            val o = org.json.JSONObject(built)
+            for ((k, v) in tags) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
+            o.toString()
+        } catch (_: Throwable) { built }
+    }
 
     private fun post(body: String, timeoutMs: Int): Boolean {
         val conn = URL(ENDPOINT).openConnection() as HttpURLConnection
