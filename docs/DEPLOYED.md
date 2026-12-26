@@ -7,6 +7,7 @@ Do not deploy `docs/` as is: it also holds internal working files (`play-data-sa
 
 | Component | Project | Deployment | Built from | Date |
 |---|---|---|---|---|
+| Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `1d05bd3b` (https://1d05bd3b.securevox.pages.dev) | `origin/main` at `3cb3126` (#96: privacy for 1.7.17, Transcript ready notice counts + Notifications permission line; live page checked) | 2026-12-26 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `77c9ef86` (https://77c9ef86.securevox.pages.dev) | `origin/main` at `c8ba2b6` (#94: privacy Anonymous Daily Counts for 1.7.16 new-user counts + 1.7.15 device facts; live page checked) | 2026-12-26 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `70256b77` (https://70256b77.securevox.pages.dev) | `origin/main` at `f23dfa9` (#91: privacy for 1.7.14, Enjoying? reasons + counts again; live page checked) | 2026-12-24 (UTC) |
 | Site (`docs/` minus the `.csv` and `.md` working files) | Cloudflare Pages `securevox` | `b7464faa` (https://b7464faa.securevox.pages.dev) | `origin/main` at `3e2ad86` (#84 privacy: Anonymous Daily Counts, before 1.7.10 sends them; live page checked) | 2026-12-21 (UTC) |
