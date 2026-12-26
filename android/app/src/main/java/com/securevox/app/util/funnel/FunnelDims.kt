@@ -287,7 +287,8 @@ enum class SettingWhich(override val code: String, override val plain: String) :
     MODEL_DELETE("model_delete", "model deleted"),
     SPEAKERS("speakers", "speaker labels"),
     APP_LOCK("app_lock", "app lock"),
-    LIVE_CAPTIONS("live_captions", "live captions");
+    LIVE_CAPTIONS("live_captions", "live captions"),
+    TRANSCRIPT_READY_NOTICE("transcript_ready_notice", "transcript ready notice");
 
     override val group get() = "which"
 }

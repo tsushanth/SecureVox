@@ -43,11 +43,12 @@ object TranscriptNotifier {
             Build.VERSION.SDK_INT < NotificationPermission.FIRST_SDK_WITH_PERMISSION ||
                 ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
             )
-        if (!ReadyNotification.shouldPost(allowed, channelBlocked, ViewedRecording.current == recordingId, hasTranscript)) return
+        if (!ReadyNotification.shouldPost(allowed, channelBlocked, ViewedRecording.current == recordingId, hasTranscript, NotifyCounters.readyEnabled(app))) return
 
         val open = Intent(app, MainActivity::class.java)
             .setAction(IncomingActions.ACTION_OPEN_RECORDING)
             .putExtra(IncomingActions.EXTRA_RECORDING_ID, recordingId)
+            .putExtra(NotifyCounters.EXTRA_NOTIF_KIND, NotifyCounters.KIND)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val tap = PendingIntent.getActivity(
             app, notificationId(recordingId), open,
@@ -70,6 +71,7 @@ object TranscriptNotifier {
             .build()
         try {
             manager.notify(notificationId(recordingId), notification)
+            NotifyCounters.shown()
         } catch (_: SecurityException) {
             // Permission revoked between the check and the post: nothing to do.
         }

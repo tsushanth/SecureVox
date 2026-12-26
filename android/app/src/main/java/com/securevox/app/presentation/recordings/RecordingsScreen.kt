@@ -148,6 +148,7 @@ fun RecordingsScreen(
     )
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         funnel().step(Step.NOTIF_PERMISSION, FunnelHooks.notifResultFromDialog(granted))
+        com.securevox.app.notify.NotifyCounters.permissionFromDialog(granted)
     }
     fun offerNotifications() {
         val granted = Build.VERSION.SDK_INT < NotificationPermission.FIRST_SDK_WITH_PERMISSION ||
@@ -257,6 +258,7 @@ fun RecordingsScreen(
         AlertDialog(
             onDismissRequest = {
                 funnel().step(Step.NOTIF_PERMISSION, NotifResult.NOT_NOW)
+                com.securevox.app.notify.NotifyCounters.permissionNotNow()
                 showNotifRationale = false
                 prefs.edit().putBoolean(KEY_NOTIF_ASKED, true).apply()
             },
@@ -272,6 +274,7 @@ fun RecordingsScreen(
             dismissButton = {
                 TextButton(onClick = {
                     funnel().step(Step.NOTIF_PERMISSION, NotifResult.NOT_NOW)
+                    com.securevox.app.notify.NotifyCounters.permissionNotNow()
                     showNotifRationale = false
                     prefs.edit().putBoolean(KEY_NOTIF_ASKED, true).apply()
                 }) { Text(stringResource(R.string.not_now)) }

@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
         // A recreated activity (rotation, process death) re-delivers the launch intent;
         // only act on it the first time or a shared file would be imported twice.
+        if (savedInstanceState == null) com.securevox.app.notify.NotifyCounters.onLaunchIntent(intent)
         if (savedInstanceState == null) IncomingActions.handle(intent)
 
         setContent {
@@ -105,6 +106,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        com.securevox.app.notify.NotifyCounters.onLaunchIntent(intent)
         IncomingActions.handle(intent)
     }
 
