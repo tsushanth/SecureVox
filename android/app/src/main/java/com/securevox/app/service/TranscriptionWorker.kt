@@ -525,6 +525,7 @@ class TranscriptionWorker(
             // Nothing asks here: a screen that shows the result does (AskForRatingWhenSettled).
             if (producedText) {
                 com.kreativekoala.ratingkit.RatingKit.recordSuccess(applicationContext)
+                com.securevox.app.feedback.Activation.coreDone()
                 com.securevox.app.presentation.components.EnjoyMoment.onTranscriptionFinished(applicationContext)
             }
             repository.updateTranscriptionStatus(recordingId, TranscriptionStatus.COMPLETED, 100)

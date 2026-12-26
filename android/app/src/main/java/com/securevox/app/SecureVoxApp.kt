@@ -73,6 +73,8 @@ class SecureVoxApp : Application() {
             event.toFunnelEvent()?.let(ratingSeam::onEvent)
             com.securevox.app.feedback.RatingCounters.onRating(event)
         }
+        // First open and first finished transcription as two once-per-install, id-free counters (Activation.kt, dashboard row 26).
+        com.securevox.app.feedback.Activation.start(this)
         appScope.launch { runCatching { DurationRepair.runOnce(this@SecureVoxApp) } }
         // Drop values left by settings that were shown but never did anything (Recycle Bin, Auto-Delete Audio).
         appScope.launch { runCatching { LegacySettings.purge(dataStore) } }
