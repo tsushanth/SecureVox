@@ -60,4 +60,27 @@ class NotificationPolicyTest {
         ViewedRecording.leave("b")
         assertNull(ViewedRecording.current)
     }
+
+    @Test
+    fun theInAppSwitchTurnsTheNoticeOff() {
+        assertTrue(ReadyNotification.shouldPost(true, false, false, hasTranscript = true, switchOn = true))
+        assertFalse(ReadyNotification.shouldPost(true, false, false, hasTranscript = true, switchOn = false))
+    }
+
+    @Test
+    fun counterTriggersFitTheServerPattern() {
+        val re = Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,41}$") // 48 minus ".robot"
+        val all = listOf(
+            NotifyCounters.permissionTrigger(true, "first_transcript"),
+            NotifyCounters.permissionTrigger(false, "first_transcript"),
+            NotifyCounters.permissionTrigger(false, "rationale"),
+            NotifyCounters.settingTrigger(true),
+            NotifyCounters.settingTrigger(false),
+            "notif_shown_${NotifyCounters.KIND}",
+            "notif_opened_${NotifyCounters.KIND}",
+        )
+        all.forEach { assertTrue(it, re.matches(it)) }
+        assertEquals("notif_perm_denied_rationale", NotifyCounters.permissionTrigger(false, "rationale"))
+        assertEquals("notif_setting_off", NotifyCounters.settingTrigger(false))
+    }
 }

@@ -66,6 +66,11 @@ object RatingCounters {
         try { forRating(event)?.let { send(it) } } catch (_: Throwable) {}
     }
 
+    /** Other id-free counters on the same path (notification events, see notify/NotifyCounters). Never throws. */
+    fun count(trigger: String, event: LifecycleEvent) {
+        try { send(trigger to event) } catch (_: Throwable) {}
+    }
+
     private fun send(counter: Pair<String, LifecycleEvent>) {
         if (!enabled) return
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())

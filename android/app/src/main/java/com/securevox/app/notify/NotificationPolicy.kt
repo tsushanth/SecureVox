@@ -19,13 +19,15 @@ object ReadyNotification {
      * @param channelBlocked the user switched this notification category off
      * @param viewingThisRecording the app is in the foreground showing this very recording
      * @param hasTranscript something was actually transcribed (an empty result is not "ready")
+     * @param switchOn the in-app switch (Settings > Transcript ready) is on
      */
     fun shouldPost(
         notificationsEnabled: Boolean,
         channelBlocked: Boolean,
         viewingThisRecording: Boolean,
-        hasTranscript: Boolean
-    ): Boolean = notificationsEnabled && !channelBlocked && !viewingThisRecording && hasTranscript
+        hasTranscript: Boolean,
+        switchOn: Boolean = true
+    ): Boolean = switchOn && notificationsEnabled && !channelBlocked && !viewingThisRecording && hasTranscript
 }
 
 /**

@@ -228,6 +228,19 @@ fun SettingsScreen(
                 }
             }
 
+            item {
+                // Off switch for the "Transcript ready" notice (the system's own notification settings still apply too).
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                var readyOn by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.securevox.app.notify.NotifyCounters.readyEnabled(ctx)) }
+                SettingsToggleCard(
+                    title = stringResource(R.string.notif_ready_title),
+                    subtitle = stringResource(R.string.notif_channel_ready_description),
+                    icon = Icons.Default.Notifications,
+                    checked = readyOn,
+                    onCheckedChange = { on -> readyOn = on; com.securevox.app.notify.NotifyCounters.setReadyEnabled(ctx, on) }
+                )
+            }
+
             // Data Management Section
             item {
                 Spacer(modifier = Modifier.height(16.dp))
