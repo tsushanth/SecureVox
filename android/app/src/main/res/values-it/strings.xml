@@ -318,7 +318,7 @@
     <string name="nothing_recorded_toast">Non è stato registrato nulla.</string>
     <string name="funnel_settings_title">Su questo telefono</string>
     <string name="funnel_settings_subtitle">Ciò che SecureVox ha contato sul proprio utilizzo. Resta sul tuo telefono.</string>
-    <string name="funnel_stays_on_phone">Questi dati restano sul tuo telefono. SecureVox non li invia da nessuna parte. Contengono conteggi e date dei passaggi di configurazione e di utilizzo, mai il tuo audio, testo, titoli o nomi di file. Lasciano il telefono solo se invii una segnalazione di problema: una copia è inclusa nella bozza, che puoi leggere e modificare prima di inviare.</string>
+    <string name="funnel_stays_on_phone">Questo elenco resta sul tuo telefono. SecureVox invia separatamente conteggi giornalieri anonimi di alcuni di questi passaggi, senza alcun ID e senza il tuo audio, testo, titoli o nomi di file. Contengono conteggi e date dei passaggi di configurazione e di utilizzo, mai il tuo audio, testo, titoli o nomi di file. Lasciano il telefono solo se invii una segnalazione di problema: una copia è inclusa nella bozza, che puoi leggere e modificare prima di inviare.</string>
     <string name="funnel_since">Conteggio dal %1$s</string>
     <string name="funnel_empty">Ancora nulla da mostrare.</string>
     <string name="funnel_row_detail">Volte: %1$d. Prima: %2$s, ultima: %3$s.</string>

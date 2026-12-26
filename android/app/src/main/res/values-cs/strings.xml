@@ -296,7 +296,7 @@
     <string name="nothing_recorded_toast">Nic se nenahrálo.</string>
     <string name="funnel_settings_title">V tomto telefonu</string>
     <string name="funnel_settings_subtitle">Co si SecureVox spočítal o vlastním používání. Zůstává ve vašem telefonu.</string>
-    <string name="funnel_stays_on_phone">Zůstává to ve vašem telefonu. SecureVox to nikam neodesílá. Obsahuje počty a data kroků nastavení a používání, nikdy ne vaše zvuková data, text, názvy ani názvy souborů. Telefon opustí, jen pokud odešlete zprávu Nahlásit problém: kopie je součástí návrhu, který si můžete před odesláním přečíst a upravit.</string>
+    <string name="funnel_stays_on_phone">Tento seznam zůstává ve vašem telefonu. SecureVox odděleně odesílá anonymní denní počty některých z těchto kroků, bez jakéhokoli ID a bez vašich zvukových dat, textu, názvů ani názvů souborů. Obsahuje počty a data kroků nastavení a používání, nikdy ne vaše zvuková data, text, názvy ani názvy souborů. Telefon opustí, jen pokud odešlete zprávu Nahlásit problém: kopie je součástí návrhu, který si můžete před odesláním přečíst a upravit.</string>
     <string name="funnel_since">Počítáno od %1$s</string>
     <string name="funnel_empty">Zatím nic nespočítáno.</string>
     <string name="funnel_row_detail">Počet %1$d. První %2$s, poslední %3$s.</string>

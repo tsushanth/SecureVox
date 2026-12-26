@@ -296,7 +296,7 @@
     <string name="nothing_recorded_toast">Ingenting spelades in.</string>
     <string name="funnel_settings_title">På den här telefonen</string>
     <string name="funnel_settings_subtitle">Vad SecureVox har räknat om sin egen användning. Stannar på din telefon.</string>
-    <string name="funnel_stays_on_phone">Detta stannar på din telefon. SecureVox skickar det inte någonstans. Det innehåller antal och datum för installations- och användningssteg, aldrig ditt ljud, din text, dina titlar eller filnamn. Det lämnar telefonen bara om du skickar ett Rapportera ett problem-meddelande: en kopia ingår i utkastet, som du kan läsa och redigera innan du skickar.</string>
+    <string name="funnel_stays_on_phone">Den här listan stannar på din telefon. SecureVox skickar separat anonyma dagliga antal för några av dessa steg, utan ID och utan ditt ljud, din text, dina titlar eller filnamn. Det innehåller antal och datum för installations- och användningssteg, aldrig ditt ljud, din text, dina titlar eller filnamn. Det lämnar telefonen bara om du skickar ett Rapportera ett problem-meddelande: en kopia ingår i utkastet, som du kan läsa och redigera innan du skickar.</string>
     <string name="funnel_since">Räknar sedan %1$s</string>
     <string name="funnel_empty">Inget är räknat ännu.</string>
     <string name="funnel_row_detail">Antal %1$d. Första %2$s, senaste %3$s.</string>
