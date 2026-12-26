@@ -48,8 +48,10 @@ class SecureVoxApp : Application() {
         instance = this
         com.securevox.app.speed.AppForeground.register(this)
         // On-phone usage ledger (Tier A): counts of setup and usage steps, shown under Settings > On this phone.
-        // Local only: no network, nothing leaves the phone unless the user attaches it to a problem report.
-        FunnelHolder.install(FunnelLedger(PrefsLedgerStore(this), System::currentTimeMillis))
+        // The ledger is local only: it leaves the phone only if the user attaches it to a problem report. Selected step names
+        // (owner 2026-12-26: metrics go to the server, content stays local) are also sent as id-free daily counters
+        // through RatingCounters (StepCounters.kt): counts and step names only, no dates per install, no ids, no content.
+        FunnelHolder.install(FunnelLedger(PrefsLedgerStore(this), System::currentTimeMillis), com.securevox.app.feedback.StepCounters::onStep)
         // Central crash + handled-failure reporting (diagnostics only, never user content). Opt-in: nothing is
         // sent until the user turns it on (card after the first transcription, or Settings). Installed first so the local CrashLogger below chains to it. The key identifies this
         // app to the reporter Worker: it ships in the app like the other apps' keys, an identifier not a secret.

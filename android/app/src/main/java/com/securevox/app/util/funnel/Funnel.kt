@@ -5,7 +5,8 @@ package com.securevox.app.util.funnel
  *
  * This is "Tier A" of the funnel design: the steps are counted in a small ledger that lives on the phone
  * ([FunnelLedger]), is shown to the user under Settings > On this phone, and leaves the device only if the
- * user attaches it to a Report a Problem message they send themselves. Nothing here touches the network.
+ * user attaches it to a Report a Problem message they send themselves. Nothing here touches the network; the Application may
+ * pass an onStep callback to [FunnelHolder.install] (StepCounters: id-free daily counts of step names, no dates, no ids).
  *
  * [plain] is the English wording shown in the ledger screen and in the problem-report summary. It is kept in code,
  * not in string resources, on purpose: the same lines are read by the developer, who needs one language.
@@ -92,10 +93,15 @@ object NoopFunnel : Funnel {
     override fun step(step: Step, vararg dims: Dim) = Unit
 }
 
-/** Records into a [FunnelLedger]. Any failure is swallowed: counting must never break the app. */
-class LocalFunnel(private val ledger: FunnelLedger) : Funnel {
+/**
+ * Records into a [FunnelLedger]. Any failure is swallowed: counting must never break the app. [onStep] (set by the Application)
+ * also sees each step and its closed-set dims; SecureVox uses it for the id-free daily step counters (feedback/StepCounters.kt).
+ * The ledger itself (dates, per-install totals) never leaves the phone.
+ */
+class LocalFunnel(private val ledger: FunnelLedger, private val onStep: ((Step, Array<out Dim>) -> Unit)? = null) : Funnel {
     override fun step(step: Step, vararg dims: Dim) {
         runCatching { ledger.record(step, *dims) }
+        runCatching { onStep?.invoke(step, dims) }
     }
 
     override fun hasSeen(step: Step): Boolean = runCatching { ledger.has(step) }.getOrDefault(false)
@@ -114,9 +120,9 @@ object FunnelHolder {
     @Volatile var ledger: FunnelLedger? = null
         private set
 
-    fun install(ledger: FunnelLedger) {
+    fun install(ledger: FunnelLedger, onStep: ((Step, Array<out Dim>) -> Unit)? = null) {
         this.ledger = ledger
-        current = LocalFunnel(ledger)
+        current = LocalFunnel(ledger, onStep)
     }
 
     /** For tests. */
