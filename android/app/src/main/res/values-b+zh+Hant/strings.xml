@@ -318,7 +318,7 @@
     <string name="nothing_recorded_toast">沒有錄到任何內容。</string>
     <string name="funnel_settings_title">在此手機上</string>
     <string name="funnel_settings_subtitle">SecureVox 對自身使用情況的統計。僅儲存在您的手機上。</string>
-    <string name="funnel_stays_on_phone">這些內容只儲存在您的手機上，SecureVox 不會將其傳送到任何地方。其中只有設定和使用步驟的次數與日期，絕不包含您的音訊、文字、標題或檔名。只有當您傳送“報告問題”訊息時才會離開手機：草稿中會附上一份副本，您可以在傳送前閱讀和修改。</string>
+    <string name="funnel_stays_on_phone">此清單只儲存在您的手機上。SecureVox 會另外傳送其中部分步驟的匿名每日次數，不含任何識別碼，也不含您的音訊、文字、標題或檔名。其中只有設定和使用步驟的次數與日期，絕不包含您的音訊、文字、標題或檔名。只有當您傳送“報告問題”訊息時才會離開手機：草稿中會附上一份副本，您可以在傳送前閱讀和修改。</string>
     <string name="funnel_since">自 %1$s 起統計</string>
     <string name="funnel_empty">尚無統計內容。</string>
     <string name="funnel_row_detail">次數 %1$d。首次 %2$s，最近 %3$s。</string>

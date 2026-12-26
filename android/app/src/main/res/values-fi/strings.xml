@@ -296,7 +296,7 @@
     <string name="nothing_recorded_toast">Mitään ei tallennettu.</string>
     <string name="funnel_settings_title">Tällä puhelimella</string>
     <string name="funnel_settings_subtitle">Mitä SecureVox on laskenut omasta käytöstään. Pysyy puhelimessasi.</string>
-    <string name="funnel_stays_on_phone">Tämä pysyy puhelimessasi. SecureVox ei lähetä sitä minnekään. Se sisältää asennus- ja käyttövaiheiden lukumääriä ja päivämääriä, ei koskaan ääntäsi, tekstiäsi, otsikoitasi tai tiedostonimiäsi. Se poistuu puhelimestasi vain, jos lähetät Ilmoita ongelmasta -viestin: kopio sisältyy luonnokseen, jonka voit lukea ja muokata ennen lähettämistä.</string>
+    <string name="funnel_stays_on_phone">Tämä luettelo pysyy puhelimessasi. SecureVox lähettää erikseen nimettömiä päivittäisiä lukumääriä joistakin näistä vaiheista ilman tunnistetta ja ilman ääntäsi, tekstiäsi, otsikoitasi tai tiedostonimiäsi. Se sisältää asennus- ja käyttövaiheiden lukumääriä ja päivämääriä, ei koskaan ääntäsi, tekstiäsi, otsikoitasi tai tiedostonimiäsi. Se poistuu puhelimestasi vain, jos lähetät Ilmoita ongelmasta -viestin: kopio sisältyy luonnokseen, jonka voit lukea ja muokata ennen lähettämistä.</string>
     <string name="funnel_since">Laskettu alkaen %1$s</string>
     <string name="funnel_empty">Ei vielä mitään laskettu.</string>
     <string name="funnel_row_detail">Määrä %1$d. Ensimmäinen %2$s, viimeisin %3$s.</string>

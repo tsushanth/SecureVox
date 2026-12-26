@@ -296,7 +296,7 @@
     <string name="nothing_recorded_toast">Nem készült felvétel.</string>
     <string name="funnel_settings_title">Ezen a telefonon</string>
     <string name="funnel_settings_subtitle">Amit a SecureVox a saját használatáról számolt. A telefonján marad.</string>
-    <string name="funnel_stays_on_phone">Ez a telefonján marad. A SecureVox sehová nem küldi el. A beállítási és használati lépések számát és dátumát tartalmazza, soha nem a hangját, szövegét, címeit vagy fájlneveit. Csak akkor hagyja el a telefont, ha Hiba bejelentése üzenetet küld: egy másolat bekerül a vázlatba, amelyet elküldés előtt elolvashat és szerkeszthet.</string>
+    <string name="funnel_stays_on_phone">Ez a lista a telefonján marad. A SecureVox külön elküldi néhány ilyen lépés névtelen napi számát, azonosító nélkül, és a hangja, szövege, címei vagy fájlnevei nélkül. A beállítási és használati lépések számát és dátumát tartalmazza, soha nem a hangját, szövegét, címeit vagy fájlneveit. Csak akkor hagyja el a telefont, ha Hiba bejelentése üzenetet küld: egy másolat bekerül a vázlatba, amelyet elküldés előtt elolvashat és szerkeszthet.</string>
     <string name="funnel_since">Számlálás kezdete: %1$s</string>
     <string name="funnel_empty">Még nincs számolt adat.</string>
     <string name="funnel_row_detail">Darabszám: %1$d. Első: %2$s, utolsó: %3$s.</string>

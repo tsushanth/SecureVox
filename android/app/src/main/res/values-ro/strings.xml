@@ -296,7 +296,7 @@
     <string name="nothing_recorded_toast">Nu s-a înregistrat nimic.</string>
     <string name="funnel_settings_title">Pe acest telefon</string>
     <string name="funnel_settings_subtitle">Ce a numărat SecureVox despre propria utilizare. Rămâne pe telefonul tău.</string>
-    <string name="funnel_stays_on_phone">Aceasta rămâne pe telefonul tău. SecureVox nu o trimite nicăieri. Conține numărători și date ale pașilor de configurare și utilizare, niciodată sunetul, textul, titlurile sau numele fișierelor tale. Părăsește telefonul doar dacă trimiți un mesaj Raportează o problemă: o copie este inclusă în ciornă, pe care o poți citi și edita înainte de trimitere.</string>
+    <string name="funnel_stays_on_phone">Această listă rămâne pe telefonul tău. SecureVox trimite separat numărători zilnice anonime pentru unii dintre acești pași, fără ID și fără sunetul, textul, titlurile sau numele fișierelor tale. Conține numărători și date ale pașilor de configurare și utilizare, niciodată sunetul, textul, titlurile sau numele fișierelor tale. Părăsește telefonul doar dacă trimiți un mesaj Raportează o problemă: o copie este inclusă în ciornă, pe care o poți citi și edita înainte de trimitere.</string>
     <string name="funnel_since">Se numără din %1$s</string>
     <string name="funnel_empty">Nimic numărat încă.</string>
     <string name="funnel_row_detail">Număr %1$d. Prima dată %2$s, ultima dată %3$s.</string>
